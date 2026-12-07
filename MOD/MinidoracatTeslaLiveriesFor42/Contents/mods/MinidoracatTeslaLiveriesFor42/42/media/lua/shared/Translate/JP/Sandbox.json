@@ -1,11 +1,11 @@
 {
     "Sandbox_MinidoracatTeslaLiveriesFor42": "Tesla Collection 公式外装パック",
     "Sandbox_MinidoracatTeslaLiveriesFor42_PoliceSpawnMultiplier": "警察車両外装の出現倍率",
-    "Sandbox_MinidoracatTeslaLiveriesFor42_PoliceSpawnMultiplier_tooltip": "警察署に出現する警察車両外装の頻度を調整します。2 で重みが 2 倍、0 で出現しません。\n外装ごと・地域ごとに調整するには、Vehicle Spawn Control（Steam ワークショップ 3812410742）をお使いください。表示される重みにはこの倍率がすでに掛かっており、そこで設定した重みが優先されます。\nサーバーの再起動かセーブの再読み込みの後に反映され、その後に出現する車だけに効きます。すでにマップにある車は変わりません。\n0～10、初期値 1。",
+    "Sandbox_MinidoracatTeslaLiveriesFor42_PoliceSpawnMultiplier_tooltip": "警察署に出現する警察車両外装の頻度を調整します。2 で重みが 2 倍、0 で出現しません。\n外装ごと・地域ごとに調整するには、Vehicle Spawn Control（Steam ワークショップ 3812410742）をお使いください。表示される重みにはこの倍率がすでに掛かっており、そこで設定した重みが優先されます。\nサーバーの再起動かセーブの再読み込みの後に反映され、その後に出現する車だけに効きます。すでにマップにある車は変わりません。",
     "Sandbox_MinidoracatTeslaLiveriesFor42_MilitarySpawnMultiplier": "ミリタリー風外装の出現倍率",
-    "Sandbox_MinidoracatTeslaLiveriesFor42_MilitarySpawnMultiplier_tooltip": "迷彩・タクティカル・ウェザリング外装の出現頻度を調整します。2 で重みが 2 倍、0 で出現しません。\n外装ごと・地域ごとに調整するには、Vehicle Spawn Control（Steam ワークショップ 3812410742）をお使いください。表示される重みにはこの倍率がすでに掛かっており、そこで設定した重みが優先されます。\nサーバーの再起動かセーブの再読み込みの後に反映され、その後に出現する車だけに効きます。すでにマップにある車は変わりません。\n0～10、初期値 1。",
+    "Sandbox_MinidoracatTeslaLiveriesFor42_MilitarySpawnMultiplier_tooltip": "迷彩・タクティカル・ウェザリング外装の出現頻度を調整します。2 で重みが 2 倍、0 で出現しません。\n外装ごと・地域ごとに調整するには、Vehicle Spawn Control（Steam ワークショップ 3812410742）をお使いください。表示される重みにはこの倍率がすでに掛かっており、そこで設定した重みが優先されます。\nサーバーの再起動かセーブの再読み込みの後に反映され、その後に出現する車だけに効きます。すでにマップにある車は変わりません。",
     "Sandbox_MinidoracatTeslaLiveriesFor42_ServiceSpawnMultiplier": "業務・送迎外装の出現倍率",
-    "Sandbox_MinidoracatTeslaLiveriesFor42_ServiceSpawnMultiplier_tooltip": "タクシー、配車サービスなど業務用外装の出現頻度を調整します。2 で重みが 2 倍、0 で出現しません。\n外装ごと・地域ごとに調整するには、Vehicle Spawn Control（Steam ワークショップ 3812410742）をお使いください。表示される重みにはこの倍率がすでに掛かっており、そこで設定した重みが優先されます。\nサーバーの再起動かセーブの再読み込みの後に反映され、その後に出現する車だけに効きます。すでにマップにある車は変わりません。\n0～10、初期値 1。",
+    "Sandbox_MinidoracatTeslaLiveriesFor42_ServiceSpawnMultiplier_tooltip": "タクシー、配車サービスなど業務用外装の出現頻度を調整します。2 で重みが 2 倍、0 で出現しません。\n外装ごと・地域ごとに調整するには、Vehicle Spawn Control（Steam ワークショップ 3812410742）をお使いください。表示される重みにはこの倍率がすでに掛かっており、そこで設定した重みが優先されます。\nサーバーの再起動かセーブの再読み込みの後に反映され、その後に出現する車だけに効きます。すでにマップにある車は変わりません。",
     "Sandbox_MinidoracatTeslaLiveriesFor42_ShowcaseSpawnMultiplier": "公式特別塗装の出現倍率",
-    "Sandbox_MinidoracatTeslaLiveriesFor42_ShowcaseSpawnMultiplier_tooltip": "公式の特別塗装と展示車外装の出現頻度を調整します。2 で重みが 2 倍、0 で出現しません。\n外装ごと・地域ごとに調整するには、Vehicle Spawn Control（Steam ワークショップ 3812410742）をお使いください。表示される重みにはこの倍率がすでに掛かっており、そこで設定した重みが優先されます。\nサーバーの再起動かセーブの再読み込みの後に反映され、その後に出現する車だけに効きます。すでにマップにある車は変わりません。\n0～10、初期値 1。"
+    "Sandbox_MinidoracatTeslaLiveriesFor42_ShowcaseSpawnMultiplier_tooltip": "公式の特別塗装と展示車外装の出現頻度を調整します。2 で重みが 2 倍、0 で出現しません。\n外装ごと・地域ごとに調整するには、Vehicle Spawn Control（Steam ワークショップ 3812410742）をお使いください。表示される重みにはこの倍率がすでに掛かっており、そこで設定した重みが優先されます。\nサーバーの再起動かセーブの再読み込みの後に反映され、その後に出現する車だけに効きます。すでにマップにある車は変わりません。"
 }

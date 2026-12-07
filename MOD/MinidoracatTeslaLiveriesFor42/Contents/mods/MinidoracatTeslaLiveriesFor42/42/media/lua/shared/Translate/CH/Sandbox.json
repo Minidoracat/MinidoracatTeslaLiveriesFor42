@@ -1,11 +1,11 @@
 {
     "Sandbox_MinidoracatTeslaLiveriesFor42": "特斯拉官方外觀包",
     "Sandbox_MinidoracatTeslaLiveriesFor42_PoliceSpawnMultiplier": "警車外觀生成倍率",
-    "Sandbox_MinidoracatTeslaLiveriesFor42_PoliceSpawnMultiplier_tooltip": "調整警車外觀在警察局出現的頻率。2 是兩倍權重，0 是不生成。\n要逐款、逐區調整，請用我們的 Vehicle Spawn Control（Steam 工作坊 3812410742），它顯示的權重已經乘過這個倍率，在那裡設定的權重優先。\n重開伺服器或重新讀檔後生效，只影響之後才生成的車，已經在地圖上的車不會變。\n0～10，預設 1。",
+    "Sandbox_MinidoracatTeslaLiveriesFor42_PoliceSpawnMultiplier_tooltip": "調整警車外觀在警察局出現的頻率。2 是兩倍權重，0 是不生成。\n要逐款、逐區調整，請用我們的 Vehicle Spawn Control（Steam 工作坊 3812410742），它顯示的權重已經乘過這個倍率，在那裡設定的權重優先。\n重開伺服器或重新讀檔後生效，只影響之後才生成的車，已經在地圖上的車不會變。",
     "Sandbox_MinidoracatTeslaLiveriesFor42_MilitarySpawnMultiplier": "軍用風外觀生成倍率",
-    "Sandbox_MinidoracatTeslaLiveriesFor42_MilitarySpawnMultiplier_tooltip": "調整迷彩、戰術與做舊外觀出現的頻率。2 是兩倍權重，0 是不生成。\n要逐款、逐區調整，請用我們的 Vehicle Spawn Control（Steam 工作坊 3812410742），它顯示的權重已經乘過這個倍率，在那裡設定的權重優先。\n重開伺服器或重新讀檔後生效，只影響之後才生成的車，已經在地圖上的車不會變。\n0～10，預設 1。",
+    "Sandbox_MinidoracatTeslaLiveriesFor42_MilitarySpawnMultiplier_tooltip": "調整迷彩、戰術與做舊外觀出現的頻率。2 是兩倍權重，0 是不生成。\n要逐款、逐區調整，請用我們的 Vehicle Spawn Control（Steam 工作坊 3812410742），它顯示的權重已經乘過這個倍率，在那裡設定的權重優先。\n重開伺服器或重新讀檔後生效，只影響之後才生成的車，已經在地圖上的車不會變。",
     "Sandbox_MinidoracatTeslaLiveriesFor42_ServiceSpawnMultiplier": "公務與載客外觀生成倍率",
-    "Sandbox_MinidoracatTeslaLiveriesFor42_ServiceSpawnMultiplier_tooltip": "調整計程車、叫車與其他公務外觀出現的頻率。2 是兩倍權重，0 是不生成。\n要逐款、逐區調整，請用我們的 Vehicle Spawn Control（Steam 工作坊 3812410742），它顯示的權重已經乘過這個倍率，在那裡設定的權重優先。\n重開伺服器或重新讀檔後生效，只影響之後才生成的車，已經在地圖上的車不會變。\n0～10，預設 1。",
+    "Sandbox_MinidoracatTeslaLiveriesFor42_ServiceSpawnMultiplier_tooltip": "調整計程車、叫車與其他公務外觀出現的頻率。2 是兩倍權重，0 是不生成。\n要逐款、逐區調整，請用我們的 Vehicle Spawn Control（Steam 工作坊 3812410742），它顯示的權重已經乘過這個倍率，在那裡設定的權重優先。\n重開伺服器或重新讀檔後生效，只影響之後才生成的車，已經在地圖上的車不會變。",
     "Sandbox_MinidoracatTeslaLiveriesFor42_ShowcaseSpawnMultiplier": "官方特別塗裝生成倍率",
-    "Sandbox_MinidoracatTeslaLiveriesFor42_ShowcaseSpawnMultiplier_tooltip": "調整官方特別塗裝與展示車外觀出現的頻率。2 是兩倍權重，0 是不生成。\n要逐款、逐區調整，請用我們的 Vehicle Spawn Control（Steam 工作坊 3812410742），它顯示的權重已經乘過這個倍率，在那裡設定的權重優先。\n重開伺服器或重新讀檔後生效，只影響之後才生成的車，已經在地圖上的車不會變。\n0～10，預設 1。"
+    "Sandbox_MinidoracatTeslaLiveriesFor42_ShowcaseSpawnMultiplier_tooltip": "調整官方特別塗裝與展示車外觀出現的頻率。2 是兩倍權重，0 是不生成。\n要逐款、逐區調整，請用我們的 Vehicle Spawn Control（Steam 工作坊 3812410742），它顯示的權重已經乘過這個倍率，在那裡設定的權重優先。\n重開伺服器或重新讀檔後生效，只影響之後才生成的車，已經在地圖上的車不會變。"
 }
