@@ -1,0 +1,46 @@
+module Base
+{
+    vehicle MinidoracatTeslaLiveriesFor42_Cybertruck_UrbanCamo
+    {
+        template! = MinidoracatTesla_Body_Cybertruck,
+        carModelName = MinidoracatTesla_Cybertruck,
+        skin
+        {
+            texture = Vehicles/MinidoracatTeslaLiveriesFor42_Cybertruck_UrbanCamo,
+        }
+    }
+    vehicle MinidoracatTeslaLiveriesFor42_Cybertruck_PoliceBlackWhite
+    {
+        template! = MinidoracatTesla_Body_Cybertruck,
+        carModelName = MinidoracatTesla_Cybertruck,
+        template = MinidoracatTesla_Lightbar_Cybertruck/part/lightbar,
+        lightbar
+        {
+            soundSiren = VehicleSiren,
+            leftCol = 1;0;0,
+            rightCol = 0;0;1,
+        }
+        skin
+        {
+            texture = Vehicles/MinidoracatTeslaLiveriesFor42_Cybertruck_PoliceBlackWhite,
+        }
+    }
+    vehicle MinidoracatTeslaLiveriesFor42_Model3_Taxi
+    {
+        template! = MinidoracatTesla_Body_Model3,
+        carModelName = MinidoracatTesla_Model3,
+        skin
+        {
+            texture = Vehicles/MinidoracatTeslaLiveriesFor42_Model3_Taxi,
+        }
+    }
+    vehicle MinidoracatTeslaLiveriesFor42_ModelY_Robotaxi
+    {
+        template! = MinidoracatTesla_Body_ModelY,
+        carModelName = MinidoracatTesla_ModelY,
+        skin
+        {
+            texture = Vehicles/MinidoracatTeslaLiveriesFor42_ModelY_Robotaxi,
+        }
+    }
+}

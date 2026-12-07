@@ -20,89 +20,145 @@
 - 新防線寫完先「植入違規證明它會抓」再信任它——測不出來的測試等於沒有測試
 ]]
 
--- 家族佈局固定，直接填死最省事；scaffold 時由模板替換佔位符
-local MEDIA = "MOD/MinidoracatTeslaLiveriesFor42/Contents/mods/MinidoracatTeslaLiveriesFor42/42/media/lua"
+-- 本 MOD 只有兩個 Lua：工具產的登記檔 Liveries.lua、手寫的生成表 Spawns.lua。這裡檢查兩者和車輛腳本、貼圖對得上，
+-- 規則照主 MOD 的作者指南（docs/livery/README_ZH.md）與拒絕碼：不合的登記遊戲會拒絕，車就不是特斯拉。
+local ROOT = "MOD/MinidoracatTeslaLiveriesFor42/Contents/mods/MinidoracatTeslaLiveriesFor42/42/media"
+local MOD_ID = "MinidoracatTeslaLiveriesFor42"
 
--- ===== 假的 PZ 全域（依 MOD 實際用到的 API 增補）=====
--- 起始時間要夠大：週期類邏輯常寫成 now - lastAt >= interval 而 lastAt 初值 0，
--- 從 0 起跳會讓第一輪永遠不觸發（遊戲的 getTimestampMs 本來就是大數）
-local nowMs = 5000000
-local logLines = {}
-
-function getTimestampMs() return nowMs end
-function isClient() return false end
-function isServer() return true end
-function writeLog(_, text) logLines[#logLines + 1] = text end
-function getText(key) return key end
-
-local tickHandlers, clientCommandHandlers = {}, {}
-Events = setmetatable({}, {
-    __index = function(_, name)
-        return {
-            Add = function(fn)
-                if name == "OnTick" then tickHandlers[#tickHandlers + 1] = fn
-                elseif name == "OnClientCommand" then clientCommandHandlers[#clientCommandHandlers + 1] = fn end
-            end,
-        }
-    end,
-})
-
--- java 風格清單（size()/get(i)，0-based）——PZ 回傳的容器幾乎都是這個形狀
-local function javaList(items)
-    return {
-        size = function() return #items end,
-        get = function(_, i) return items[i + 1] end,
-        _raw = items,
-    }
+local function readAll(path)
+    local f = assert(io.open(path, "rb"), "讀不到 " .. path)
+    local s = f:read("a")
+    f:close()
+    return s
 end
 
--- ===== 載入受測程式碼 =====
-local loaded = {}
-function require(name)
-    if loaded[name] then return true end
-    loaded[name] = true
-    for _, dir in ipairs({ "shared", "server", "client" }) do
-        local chunk = loadfile(MEDIA .. "/" .. dir .. "/" .. name .. ".lua")
-        if chunk then chunk() return true end
-    end
-    error("require 找不到: " .. name)
-end
-
--- TODO: require 你的 MOD 模組（shared 先於 server/client）
--- require "MyMod_Core"
--- require "MyMod_Server"
-
--- ===== 測試工具 =====
 local failures = 0
 local function check(ok, label)
     if ok then print("  PASS  " .. label)
     else failures = failures + 1; print("  FAIL  " .. label) end
 end
 
-local function runTicks(count)
-    for _ = 1, count do
-        for _, fn in ipairs(tickHandlers) do fn() end
+-- 車輛腳本：每台車的 carModelName、skin 數
+local scripts = {}
+do
+    local txt = readAll(ROOT .. "/scripts/vehicles/" .. MOD_ID .. ".txt")
+    for name, body in txt:gmatch("vehicle%s+([%w_]+)%s*(%b{})") do
+        local skins = 0
+        for _ in body:gmatch("%f[%w]skin%s*{") do skins = skins + 1 end
+        scripts[name] = { model = body:match("carModelName%s*=%s*([%w_]+)"), skins = skins,
+                          lightbar = body:find("MinidoracatTesla_Lightbar_", 1, true) ~= nil }
     end
 end
 
--- ===== 情境 =====
--- TODO: 依 MOD 功能撰寫。範例形狀（來自 Cleaner 的實戰情境，見該 repo scripts/smoke_scanner.lua）：
---   情境一：主流程 happy path（建世界 → 觸發 → 跨 tick 推進 → 斷言結果）
---   情境二：安全邊界反面斷言（範圍外／受保護對象必須存活）
---   情境三：效能不變式（提早退出真的沒碰不該碰的東西——用計數器證明）
---
--- print("情境一：…")
--- check(condition, "描述")
--- nowMs = nowMs + 61000   -- 推進時間跨過掃描間隔／節流窗
--- runTicks(600)
+-- 一筆登記的問題清單（空的＝合格）
+local function problems(def)
+    local p = {}
+    local id = type(def.id) == "string" and def.id or ""
+    if id:sub(1, #MOD_ID + 1) ~= MOD_ID .. "_" then p[#p + 1] = "id 不是 " .. MOD_ID .. "_ 開頭" end
+    local low = id:lower()
+    if low:find("burnt", 1, true) or low:find("smashed", 1, true) then p[#p + 1] = "id 含 burnt／smashed" end
+    local trailer = type(def.base) == "string" and def.base:find("Trailer", 1, true) ~= nil
+    if (id:find("Trailer", 1, true) ~= nil) ~= trailer then p[#p + 1] = "Trailer 只能用在拖車外觀" end
+    if def.api ~= 1 then p[#p + 1] = "api 不是 1" end
+    if type(def.name) ~= "string" or def.name == "" or def.name:find("[\128-\255]") then p[#p + 1] = "name 要是非空的 ASCII" end
+    local s = scripts[id]
+    if not s then
+        p[#p + 1] = "車輛腳本裡沒有這台車"
+    else
+        if s.model ~= def.base then p[#p + 1] = "carModelName 和 base 不同" end
+        if type(def.colors) ~= "table" or #def.colors ~= s.skins then p[#p + 1] = "colors 筆數不等於 skin 數" end
+    end
+    for _, c in ipairs(type(def.colors) == "table" and def.colors or {}) do
+        if not (c.h >= 0 and c.h <= 0.999 and c.s >= 0 and c.s <= 1 and c.v >= 0 and c.v <= 1) then
+            p[#p + 1] = "colors 超出範圍"
+        end
+    end
+    return p
+end
 
-print("（骨架自檢）")
-check(type(javaList({}).size) == "function", "javaList 形狀正確")
-check(#logLines == 0 and #clientCommandHandlers >= 0, "假全域就緒")
+-- 生成表：用假的生成區與 API 跑真的 Spawns.lua，回傳 { [區名] = { ["Base.<id>"] = spawnChance } }
+local ZONES = { "good", "farm", "police", "parkingstall", "airportshuttle", "fire", "ambulance", "spiffo", "fossoil" }
+local function runSpawns(liveryApi, hasBase)
+    VehicleZoneDistribution = {}
+    for _, z in ipairs(ZONES) do VehicleZoneDistribution[z] = { vehicles = {} } end
+    MinidoracatTeslaAPI = {
+        LIVERY_API = liveryApi,
+        baseOf = function(name) return hasBase(name) and ("Base." .. name) or nil end,
+    }
+    local ok, err = pcall(dofile, ROOT .. "/lua/shared/" .. MOD_ID .. "/Spawns.lua")
+    local out = {}
+    for z, def in pairs(VehicleZoneDistribution) do
+        for k, v in pairs(def.vehicles) do
+            out[z] = out[z] or {}
+            out[z][k] = v.spawnChance
+        end
+    end
+    return out, ok, err
+end
+
+function require(name)
+    if name ~= "MinidoracatTesla/API" then error("require 找不到: " .. name) end
+end
+
+-- ===== 情境 =====
+print("情境一：登記檔每一筆都合格，而且和車輛腳本、貼圖一對一")
+MinidoracatTeslaLiveries = nil
+dofile(ROOT .. "/lua/shared/" .. MOD_ID .. "/Liveries.lua")
+local defs, ids, seen = MinidoracatTeslaLiveries or {}, {}, {}
+check(#defs > 0, "登記了 " .. #defs .. " 款")
+for _, def in ipairs(defs) do
+    local p = problems(def)
+    check(#p == 0, def.id .. (#p == 0 and "" or "：" .. table.concat(p, "、")))
+    check(not seen[def.id:lower()], def.id .. " 沒有重複（不分大小寫）")
+    seen[def.id:lower()] = true
+    ids[def.id] = def
+    local tex = io.open(ROOT .. "/textures/Vehicles/" .. def.id .. ".png", "rb")
+    check(tex ~= nil, def.id .. " 有貼圖")
+    if tex then tex:close() end
+end
+local scriptCount = 0
+for name in pairs(scripts) do
+    scriptCount = scriptCount + 1
+    check(ids[name] ~= nil, name .. " 有登記（沒登記的車不是特斯拉）")
+end
+check(scriptCount == #defs, "車輛腳本 " .. scriptCount .. " 台＝登記 " .. #defs .. " 款")
+
+print("情境二：生成表只生成登記過的外觀，每款至少一個生成區")
+local spawned, ok, err = runSpawns(1, function() return true end)
+check(ok, "Spawns.lua 跑完" .. (ok and "" or "：" .. tostring(err)))
+local reach = {}
+for zone, list in pairs(spawned) do
+    for key, chance in pairs(list) do
+        local id = key:match("^Base%.(.+)$")
+        check(id and ids[id] ~= nil, zone .. " 的 " .. key .. " 是登記過的外觀")
+        check(math.type(chance) == "integer" and chance >= 1, zone .. " 的 " .. key .. " 機率是正整數")
+        if id then reach[id] = true end
+    end
+end
+for id in pairs(ids) do check(reach[id], id .. " 會在世界上生成") end
+
+print("情境三：反面：舊版主 MOD、缺那台車時不生成")
+local none = runSpawns(nil, function() return true end)
+check(next(none) == nil, "主 MOD 沒有外觀框架（LIVERY_API 不存在）時一台都不生成")
+local noCt = runSpawns(1, function(name) return name ~= "MinidoracatTesla_Cybertruck" end)
+local ctLeft, others = false, false
+for _, list in pairs(noCt) do
+    for key in pairs(list) do
+        local def = ids[key:match("^Base%.(.+)$")]
+        if def and def.base == "MinidoracatTesla_Cybertruck" then ctLeft = true else others = true end
+    end
+end
+check(not ctLeft and others, "主 MOD 沒有 Cybertruck 時只少生 Cybertruck 的外觀")
+
+print("情境四：檢查本身抓得到違規（植入壞的登記）")
+local bad = { api = 1, id = MOD_ID .. "_Cybertruck_BurntTest", base = "MinidoracatTesla_Cybertruck", name = "X",
+              colors = { { h = 1.2, s = 0.5, v = 0.5 } } }
+local p = problems(bad)
+check(#p >= 3, "壞登記被抓到 " .. #p .. " 項：" .. table.concat(p, "、"))
 
 print()
 if failures > 0 then
     print(failures .. " 項失敗")
     os.exit(1)
 end
-print("全部通過（記得補上真正的情境）")
+print("全部通過")
