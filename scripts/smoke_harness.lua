@@ -310,6 +310,174 @@ local bad = { api = 1, id = MOD_ID .. "_Cybertruck_BurntTest", base = "Minidorac
 local p = problems(bad)
 check(#p >= 3, "壞登記被抓到 " .. #p .. " 項：" .. table.concat(p, "、"))
 
+print("情境六：自帶零件的範本、模型、貼圖、Lua 函式對得上")
+-- 範本檔（MinidoracatTeslaLiveriesFor42_Parts.txt）每個零件：範本名以 MOD id 開頭、零件 id 以 TeslaLivery 開頭（主 MOD
+-- bake.js 只放行這種）、nodisplay、setAllModelsVisible = false、沒有物品與區域（沒得拆裝修）、model Default 有 file
+local function partTemplates(txt)
+    local out = {}
+    for tname, body in txt:gmatch("template%s+vehicle%s+([%w_]+)%s*(%b{})") do
+        local pid, pbody = body:match("part%s+([%w_]+)%s*(%b{})")
+        pbody = pbody or ""
+        local lua = pbody:match("%f[%w]lua%s*(%b{})") or ""
+        local file = (pbody:match("model%s+Default%s*(%b{})") or ""):match("file%s*=%s*([%w_]+)")
+        local p = {}
+        if not tname:match("^" .. MOD_ID .. "_") then p[#p + 1] = "範本名不是 " .. MOD_ID .. "_ 開頭" end
+        if not (pid and pid:match("^TeslaLivery")) then p[#p + 1] = "零件 id 不是 TeslaLivery 開頭" end
+        if not pbody:match("category%s*=%s*nodisplay%s*,") then p[#p + 1] = "沒有 category = nodisplay" end
+        if not pbody:match("setAllModelsVisible%s*=%s*false%s*,") then p[#p + 1] = "沒有 setAllModelsVisible = false" end
+        if pbody:match("itemType") or pbody:match("area%s*=") then p[#p + 1] = "有 itemType 或 area" end
+        if not file then p[#p + 1] = "model Default 沒有 file" end
+        out[tname] = { part = pid, file = file, init = lua:match("init%s*=%s*([%w_%.]+)"),
+                       create = lua:match("create%s*=%s*([%w_%.]+)"), problems = p }
+    end
+    return out
+end
+local templates = partTemplates(readAll(ROOT .. "/scripts/vehicles/" .. MOD_ID .. "_Parts.txt"))
+local models = {}
+for name, body in readAll(ROOT .. "/scripts/models/" .. MOD_ID .. "_models.txt"):gmatch("model%s+([%w_]+)%s*(%b{})") do
+    models[name] = { mesh = body:match("mesh%s*=%s*([%w_/]+)"), texture = body:match("texture%s*=%s*([%w_/]+)"),
+                     uvShader = body:match("shader%s*=%s*vehiclewheel%s*,") ~= nil }
+end
+local function exists(rel)
+    local f = io.open(ROOT .. "/" .. rel, "rb")
+    if f then f:close() end
+    return f ~= nil
+end
+
+-- 載入真的 Parts.lua：假的事件、兩端判斷、車與主 MOD API；回傳 OnTick 上掛著的函式表
+local ticks
+local function loadParts(side, api)
+    ticks = {}
+    Events = { OnTick = { Add = function(fn) ticks[fn] = true end, Remove = function(fn) ticks[fn] = nil end } }
+    isServer = function() return side == "server" end
+    isClient = function() return side == "client" end
+    MinidoracatTeslaAPI = api
+    MinidoracatTeslaLiveriesFor42 = nil
+    dofile(ROOT .. "/lua/shared/" .. MOD_ID .. "/Parts.lua")
+    return MinidoracatTeslaLiveriesFor42
+end
+local function resolve(path)
+    local v = _G
+    for k in (path or ""):gmatch("[^%.]+") do v = type(v) == "table" and v[k] or nil end
+    return v
+end
+local cars = {}
+getVehicleById = function(id) return cars[id] end
+local function fakeCar(id)
+    local car = { id = id, parts = {}, seat = true, glass = 0 }
+    function car:getId() return self.id end
+    function car:getCharacter(i) if i == 0 then return self.driver end end
+    function car:isSeatInstalled(i) return i == 0 and self.seat end
+    function car:getPartById(pid) return self.parts[pid] end
+    cars[id] = car
+    return car
+end
+local function fakePart(car, pid)
+    local part = { id = pid }
+    function part:setModelVisible(m, v) self.model, self.shown = m, v end
+    car.parts[pid] = part
+    return part
+end
+local function glassApi() return { glassLast = function(v) v.glass = v.glass + 1 end } end
+
+local M = loadParts("client", glassApi())
+for tname, t in pairs(templates) do
+    check(#t.problems == 0, tname .. " 範本合格" .. (#t.problems > 0 and "：" .. table.concat(t.problems, "、") or ""))
+    local m = models[t.file or ""]
+    check(m ~= nil and m.uvShader, tname .. " 的 file 對得到 model 腳本，shader 是 vehiclewheel")
+    check(m ~= nil and exists("models_X/" .. (m.mesh or "?") .. ".fbx") and exists("textures/" .. (m.texture or "?") .. ".png"),
+        tname .. " 的網格與貼圖檔都在")
+    check(type(resolve(t.init)) == "function", tname .. " 的 init " .. tostring(t.init) .. " 在 Parts.lua 裡")
+    check(t.create == nil or type(resolve(t.create)) == "function", tname .. " 的 create 在 Parts.lua 裡")
+end
+check(next(templates) ~= nil, "範本檔有範本")
+-- 車輛腳本裡用到的自帶零件：範本與零件 id 都存在
+for name, body in readAll(ROOT .. "/scripts/vehicles/" .. MOD_ID .. ".txt"):gmatch("vehicle%s+([%w_]+)%s*(%b{})") do
+    for tname, pid in body:gmatch("template%s*=%s*(" .. MOD_ID .. "_[%w_]+)/part/([%w_]+)") do
+        check(templates[tname] and templates[tname].part == pid, name .. " 用的 " .. tname .. "/part/" .. pid .. " 存在")
+    end
+end
+
+print("情境七：Parts.lua 的行為（假車）")
+local led = fakeCar(1)
+local ledPart = fakePart(led, "TeslaLiveryLedBar")
+M.Init.Part(led, ledPart)
+check(ledPart.model == "Default" and ledPart.shown == true and led.glass == 1, "一般零件 init：顯示模型、玻璃排到最後一次")
+check(next(ticks) == nil, "一般零件不掛 OnTick")
+
+local s1, s2 = fakeCar(11), fakeCar(12)
+local d1, d2 = fakePart(s1, "TeslaLiveryStarman"), fakePart(s2, "TeslaLiveryStarman")
+M.Init.Starman(s1, d1)
+M.Init.Starman(s2, d2)
+M.Init.Starman(s1, d1)      -- 管理員修車：同一台再 init 一次
+local n = 0
+for _ in pairs(ticks) do n = n + 1 end
+check(n == 1 and ticks[M.tick], "兩台假人車、重複 init：只掛一個 OnTick")
+s1.driver = {}
+local g1, g2 = s1.glass, s2.glass
+M.tick()
+check(d1.shown == false and d2.shown == true, "駕駛座有人的那台藏假人，另一台照顯示")
+check(s1.glass == g1 and s2.glass == g2, "沒有從藏變顯示：不排玻璃")
+s1.driver = nil
+M.tick()
+check(d1.shown == true and s1.glass == g1 + 1, "駕駛下車：假人回來，玻璃排到最後一次")
+M.tick()
+check(s1.glass == g1 + 1, "一直沒人坐：不再排玻璃")
+s1.seat = false
+M.tick()
+check(d1.shown == false, "駕駛座椅拆掉：假人不浮空")
+cars[11], cars[12] = nil, nil
+M.tick()
+check(next(ticks) == nil and next(M.watched) == nil, "兩台都卸載：OnTick 拿掉、清單清空")
+
+M = loadParts("server", glassApi())
+local sv = fakeCar(21)
+local svPart = fakePart(sv, "TeslaLiveryStarman")
+M.Init.Starman(sv, svPart)
+check(svPart.shown == true and next(ticks) == nil, "伺服器：假人顯示、不掛 OnTick")
+
+for label, api in pairs({ ["主 MOD 沒有 glassLast"] = {}, ["沒有 MinidoracatTeslaAPI"] = false }) do
+    M = loadParts("client", api or nil)
+    local c = fakeCar(31)
+    local cp = fakePart(c, "TeslaLiveryStarman")
+    local okInit = pcall(M.Init.Starman, c, cp)
+    c.driver = {}
+    local okTick = pcall(M.tick)
+    c.driver = nil
+    local okBack = pcall(M.tick)
+    check(okInit and okTick and okBack and cp.shown == true, label .. "：init 與藏、顯示都不丟錯")
+    cars[31] = nil
+    M.tick()
+end
+
+-- 生成時放下軟頂：只在伺服器（或單機）、軟頂有物品時
+local function topCar(item)
+    local c = fakeCar(41)
+    local door = { open = false }
+    function door:setOpen(v) self.open = v end
+    local top = fakePart(c, "SoftTop")
+    function top:getInventoryItem() return item end
+    function top:getDoor() return door end
+    return c, door
+end
+for _, case in ipairs({ { side = "server", item = {}, open = true, label = "伺服器、軟頂在：放下" },
+                        { side = "sp", item = {}, open = true, label = "單機、軟頂在：放下" },
+                        { side = "client", item = {}, open = false, label = "客戶端：不動（車的開關由伺服器送）" },
+                        { side = "server", item = nil, open = false, label = "軟頂被拆了：不動" } }) do
+    M = loadParts(case.side, glassApi())
+    local c, door = topCar(case.item)
+    local ok = pcall(M.Create.Starman, c, nil)
+    check(ok and door.open == case.open, "create：" .. case.label)
+end
+M = loadParts("server", glassApi())
+check(pcall(M.Create.Starman, fakeCar(42), nil), "create：車沒有 SoftTop 零件也不丟錯")
+
+print("情境八：零件檢查本身抓得到違規（植入壞的範本）")
+local badT = partTemplates([[template vehicle Other_LedBar_Cybertruck { part LedBar { category = Lights, itemType = Base.X,
+    model Default { file = X, } lua { init = X.Init, } } }]])["Other_LedBar_Cybertruck"]
+check(badT and #badT.problems >= 4, "壞範本被抓到 " .. (badT and #badT.problems or 0) .. " 項："
+    .. (badT and table.concat(badT.problems, "、") or ""))
+
 print()
 if failures > 0 then
     print(failures .. " 項失敗")

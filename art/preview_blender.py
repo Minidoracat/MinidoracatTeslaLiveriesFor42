@@ -1,42 +1,117 @@
 """在 Blender 裡把烘好的貼圖套到主 MOD 的車身，拍四個 3/4 角度（只給人看）。
 
-blender -b --factory-startup --python art/preview_blender.py -- <car> <skin.png> <out_dir>
+blender -b --factory-startup --python art/preview_blender.py -- <car> <skin.png> <out_dir> [extra.json]
 工作目錄要是主 repo（借用它 temp/livery-packs/render_all_previews.py 的場景、材質、車輪函式）。
+extra.json：{"parts": [[fbx, 調色盤 png], ...], "stow": ["SoftTop"]}。parts 是車身座標的零件（model offset 0），
+stow 列的車門照它開門片段的第一格擺（軟頂收起）；有 stow 就改開分件的 skf_doors.blend。
 """
+import json
+import math
 import os
 import runpy
 import sys
 
 import bpy
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
-car, skin, out_dir = sys.argv[sys.argv.index("--") + 1:][:3]
+argv = sys.argv[sys.argv.index("--") + 1:]
+car, skin, out_dir = argv[:3]
+extra = json.loads(open(argv[3], encoding="utf-8").read()) if len(argv) > 3 else {}
 ns = runpy.run_path(os.path.join("temp", "livery-packs", "render_all_previews.py"))
 cfg = runpy.run_path(os.path.join(ns["CARS_DIR"], f"{car}.py"))["CAR"]
 tmp_dir = os.path.join(ns["REPO"], "temp", cfg["TMP"])
 name = cfg["NAME"]
+stow = extra.get("stow", [])
 bpy.ops.wm.open_mainfile(filepath=os.path.join(tmp_dir, "skf_whole.blend"))
-ob = bpy.data.objects[name]
+if stow:
+    # 整車檔的 UV0 才是最終排版（分件檔的車身是排版前的），收起來的門從分件檔借：先挖掉整車上它關著時的面，
+    # 再把分件的那扇門擺到開門片段第一格。一個骨架同時只放一段動作：一次只收一扇
+    import bmesh
+    from mathutils.bvhtree import BVHTree
+    if len(stow) > 1:
+        sys.exit("stow 一次只收一扇")
+    part = stow[0]
+    with bpy.data.libraries.load(os.path.join(tmp_dir, "skf_doors.blend")) as (src, dst):
+        dst.objects = ["VehicleSkeleton", part]
+        dst.actions = [part + "_closing"]
+    for o in dst.objects:
+        bpy.context.scene.collection.objects.link(o)
+    arm = bpy.data.objects["VehicleSkeleton"]
+    arm.matrix_world = Matrix.Rotation(math.pi / 2, 4, "X")   # armor.Car 同一套：骨架轉到車身座標
+    (arm.animation_data or arm.animation_data_create()).action = None
+    bpy.context.view_layer.update()
+    door = bpy.data.objects[part]
+    e = door.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    dm = e.to_mesh()
+    tree = BVHTree.FromPolygons([door.matrix_world @ v.co for v in dm.vertices], [p.vertices[:] for p in dm.polygons])
+    e.to_mesh_clear()
+    body = bpy.data.objects[name]
+    bm = bmesh.new()
+    bm.from_mesh(body.data)
+    cut = [f for f in bm.faces if tree.find_nearest(body.matrix_world @ f.calc_center_median(), 0.004)[0] is not None]
+    bmesh.ops.delete(bm, geom=cut, context="FACES")
+    bm.to_mesh(body.data)
+    bm.free()
+    print("STOW", part, "cut", len(cut), "of door", len(door.data.polygons))
+    arm.animation_data.action = bpy.data.actions[part + "_closing"]
+    bpy.context.scene.frame_set(int(arm.animation_data.action.frame_range[0]))
 
 m_paint = ns["make_cycles_mat"]("paint", img=bpy.data.images.load(os.path.abspath(skin)), roughness=0.3,
                                 metallic=0.15 if car == "cybertruck" else 0.05)
 m_glass = ns["make_cycles_mat"]("glass", base_color=(0.04, 0.07, 0.10), roughness=0.06, alpha=0.62)
 m_cabs = [ns["make_cycles_mat"](f"cab_{i}", base_color=tuple((c / 255.0) ** 2.2 for c in rgb), roughness=0.65)
           for i, rgb in enumerate(ns["CAB"])]
-me = ob.data
-if "UV0" in me.uv_layers:
-    me.uv_layers.active = me.uv_layers["UV0"]
-u1 = np.empty(len(me.loops) * 2, dtype=np.float32)
-me.uv_layers["UV1"].data.foreach_get("uv", u1)
-ls = np.empty(len(me.polygons), dtype=np.int64)
-me.polygons.foreach_get("loop_start", ls)
-fu = u1[0::2][ls]
-idx = np.where(fu > 1.5, 1, np.where(fu < -1.0, 2 + np.clip((-fu - 2.0).astype(int), 0, len(ns["CAB"]) - 1), 0))
-me.materials.clear()
-for mat in [m_paint, m_glass] + m_cabs:
-    me.materials.append(mat)
-me.polygons.foreach_set("material_index", idx)
+
+
+def paint(o):
+    """UV1 的 u 分區：> 1.5 玻璃、< -1 車內色格，其餘烘好的貼圖"""
+    me = o.data
+    if "UV0" in me.uv_layers:               # 分件檔的車身預設拿 UV1 算圖：兩個都要指到 UV0
+        me.uv_layers.active = me.uv_layers["UV0"]
+        me.uv_layers["UV0"].active_render = True
+    u1 = np.empty(len(me.loops) * 2, dtype=np.float32)
+    me.uv_layers["UV1"].data.foreach_get("uv", u1)
+    ls = np.empty(len(me.polygons), dtype=np.int64)
+    me.polygons.foreach_get("loop_start", ls)
+    fu = u1[0::2][ls]
+    idx = np.where(fu > 1.5, 1, np.where(fu < -1.0, 2 + np.clip((-fu - 2.0).astype(int), 0, len(ns["CAB"]) - 1), 0))
+    me.materials.clear()
+    for mat in [m_paint, m_glass] + m_cabs:
+        me.materials.append(mat)
+    me.polygons.foreach_set("material_index", idx)
+
+
+for o in list(bpy.data.objects):
+    if o.type == "MESH":
+        if o.name.endswith("_Glass"):
+            o.data.materials.clear()
+            o.data.materials.append(m_glass)
+        else:
+            paint(o)
+
+
+def load_part(fbx, png):
+    """pzveh.export_fbx 寫的靜態 FBX（Blender (x, y, z) 寫成 (x, z, -y)）讀回車身座標，第一層 UV 貼調色盤"""
+    from io_scene_fbx import parse_fbx
+    kids = lambda e, n: [c for c in e.elems if c.id == n.encode()]   # noqa: E731
+    mat = ns["make_cycles_mat"]("part_" + os.path.basename(png), img=bpy.data.images.load(os.path.abspath(png)), roughness=0.45)
+    for g in kids(kids(parse_fbx.parse(fbx)[0], "Objects")[0], "Geometry"):
+        V = np.array(kids(g, "Vertices")[0].props[0]).reshape(-1, 3)[:, [0, 2, 1]] * [1, -1, 1]
+        pvi = np.array(kids(g, "PolygonVertexIndex")[0].props[0])
+        T = np.where(pvi < 0, -pvi - 1, pvi).reshape(-1, 3)
+        uv = kids(g, "LayerElementUV")[0]
+        uvs = np.array(kids(uv, "UV")[0].props[0]).reshape(-1, 2)[np.array(kids(uv, "UVIndex")[0].props[0])]
+        me = bpy.data.meshes.new(os.path.basename(fbx))
+        me.from_pydata(V.tolist(), [], T.tolist())
+        me.uv_layers.new(name="UV0").data.foreach_set("uv", uvs.ravel())
+        me.materials.append(mat)
+        o = bpy.data.objects.new(me.name, me)
+        bpy.context.scene.collection.objects.link(o)
+
+
+for fbx, png in extra.get("parts", []):
+    load_part(fbx, png)
 
 block_p = os.path.join(tmp_dir, "geometry_block.txt")
 if not os.path.isfile(block_p):

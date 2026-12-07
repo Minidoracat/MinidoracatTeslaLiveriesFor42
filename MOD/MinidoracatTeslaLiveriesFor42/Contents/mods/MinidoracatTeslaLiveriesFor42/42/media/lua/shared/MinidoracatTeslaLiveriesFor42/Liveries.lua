@@ -169,3 +169,51 @@ MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     name = "Crew Transport",
     colors = { { h = 0.167, s = 0.475, v = 0.795 } },
 }
+MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
+    api = 1,
+    id = "MinidoracatTeslaLiveriesFor42_Cybertruck_TacticalBlack",
+    base = "MinidoracatTesla_Cybertruck",
+    uv = 1,
+    name = "Tactical Patrol",
+    colors = { { h = 0.6, s = 0.642, v = 0.164 } },
+}
+MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
+    api = 1,
+    id = "MinidoracatTeslaLiveriesFor42_Cybertruck_DesertOverland",
+    base = "MinidoracatTesla_Cybertruck",
+    uv = 1,
+    name = "Desert Overland",
+    colors = { { h = 0.107, s = 0.926, v = 0.677 } },
+}
+MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
+    api = 1,
+    id = "MinidoracatTeslaLiveriesFor42_Model3_FireCommand",
+    base = "MinidoracatTesla_Model3",
+    uv = 1,
+    name = "Fire Department",
+    colors = { { h = 0.167, s = 0.487, v = 0.76 } },
+}
+MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
+    api = 1,
+    id = "MinidoracatTeslaLiveriesFor42_ModelX_Ambulance",
+    base = "MinidoracatTesla_ModelX",
+    uv = 1,
+    name = "Ambulance",
+    colors = { { h = 0.171, s = 1, v = 0.787 } },
+}
+MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
+    api = 1,
+    id = "MinidoracatTeslaLiveriesFor42_ModelX_Signature",
+    base = "MinidoracatTesla_ModelX",
+    uv = 1,
+    name = "Signature",
+    colors = { { h = 0.975, s = 1, v = 0.454 } },
+}
+MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
+    api = 1,
+    id = "MinidoracatTeslaLiveriesFor42_Roadster_Starman",
+    base = "MinidoracatTesla_Roadster",
+    uv = 1,
+    name = "Starman",
+    colors = { { h = 0.985, s = 1, v = 0.544 } },
+}

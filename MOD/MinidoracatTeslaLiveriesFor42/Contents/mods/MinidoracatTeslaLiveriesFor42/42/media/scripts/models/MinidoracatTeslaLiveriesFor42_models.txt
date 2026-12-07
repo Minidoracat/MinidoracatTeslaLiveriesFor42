@@ -1,0 +1,35 @@
+module Base
+{
+    /* The pack's own parts (scripts/vehicles/MinidoracatTeslaLiveriesFor42_Parts.txt), built by scripts/blender/parts.py
+       in the car's body mesh frame (no offset, like the main MOD's push bar MinidoracatTesla_<Car>_PushBar), coloured by
+       the pack's palette. Two UV layers: vehiclewheel reads its uv from the second (B42 modding pitfalls). */
+    model MinidoracatTeslaLiveriesFor42_Cybertruck_LedBar
+    {
+        mesh = vehicles/MinidoracatTeslaLiveriesFor42_Cybertruck_LedBar,
+        texture = Vehicles/MinidoracatTeslaLiveriesFor42_Parts,
+        shader = vehiclewheel,
+        static = true,
+        invertX = false,
+        scale = 0.5495,
+    }
+
+    model MinidoracatTeslaLiveriesFor42_ModelS_Aero
+    {
+        mesh = vehicles/MinidoracatTeslaLiveriesFor42_ModelS_Aero,
+        texture = Vehicles/MinidoracatTeslaLiveriesFor42_Parts,
+        shader = vehiclewheel,
+        static = true,
+        invertX = false,
+        scale = 0.5495,
+    }
+
+    model MinidoracatTeslaLiveriesFor42_Roadster_Starman
+    {
+        mesh = vehicles/MinidoracatTeslaLiveriesFor42_Roadster_Starman,
+        texture = Vehicles/MinidoracatTeslaLiveriesFor42_Parts,
+        shader = vehiclewheel,
+        static = true,
+        invertX = false,
+        scale = 0.5495,
+    }
+}

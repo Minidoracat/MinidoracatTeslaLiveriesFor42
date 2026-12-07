@@ -262,4 +262,82 @@ module Base
             texture = Vehicles/MinidoracatTeslaLiveriesFor42_ModelX_CrewTransport,
         }
     }
+    vehicle MinidoracatTeslaLiveriesFor42_Cybertruck_TacticalBlack
+    {
+        template! = MinidoracatTesla_Body_Cybertruck,
+        carModelName = MinidoracatTesla_Cybertruck,
+        template = MinidoracatTesla_Lightbar_Cybertruck/part/lightbar,
+        lightbar
+        {
+            soundSiren = VehicleSiren,
+            leftCol = 1;0;0,
+            rightCol = 0;0;1,
+        }
+        skin
+        {
+            texture = Vehicles/MinidoracatTeslaLiveriesFor42_Cybertruck_TacticalBlack,
+        }
+    }
+    vehicle MinidoracatTeslaLiveriesFor42_Cybertruck_DesertOverland
+    {
+        template! = MinidoracatTesla_Body_Cybertruck,
+        carModelName = MinidoracatTesla_Cybertruck,
+        template = MinidoracatTesla_PushBar_Cybertruck/part/TeslaPushBar,
+        template = MinidoracatTeslaLiveriesFor42_LedBar_Cybertruck/part/TeslaLiveryLedBar,
+        skin
+        {
+            texture = Vehicles/MinidoracatTeslaLiveriesFor42_Cybertruck_DesertOverland,
+        }
+    }
+    vehicle MinidoracatTeslaLiveriesFor42_Model3_FireCommand
+    {
+        template! = MinidoracatTesla_Body_Model3,
+        carModelName = MinidoracatTesla_Model3,
+        template = MinidoracatTesla_LightbarRed_Model3/part/lightbar,
+        lightbar
+        {
+            soundSiren = VehicleSiren,
+            leftCol = 1;0;0,
+            rightCol = 1;0;0,
+        }
+        skin
+        {
+            texture = Vehicles/MinidoracatTeslaLiveriesFor42_Model3_FireCommand,
+        }
+    }
+    vehicle MinidoracatTeslaLiveriesFor42_ModelX_Ambulance
+    {
+        template! = MinidoracatTesla_Body_ModelX,
+        carModelName = MinidoracatTesla_ModelX,
+        template = MinidoracatTesla_LightbarBlue_ModelX/part/lightbar,
+        lightbar
+        {
+            soundSiren = VehicleSiren,
+            leftCol = 0;0;1,
+            rightCol = 0;0;1,
+        }
+        skin
+        {
+            texture = Vehicles/MinidoracatTeslaLiveriesFor42_ModelX_Ambulance,
+        }
+    }
+    vehicle MinidoracatTeslaLiveriesFor42_ModelX_Signature
+    {
+        template! = MinidoracatTesla_Body_ModelX,
+        carModelName = MinidoracatTesla_ModelX,
+        skin
+        {
+            texture = Vehicles/MinidoracatTeslaLiveriesFor42_ModelX_Signature,
+        }
+    }
+    vehicle MinidoracatTeslaLiveriesFor42_Roadster_Starman
+    {
+        template! = MinidoracatTesla_Body_Roadster,
+        carModelName = MinidoracatTesla_Roadster,
+        template = MinidoracatTeslaLiveriesFor42_Starman_Roadster/part/TeslaLiveryStarman,
+        skin
+        {
+            texture = Vehicles/MinidoracatTeslaLiveriesFor42_Roadster_Starman,
+        }
+    }
 }

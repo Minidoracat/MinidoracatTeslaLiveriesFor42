@@ -25,6 +25,12 @@ Included Liveries:
 - Base.MinidoracatTeslaLiveriesFor42_ModelS_MobileMechanics — Mobile Mechanics (Tesla Model S (Plaid), uv=1)
 - Base.MinidoracatTeslaLiveriesFor42_ModelY_SkyBlueRide — Sky Blue Ride (Tesla Model Y (Performance), uv=1)
 - Base.MinidoracatTeslaLiveriesFor42_ModelX_CrewTransport — Crew Transport (Tesla Model X (Plaid), uv=1)
+- Base.MinidoracatTeslaLiveriesFor42_Cybertruck_TacticalBlack — Tactical Patrol (Tesla Cybertruck (Cyberbeast), uv=1, lightbar)
+- Base.MinidoracatTeslaLiveriesFor42_Cybertruck_DesertOverland — Desert Overland (Tesla Cybertruck (Cyberbeast), uv=1, push bar)
+- Base.MinidoracatTeslaLiveriesFor42_Model3_FireCommand — Fire Department (Tesla Model 3 (Performance), uv=1, lightbar (red))
+- Base.MinidoracatTeslaLiveriesFor42_ModelX_Ambulance — Ambulance (Tesla Model X (Plaid), uv=1, lightbar (blue))
+- Base.MinidoracatTeslaLiveriesFor42_ModelX_Signature — Signature (Tesla Model X (Plaid), uv=1)
+- Base.MinidoracatTeslaLiveriesFor42_Roadster_Starman — Starman (Tesla Roadster (2.5 Sport), uv=1)
 
 Installation
 ------------
@@ -54,3 +60,4 @@ Source 3D model attributions (for the underlying vehicle body meshes):
 - Tesla Model Y (Performance): "2026 Tesla Model Y Performance" by BloxBloger (https://sketchfab.com/3d-models/2026-tesla-model-y-performance-8a0bc252f9da4015a02a7bd99efd4847) — CC BY-NC 4.0 (http://creativecommons.org/licenses/by-nc/4.0/)
 - Tesla Model X (Plaid): "Tesla Model X" by Abdul.Hannan (https://sketchfab.com/3d-models/tesla-model-x-6a5469a1b776431cb1e1e17a72a2c4f5) — CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)
 - Tesla Model S (Plaid): "Tesla Model S Plaid" by ValentunW (Lals) (https://sketchfab.com/3d-models/tesla-model-s-plaid-9de8855fae324e6cbbb83c9b5288c961) — CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)
+- Tesla Roadster (2.5 Sport): "2008 Tesla Roadster" by the 86 guy (https://sketchfab.com/3d-models/2008-tesla-roadster-317dabbe5e824948a92091f7bd39c2de) — CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)

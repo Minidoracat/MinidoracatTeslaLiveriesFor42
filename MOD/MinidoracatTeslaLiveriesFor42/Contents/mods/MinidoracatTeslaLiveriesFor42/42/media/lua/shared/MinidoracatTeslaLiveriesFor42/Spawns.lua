@@ -8,9 +8,11 @@
 -- Weights sit next to the vanilla cars of the same job (VehicleZoneDefinition.lua): police specials are
 -- CarLightsPolice 60 and PickUpVanLightsPolice 35; taxis are 5 in parking stalls and 10 at the airport shuttle;
 -- the camo pickups are 1 in farm zones; the main MOD's Cybertruck is 2 in "good" and its Cybercab 1 in parking stalls;
--- the airport service lot has vanilla's airport security pickup at 20 and its Mobile Mechanics van at 10.
--- The police liveries go in "police" like the vanilla ones, so each one spawns at any town's station (11 x 5 = 55
--- next to vanilla's 100 there); Airport Security goes in the airport service lot with vanilla's security pickup.
+-- the airport service lot has vanilla's airport security pickup at 20 and its Mobile Mechanics van at 10; the fire
+-- station's two pickups are 50 each, the hospital's ambulance van 100; the sports lot is CarLuxury and SportsCar at 50.
+-- The police liveries go in "police" like the vanilla ones, so each one spawns at any town's station (12 x 5 = 60
+-- next to vanilla's 100 there); Airport Security goes in the airport service lot with vanilla's security pickup; the
+-- fire command car and the ambulance go in "fire" and "ambulance" at 10 (about one in eleven there).
 -- Zones are ones the map or a vehicle story actually rolls: the story-only tables at the end of
 -- VehicleZoneDefinition.lua (trades, delivery, professional, middleClass, struggling) never spawn anything, and
 -- "evacuee" is never rolled either: the stories pass "Evacuee" as the car's loot table (RVSDeadEnd.java:106).
@@ -62,6 +64,14 @@ add("Service", "airportservice", "MinidoracatTesla_ModelS", "ModelS_MobileMechan
 add("Service", "parkingstall", "MinidoracatTesla_ModelY", "ModelY_SkyBlueRide", 1)
 add("Showcase", "airportservice", "MinidoracatTesla_ModelX", "ModelX_CrewTransport", 5)
 add("Showcase", "good", "MinidoracatTesla_Cybertruck", "Cybertruck_GraffitiCamo", 1)
+-- third batch
+add("Police", "police", "MinidoracatTesla_Cybertruck", "Cybertruck_TacticalBlack", 5)
+add("Military", "farm", "MinidoracatTesla_Cybertruck", "Cybertruck_DesertOverland", 1)
+add("Military", "trailerpark", "MinidoracatTesla_Cybertruck", "Cybertruck_DesertOverland", 1)
+add("Service", "fire", "MinidoracatTesla_Model3", "Model3_FireCommand", 10)
+add("Service", "ambulance", "MinidoracatTesla_ModelX", "ModelX_Ambulance", 10)
+add("Showcase", "good", "MinidoracatTesla_ModelX", "ModelX_Signature", 1)
+add("Showcase", "sport", "MinidoracatTesla_Roadster", "Roadster_Starman", 1)
 
 -- Scales the rows as every mod's file-level code left them: a pack row another mod re-weighted keeps its weight at
 -- 1 and gets that weight scaled otherwise, its index stays, and a row it deleted stays deleted. The engine fires this

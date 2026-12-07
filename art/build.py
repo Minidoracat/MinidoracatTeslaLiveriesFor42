@@ -30,8 +30,11 @@ def bake(key, spec, out_dir, to_mod):
     if to_mod:
         cmd += ["--mod", str(MOD_DIR), "--mod-id", MOD_ID, "--id", spec["id"], "--name", spec["name"]]
         for key in ("lightbar", "pushbar", "taxi_sign"):  # 主 MOD 0.17.0 起的共用配件；範本行的順序由 bake.js 決定
-            if spec.get(key):
-                cmd.append("--" + key.replace("_", "-"))
+            if spec.get(key):                             # lightbar 可寫 "red"／"blue"（燈罩兩側同色），True 是紅藍
+                cmd += ["--" + key.replace("_", "-")] + ([spec[key]] if isinstance(spec[key], str) else [])
+        for p in spec.get("parts", []):                     # 外觀包自帶零件：<車>_<名> → <MOD>_<名>_<車>/part/TeslaLivery<名>
+            car, name = p.split("_", 1)
+            cmd += ["--part", f"{MOD_ID}_{name}_{car}/part/TeslaLivery{name}"]
     else:
         cmd += ["--out", str(out_dir / "skin.png")]
     r = subprocess.run(cmd, cwd=MAIN_REPO, capture_output=True, text=True, encoding="utf-8", errors="replace")
@@ -41,11 +44,19 @@ def bake(key, spec, out_dir, to_mod):
 
 
 def preview(spec, out_dir):
+    import json
     from PIL import Image
     # 遊戲預設把車輛貼圖縮到 512（Core.java:3072-3087，maxVehicleTextureSize 預設 2）：預覽用 512 才看得出字在遊戲裡糊不糊
     Image.open(out_dir / "skin.png").resize((512, 512), Image.BOX).save(out_dir / "skin512.png")
+    # 零件：主 MOD 的推桿、外觀包自帶的（spec["parts"] 列 models_X/vehicles 底下的短名）；stow：要收起來拍的車門（S3 軟頂）
+    main_media = MAIN_REPO / "MOD/MinidoracatTeslaFor42/Contents/mods/MinidoracatTeslaFor42/42/media"
+    parts = [[str(main_media / "models_X/vehicles/MinidoracatTesla_Cybertruck_PushBar.fbx"),
+              str(main_media / "textures/Vehicles/MinidoracatTesla_Armor.png")]] if spec.get("pushbar") else []
+    parts += [[str(MOD_DIR / f"42/media/models_X/vehicles/{MOD_ID}_{p}.fbx"),
+               str(MOD_DIR / f"42/media/textures/Vehicles/{MOD_ID}_Parts.png")] for p in spec.get("parts", [])]
+    (out_dir / "extra.json").write_text(json.dumps({"parts": parts, "stow": spec.get("stow", [])}), encoding="utf-8")
     r = subprocess.run([BLENDER, "-b", "--factory-startup", "--python", str(REPO / "art/preview_blender.py"), "--",
-                        spec["car"], str(out_dir / "skin512.png"), str(out_dir)],
+                        spec["car"], str(out_dir / "skin512.png"), str(out_dir), str(out_dir / "extra.json")],
                        cwd=MAIN_REPO, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if "PREVIEW DONE" not in r.stdout:
         sys.exit(f"Blender 預覽失敗：{r.stdout[-2000:]}{r.stderr[-2000:]}")

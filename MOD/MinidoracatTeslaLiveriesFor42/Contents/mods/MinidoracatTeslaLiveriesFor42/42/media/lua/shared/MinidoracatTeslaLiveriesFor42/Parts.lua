@@ -1,0 +1,70 @@
+-- The pack's own parts (scripts/vehicles/MinidoracatTeslaLiveriesFor42_Parts.txt): S7's wing and splitter, M5's roof
+-- LED bar, S3's spacesuit dummy. No item, setAllModelsVisible false: the engine never shows or hides them
+-- (VehiclePart.java:148-162), so the init shows the model, then the main MOD puts the car's window glass back last
+-- (a translucent pane drawn before the part would hide it; MinidoracatTeslaAPI.glassLast, absent on an older main MOD:
+-- the part still shows). Our own init names, so the main MOD's kit code (Upgrades.lua A.sync) never moves them.
+require "MinidoracatTesla/API"
+
+MinidoracatTeslaLiveriesFor42 = MinidoracatTeslaLiveriesFor42 or {}
+local M = MinidoracatTeslaLiveriesFor42
+M.Init, M.Create = M.Init or {}, M.Create or {}
+
+local STARMAN = "TeslaLiveryStarman"
+
+local function glassLast(vehicle)
+    local api = MinidoracatTeslaAPI
+    if api and api.glassLast then api.glassLast(vehicle) end
+end
+
+-- every load, both sides (VehiclePart.java:955-972 for an admin repair too)
+function M.Init.Part(vehicle, part)
+    part:setModelVisible("Default", true)
+    glassLast(vehicle)
+end
+
+-- S3: the dummy sits in the driver's seat, so it gives way to a real driver. Each client works it out from the
+-- seats it already syncs (the main MOD's RemoteSeat.lua reads other players' seats the same way); the server always
+-- shows it and keeps no state. setModelVisible again with the same value does nothing (BaseVehicle.java:1719-1763), so
+-- the tick just sets what it wants; a model that comes back lands after the glass, so the glass goes last again then.
+-- OnTick runs only while a Starman car is loaded on this client.
+M.watched = {}              -- vehicle id -> the dummy shown on the last tick
+local watching = 0
+local function tick()
+    for vid, shown in pairs(M.watched) do
+        local v = getVehicleById(vid)
+        local part = v and v:getPartById(STARMAN)
+        if not part then    -- unloaded, or the id is another car now
+            M.watched[vid] = nil
+            watching = watching - 1
+        else
+            local want = v:getCharacter(0) == nil and v:isSeatInstalled(0)
+            part:setModelVisible("Default", want)
+            if want and not shown then glassLast(v) end
+            M.watched[vid] = want
+        end
+    end
+    if watching == 0 then Events.OnTick.Remove(tick) end
+end
+M.tick = tick
+
+function M.Init.Starman(vehicle, part)
+    M.Init.Part(vehicle, part)
+    if isServer() then return end
+    local vid = vehicle:getId()
+    if M.watched[vid] == nil then
+        watching = watching + 1
+        if watching == 1 then Events.OnTick.Add(tick) end
+    end
+    M.watched[vid] = true
+end
+
+-- S3 spawns with its soft top down. create runs once per car (VehicleParts.java:240-241; `created` is saved,
+-- VehiclePart.java:543, 609) after the SoftTop part's own create shut it (parts go in script order, ours last), on
+-- the server or in SP before any client has the car, so no swing to play: the open state goes out with the car.
+-- A player who shuts it keeps it shut across saves; an admin repair does not run create again.
+function M.Create.Starman(vehicle, part)
+    if isClient() then return end
+    local top = vehicle:getPartById("SoftTop")
+    local door = top and top:getInventoryItem() and top:getDoor()
+    if door then door:setOpen(true) end
+end

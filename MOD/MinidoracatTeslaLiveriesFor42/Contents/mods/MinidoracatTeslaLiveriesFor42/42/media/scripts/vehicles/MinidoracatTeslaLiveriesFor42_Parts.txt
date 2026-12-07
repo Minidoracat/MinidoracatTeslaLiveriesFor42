@@ -1,0 +1,69 @@
+module Base
+{
+    /* The pack's own parts. A livery's vehicle (written by the main MOD's bake.js --part) adds one after its template!
+       line and the main MOD's parts:
+           template = MinidoracatTeslaLiveriesFor42_<Name>_<Car>/part/TeslaLivery<Name>,
+       Only the part, as with the main MOD's push bar (MinidoracatTesla_PushBar.txt): a whole template would copy its
+       empty physics over the car. Last in the car's part list, so every part of the car keeps its index.
+       No item and category nodisplay: not in the mechanics window or the car's condition, nothing to fit, repair or
+       salvage. setAllModelsVisible false: the engine never shows or hides the model; our init does
+       (lua/shared/MinidoracatTeslaLiveriesFor42/Parts.lua). Template names and part ids are published ids: a save
+       finds a part by its id, and a changed Starman id would run its create again. */
+
+    /* M5 Desert Overland: an LED bar on the roof's front edge, a look only (no light) */
+    template vehicle MinidoracatTeslaLiveriesFor42_LedBar_Cybertruck
+    {
+        part TeslaLiveryLedBar
+        {
+            category = nodisplay,
+            setAllModelsVisible = false,
+            model Default
+            {
+                file = MinidoracatTeslaLiveriesFor42_Cybertruck_LedBar,
+            }
+            lua
+            {
+                init = MinidoracatTeslaLiveriesFor42.Init.Part,
+            }
+        }
+    }
+
+    /* S7 Pikes Peak: the rear wing on two struts from the rear bumper (behind the lifted tailgate's sweep) and the
+       front splitter under the bumper */
+    template vehicle MinidoracatTeslaLiveriesFor42_Aero_ModelS
+    {
+        part TeslaLiveryAero
+        {
+            category = nodisplay,
+            setAllModelsVisible = false,
+            model Default
+            {
+                file = MinidoracatTeslaLiveriesFor42_ModelS_Aero,
+            }
+            lua
+            {
+                init = MinidoracatTeslaLiveriesFor42.Init.Part,
+            }
+        }
+    }
+
+    /* S3 Starman: the spacesuit dummy in the driver's seat, hidden on each client while someone drives; the car spawns
+       with its soft top down (create) */
+    template vehicle MinidoracatTeslaLiveriesFor42_Starman_Roadster
+    {
+        part TeslaLiveryStarman
+        {
+            category = nodisplay,
+            setAllModelsVisible = false,
+            model Default
+            {
+                file = MinidoracatTeslaLiveriesFor42_Roadster_Starman,
+            }
+            lua
+            {
+                create = MinidoracatTeslaLiveriesFor42.Create.Starman,
+                init = MinidoracatTeslaLiveriesFor42.Init.Starman,
+            }
+        }
+    }
+}

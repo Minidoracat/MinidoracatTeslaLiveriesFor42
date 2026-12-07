@@ -10,7 +10,7 @@ import math
 
 from PIL import Image, ImageDraw
 
-from common import WHITE, blank, box, font, hexrgb, rect, sides, text
+from common import GOLD, INK, WHITE, blank, box, font, hexrgb, polygon, rect, sides, text
 
 
 def _layer(img, size, center, draw, angle=0):
@@ -154,6 +154,162 @@ def crew_transport_modelx(car):
     return v
 
 
+# ---------------------------------------------------------------- C2 Model 3 消防指揮車（Fire Department）
+# 照緬因州 Kennebunk 消防局的 Model 3：白車身、窗下一道金色細腰線、前門後段一個消防十字徽，後門金字黑邊。
+# 單位名換成原版的 Fire Department，十字徽自畫。Model 3 的門在貼圖上最小，只放一個大字 FIRE；
+# 真車前葉子板的 CAR 1 不畫（葉子板靠輪拱，UV 拉長，預覽糊成一團黑）。
+FIRE_RED = hexrgb("#c41e24")
+
+
+def _fire_cross(img, center, r):
+    """自畫的消防十字徽：金邊紅十字（四臂往外張開、末端 V 形缺口），中間白圓金框。"""
+    def draw(layer, d):
+        c = layer.width / 2
+        arm = [(-0.16, 0.12), (-0.5, 1.0), (0, 0.82), (0.5, 1.0), (0.16, 0.12)]     # (橫, 往外)，單位 r
+        for fill, s in ((GOLD, 1.0), (FIRE_RED, 0.86)):
+            for a in range(4):
+                ox, oy = math.cos(a * math.pi / 2), math.sin(a * math.pi / 2)
+                d.polygon([(c + (-u * oy + v * ox) * r * s, c + (u * ox + v * oy) * r * s) for u, v in arm], fill=fill)
+        d.ellipse((c - r * 0.34, c - r * 0.34, c + r * 0.34, c + r * 0.34), fill=GOLD)
+        d.ellipse((c - r * 0.27, c - r * 0.27, c + r * 0.27, c + r * 0.27), fill=WHITE)
+    _layer(img, int(2 * r + 8), center, draw)
+
+
+def fire_command_model3(car):
+    bold = font("bahnschrift.ttf", 220, "Bold")
+    cond = font("bahnschrift.ttf", 220, "Bold Condensed")
+
+    def side(img, X):
+        rect(img, box(X, 560, 300, 1520, 322), GOLD)                       # 腰線 22 px（再細縮到 512 就斷）；門把 y 325 以下
+        _fire_cross(img, (X(905), 440), 92)
+        text(img, "FIRE", bold, (X(1225), 445), GOLD, height=126, stroke=7, stroke_fill=INK)   # 後門 x 1100–1385
+
+    v = sides(car, side)
+    v["top"], v["front"] = blank(car, "top"), blank(car, "front")
+    v["rear"] = r = blank(car, "rear")
+    text(r, "FIRE DEPT", cond, (455, 362), GOLD, height=56, stroke=4, stroke_fill=INK)     # 後車廂蓋；車牌燈孔在 x 607–651
+    return v
+
+
+# ---------------------------------------------------------------- C3 Model X 救護應變車（Ambulance）
+# 照荷蘭 UMCG 的 Model X：螢光黃車身、前門到鷗翼門前段一片紅藍斜紋（上緣往前傾）、鷗翼門上藍字 AMBULANCE，
+# 引擎蓋前緣藍字、車鼻一道紅藍斜紋；後葉子板放自畫的生命之星。
+EMS_YELLOW = "#dfe42a"
+EMS_RED, EMS_BLUE = hexrgb("#d3202b"), hexrgb("#1d4fb8")
+
+
+def _stripes(img, X, x0, y0, x1, y1, period, w, lean, colors):
+    """左視圖框 (x0, y0)–(x1, y1) 裡一排斜紋：每 period px 一條寬 w 的平行四邊形，上緣比下緣往車頭 lean px，
+    顏色依序輪流；X() 鏡射，右視圖照樣往車頭傾。"""
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    for i, x in enumerate(range(x0 - period, x1 + lean + period, period)):
+        d.polygon([(X(x), y1), (X(x + w), y1), (X(x + w - lean), y0), (X(x - lean), y0)], fill=colors[i % len(colors)])
+    a, _, b, _ = box(X, x0, y0, x1, y1)
+    img.alpha_composite(layer.crop((a, y0, b, y1)), (a, y0))
+
+
+def _star_of_life(img, center, r):
+    """自畫的生命之星：三條藍色寬臂交成六角、白框，中間一根白杖。"""
+    def draw(layer, d):
+        c = layer.width / 2
+        for fill, s in ((WHITE, 1.0), (EMS_BLUE, 0.86)):
+            for a in (0, 60, 120):
+                t = math.radians(a)
+                ux, uy, vx, vy = math.sin(t), -math.cos(t), math.cos(t), math.sin(t)
+                hw, hl = r * 0.21 * s + (1 - s) * r * 0.1, r * s
+                d.polygon([(c + ux * hl + vx * hw, c + uy * hl + vy * hw), (c + ux * hl - vx * hw, c + uy * hl - vy * hw),
+                           (c - ux * hl - vx * hw, c - uy * hl - vy * hw), (c - ux * hl + vx * hw, c - uy * hl + vy * hw)],
+                          fill=fill)
+        d.rectangle((c - r * 0.05, c - r * 0.6, c + r * 0.05, c + r * 0.6), fill=WHITE)
+    _layer(img, int(2 * r + 8), center, draw)
+
+
+def ambulance_modelx(car):
+    semi = font("bahnschrift.ttf", 220, "Bold SemiCondensed")
+    blue = EMS_BLUE
+
+    def side(img, X):
+        _stripes(img, X, 650, 385, 1100, 595, 120, 62, 70, (EMS_RED, EMS_BLUE))   # 門把（y ≤375）以下，前輪拱後到前門後緣
+        text(img, "AMBULANCE", semi, (X(1335), 425), blue, height=72)           # 鷗翼門，在斜紋之後（藍字壓到藍紋會看不見）
+        _star_of_life(img, (X(1730), 350), 56)                                  # 後葉子板 x 1550–1900、y 290–410
+
+    v = sides(car, side)
+    v["top"] = t = blank(car, "top")
+    text(t, "AMBULANCE", semi, (544, 250), blue, height=62, angle=180)          # 引擎蓋前緣（y 150 起），從車頭前方讀
+    v["front"] = f = blank(car, "front")
+    _stripes(f, lambda x: x, 300, 395, 790, 430, 70, 36, 22, (EMS_RED, EMS_BLUE))
+    v["rear"] = r = blank(car, "rear")
+    text(r, "AMBULANCE", semi, (544, 472), blue, height=66)                    # 避開 y 416–427 的不可塗條
+    return v
+
+
+# ---------------------------------------------------------------- S2 Signature 告別版（Model X）
+# 照 2026 Signature 版：石榴紅單色車身，車尾金色草寫 Signature（金色車頭徽與卡鉗不在可塗範圍）。
+GARNET = "#7b1424"
+
+
+def signature_modelx(car):
+    v = sides(car, lambda img, X: None)
+    v["top"], v["front"] = blank(car, "top"), blank(car, "front")
+    v["rear"] = r = blank(car, "rear")
+    # 草寫字筆畫細，縮到 512 糊成一片：同色描邊 5 px 加粗（同 C5 Robotaxi 的做法）
+    text(r, "Signature", font("segoeprb.ttf", 220), (544, 476), GOLD, height=78, stroke=5, stroke_fill=GOLD)
+    return v
+
+
+def signature_models(car):
+    """S2 的 Model S：同一個石榴紅；車尾字放在尾燈之間、TESLA 字下方的行李箱蓋（尾視圖 y 345–405）"""
+    v = sides(car, lambda img, X: None)
+    v["top"], v["front"] = blank(car, "top"), blank(car, "front")
+    v["rear"] = r = blank(car, "rear")
+    text(r, "Signature", font("segoeprb.ttf", 220), (512, 374), GOLD, height=50, stroke=5, stroke_fill=GOLD)
+    return v
+
+
+# ---------------------------------------------------------------- S7 Model S 爬山賽車
+# 照 2023 年 Pikes Peak 那台 Model S Plaid：黑車身、引擎蓋偏右幾道白縱紋、紅色下緣；貼紙照計畫頁的大色塊做法：
+# 前門大車號、後門一個大贊助商字（用遊戲原版的 Fossoil，鐵則 5），其他小貼紙不畫。大尾翼與前鏟是自帶零件。
+RACE_BLACK = "#141518"
+RACE_RED = hexrgb("#c8161d")
+
+
+def hill_climb_models(car):
+    bold = font("bahnschrift.ttf", 220, "Bold")
+    semi = font("bahnschrift.ttf", 220, "Bold SemiCondensed")
+
+    def side(img, X):
+        rect(img, box(X, 600, 548, 1390, 568), RACE_RED)                     # 兩個輪拱之間的門檻
+        text(img, "23", bold, (X(895), 410), WHITE, height=170)               # 前門：門把下方整個門高
+        text(img, "FOSSOIL", semi, (X(1240), 420), RACE_RED, width=250, stroke=6, stroke_fill=WHITE)
+
+    v = sides(car, side)
+    v["top"] = t = blank(car, "top")
+    # 引擎蓋：車頭朝上，圖的右邊是車的右側；四道紋從車頭往擋風玻璃，後端往中線收一點
+    for k in range(4):
+        x0 = 560 + k * 56
+        polygon(t, [(x0 + 18, 150), (x0 + 52, 150), (x0 + 34, 575), (x0, 575)], WHITE)
+    v["front"] = f = blank(car, "front")
+    # 車頭視圖的左邊是車的右側：紋接到鼻頭（引擎蓋前緣 y 290–400）
+    for k in range(4):
+        x0 = 452 - k * 42
+        polygon(f, [(x0, 290), (x0 - 26, 290), (x0 - 34, 402), (x0 - 8, 402)], WHITE)
+    v["rear"] = blank(car, "rear")
+    return v
+
+
+# ---------------------------------------------------------------- S3 初代 Roadster 太空人
+# 照 2018 年送上太空的那台：櫻桃紅單色車身（Midnight Cherry Red 一類的深紅金屬漆），沒有字；
+# 駕駛座的太空衣假人是外觀包自帶的零件模型，不在貼圖上。
+CHERRY = "#8e0f1a"
+
+
+def plain(car):
+    v = sides(car, lambda img, X: None)
+    v.update({name: blank(car, name) for name in ("top", "front", "rear")})
+    return v
+
+
 # ---------------------------------------------------------------- 登記表（鍵與 id 發布後永不改）
 LIVERIES = {
     "ModelS_MobileMechanics": dict(car="model_s", id="MobileMechanics", name="Mobile Mechanics",
@@ -164,4 +320,20 @@ LIVERIES = {
     "ModelX_CrewTransport": dict(car="model_x", id="CrewTransport", name="Crew Transport",
                                  base="white", finish="gloss", blend="smooth", lightbar=False,
                                  draw=crew_transport_modelx),
+    "Model3_FireCommand": dict(car="model_3", id="FireCommand", name="Fire Department",
+                               base="white", finish="gloss", blend="smooth", lightbar="red",
+                               draw=fire_command_model3),
+    "ModelX_Ambulance": dict(car="model_x", id="Ambulance", name="Ambulance",
+                             base=EMS_YELLOW, finish="gloss", blend="smooth", lightbar="blue",
+                             draw=ambulance_modelx),
+    "ModelX_Signature": dict(car="model_x", id="Signature", name="Signature",
+                             base=GARNET, finish="gloss", blend="smooth", draw=signature_modelx),
+    "ModelS_Signature": dict(car="model_s", id="Signature", name="Signature",
+                             base=GARNET, finish="gloss", blend="smooth", draw=signature_models),
+    "ModelS_PikesPeak": dict(car="model_s", id="PikesPeak", name="Pikes Peak",
+                             base=RACE_BLACK, finish="gloss", blend="smooth", draw=hill_climb_models,
+                             parts=["ModelS_Aero"]),
+    "Roadster_Starman": dict(car="roadster", id="Starman", name="Starman",
+                             base=CHERRY, finish="gloss", blend="smooth", draw=plain,
+                             parts=["Roadster_Starman"], stow=["SoftTop"]),
 }

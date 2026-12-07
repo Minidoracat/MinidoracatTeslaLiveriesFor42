@@ -290,6 +290,61 @@ def graffiti_camo(car):
     return _views(car, side, top=top, rear=rear)
 
 
+# ---------------------------------------------------------------- M2 消光黑戰術巡邏車（Tactical Patrol）
+# 照 UP.FIT 的 Cybertruck 展示車：消光黑車身，不鏽鋼窗下飾條露出亮灰，前後門一個斜體灰色大字標（廠牌字換成自繪的
+# TACTICAL 與六角徽），門檻上方一排紅藍短條（真車是側裙 LED，這裡畫在漆上、不會亮）。車頭沒有推桿（兩張真車照片都沒有）。
+BLACK2 = hexrgb("#1c1e21")
+STEEL = hexrgb("#9aa0a6")
+RED2, BLUE2 = hexrgb("#d0242c"), hexrgb("#2457d6")
+
+
+def _italic(img, s, fnt, center, fill, height, slant=0.22):
+    """斜體字：先正著畫在透明圖層，再以字的中線為軸往右上錯切（Bahnschrift 沒有斜體）。"""
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    text(layer, s, fnt, center, fill, height=height)
+    layer = layer.transform(img.size, Image.AFFINE, (1, slant, -slant * center[1], 0, 1, 0), resample=Image.BICUBIC)
+    img.alpha_composite(layer)
+
+
+def _hex_badge(img, center, r, fill, cut):
+    """自畫的六角徽：外框六角形，中間一個朝上的 V 形箭頭（cut 是挖空的顏色＝車身色）。"""
+    cx, cy = center
+    hexagon = lambda k: [(cx + math.cos(math.pi / 6 + i * math.pi / 3) * r * k, cy + math.sin(math.pi / 6 + i * math.pi / 3) * r * k)
+                         for i in range(6)]
+    polygon(img, hexagon(1.0), fill)
+    polygon(img, hexagon(0.8), cut)
+    w = r * 0.5
+    polygon(img, [(cx - w, cy + r * 0.32), (cx, cy - r * 0.38), (cx + w, cy + r * 0.32), (cx + w * 0.55, cy + r * 0.32),
+                  (cx, cy - r * 0.06), (cx - w * 0.55, cy + r * 0.32)], fill)
+
+
+def tactical_patrol(car):
+    bold = font(*BOLD)
+
+    def side(img, X):
+        rect(img, box(X, 560, 300, 1340, 314), STEEL)            # 窗下的不鏽鋼飾條
+        _hex_badge(img, (X(630), 418), 60, STEEL, BLACK2)
+        _italic(img, "TACTICAL", bold, (X(1030), 420), STEEL, 105)
+        text(img, "RAPID RESPONSE", font(*COND), (X(960), 512), STEEL, height=48)
+        for i, x in enumerate(range(600, 1300, 100)):          # 門檻上方的紅藍短條
+            rect(img, box(X, x, 566, x + 78, 580), RED2 if i % 2 else BLUE2)
+
+    return _views(car, side,
+                  rear=lambda im: _italic(im, "TACTICAL", bold, (470, 392), STEEL, 84))   # 尾門 x≈770 有保留徽章
+
+
+# ---------------------------------------------------------------- M5 沙色越野改裝（Desert Overland）
+# 照 UP INVINCIBLE 改裝車：亮面沙色車身，前車廂蓋（含車頭燈條上方那一帶）槍灰；鋼製前保桿用主 MOD 的推桿，
+# 擋風玻璃上緣的白色 LED 燈條是外觀包自帶的零件（不在貼圖上）。
+GUNMETAL = hexrgb("#4a4d50")
+
+
+def desert_overland(car):
+    return _views(car, lambda img, X: None,
+                  top=lambda im: rect(im, (0, 0, im.width, 330), GUNMETAL),       # 引擎蓋 y 90–330
+                  front=lambda im: rect(im, (0, 0, im.width, 400), GUNMETAL))    # 車頭燈條以上（上帶 y 311–387）
+
+
 # ---------------------------------------------------------------- 登記表（鍵與 id 發布後永不改）
 LIVERIES = {
     "Cybertruck_PoliceStealth": dict(car="cybertruck", id="PoliceStealth", name="Louisville Police Stealth",
@@ -307,4 +362,10 @@ LIVERIES = {
                                 base="stainless", finish="matte", blend="hard", lightbar=False, draw=rust_wrap),
     "Cybertruck_GraffitiCamo": dict(car="cybertruck", id="GraffitiCamo", name="Graffiti Camo",
                                     base="#45494d", finish="matte", blend="hard", lightbar=False, draw=graffiti_camo),
+    "Cybertruck_TacticalBlack": dict(car="cybertruck", id="TacticalBlack", name="Tactical Patrol",
+                                     base="#1c1e21", finish="matte", blend="smooth", lightbar=True,
+                                     draw=tactical_patrol),
+    "Cybertruck_DesertOverland": dict(car="cybertruck", id="DesertOverland", name="Desert Overland",
+                                      base="#c6a66b", finish="gloss", blend="smooth", pushbar=True,
+                                      parts=["Cybertruck_LedBar"], draw=desert_overland),
 }
