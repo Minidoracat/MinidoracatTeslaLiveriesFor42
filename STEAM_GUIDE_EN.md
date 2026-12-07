@@ -54,17 +54,18 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 === ⚙️ Sandbox Settings
 On the "Tesla Collection Liveries" page in the sandbox settings. Each number scales the spawn weight: 2 doubles it, 0 turns the group off.
 [table]
-[tr][th]Option[/th][th]Default[/th][th]Range[/th][th]Liveries[/th][/tr]
-[tr][td]Police liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]The 12 police liveries (Airport Security included)[/td][/tr]
-[tr][td]Military-style liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]Urban Camo, Recon Green, Rust Wrap[/td][/tr]
-[tr][td]Service liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]Taxi, Robotaxi, Sky Blue Ride, Mobile Mechanics[/td][/tr]
-[tr][td]Showcase liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]Graffiti Camo, Crew Transport[/td][/tr]
+[tr][th]Option[/th][th]Default[/th][th]Range[/th][th]Liveries[/th][th]Settings file key[/th][/tr]
+[tr][td]Police liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]The 12 police liveries (Airport Security included)[/td][td]PoliceSpawnMultiplier[/td][/tr]
+[tr][td]Military-style liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]Urban Camo, Recon Green, Rust Wrap[/td][td]MilitarySpawnMultiplier[/td][/tr]
+[tr][td]Service liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]Taxi, Robotaxi, Sky Blue Ride, Mobile Mechanics[/td][td]ServiceSpawnMultiplier[/td][/tr]
+[tr][td]Showcase liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]Graffiti Camo, Crew Transport[/td][td]ShowcaseSpawnMultiplier[/td][/tr]
 [/table]
 [list]
-[*] [b]Editing the server's settings file[/b]: the key is MinidoracatTeslaLiveriesFor42.PoliceSpawnMultiplier; for the other three, replace Police with Military, Service or Showcase
+[*] [b]Settings file keys[/b]: when you edit <server name>_SandboxVars.lua on a dedicated server, the keys sit inside MinidoracatTeslaLiveriesFor42 = { … }
 [*] [b]Tune each livery and zone[/b]: we recommend our [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812410742]Minidoracat Vehicle Spawn Control[/url]; the weights it shows already include these multipliers
 [*] [b]If you set both[/b]: weights set in Vehicle Spawn Control take priority, and 0 here does not override them
-[*] [b]When it takes effect[/b]: after a server restart or reloading the save, only in areas the game has not loaded yet; cars already on the map stay as they are
+[*] [b]When it takes effect[/b]: after a server restart or reloading the save, and only for cars that spawn after that; cars already on the map stay as they are
+[*] [b]With Vehicle Spawn Control's parking lot refill on[/b]: vanilla only spawns cars in areas loaded for the first time; the refill adds cars to visited areas, and those cars use the new weights too
 [/list]
 === ⚠️ Before Removing This Mod
 [list]

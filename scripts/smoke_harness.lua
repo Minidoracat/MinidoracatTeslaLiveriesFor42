@@ -78,13 +78,14 @@ end
 -- 生成表：用假的生成區、API 與 Events 跑真的 Spawns.lua，回傳 { [區名] = { ["Base.<id>"] = spawnChance } }（觸發沙盒事件前）、
 -- 有沒有丟錯、Spawns.lua 問過但不存在的區（拼錯或大小寫不對：引擎轉小寫查表，VehicleType.java:160,173，那一列就靜默不生成）、
 -- 以及它註冊在 OnInitGlobalModData 的函式。preset 是先放進區裡的假原版車（{ [區名] = { [鍵] = 機率 } }）。
--- 原版會生車的小寫鍵：地圖停車區與車輛故事會抽的（故事傳 "Evacuee" 這類大寫名，查表前轉小寫）。故意不列：
--- VehicleZoneDefinition.lua 結尾的 trades、delivery、professional、struggling（只是表，沒有任何程式抽）；
+-- 原版會生車的小寫鍵：地圖停車區與車輛故事會抽的（引擎轉小寫查表）。故意不列：
+-- VehicleZoneDefinition.lua 結尾的 trades、delivery、professional、struggling，以及 evacuee（只是表，沒有任何程式抽；
+-- 故事傳的 "Evacuee" 是車內戰利品表 specificContainer，不是生成區：RVSDeadEnd.java:106、RandomizedWorldBase.java:298-309）；
 -- luxuryDealership、middleClass（含大寫、引擎查不到）；business2–12（指向 business 同一張表，要用就寫 business）。
 local ZONES = { "parkingstall", "trailerpark", "bad", "medium", "good", "sport", "junkyard", "trafficjamw", "trafficjame",
     "trafficjamn", "trafficjams", "police", "prison", "fire", "ranger", "mccoy", "carpenter", "postal", "spiffo", "ambulance",
     "radio", "fossoil", "scarlet", "massgenfac", "transit", "kyheralds", "lectromax", "knoxdisti", "advertising",
-    "airportshuttle", "airportservice", "farm", "business", "network3", "normalburnt", "specialburnt", "evacuee", "racecar" }
+    "airportshuttle", "airportservice", "farm", "business", "network3", "normalburnt", "specialburnt", "racecar" }
 local function snapshot()
     local out = {}
     for z, def in pairs(VehicleZoneDistribution) do
@@ -298,6 +299,25 @@ VehicleZoneDistribution[z0].vehicles[key0] = nil
 SandboxVars = vars({ [owner[k0]] = 2 })
 for _, h in ipairs(others) do h() end
 check(VehicleZoneDistribution[z0].vehicles[key0] == nil, "別的 MOD 在事件前刪掉的列（" .. k0 .. "）不會被放回去")
+
+local _, _, _, _, rew = runSpawns(1, function(name) return bases[name] end, VANILLA)
+local row0 = VehicleZoneDistribution[z0].vehicles[key0]
+row0.spawnChance, row0.index = 0.25, 3
+SandboxVars = vars()
+for _, h in ipairs(rew) do h() end
+check(VehicleZoneDistribution[z0].vehicles[key0] == row0 and row0.spawnChance == 0.25 and row0.index == 3,
+    "別的 MOD 在事件前改過權重的列（" .. k0 .. "），倍率 1 時保留它的權重與 index")
+SandboxVars = vars({ [owner[k0]] = 2 })
+for _, h in ipairs(rew) do h() end
+check(row0.spawnChance == 0.5, "同一列之後改倍率 2，是它改過的權重 × 2（不在上一次的結果上再乘）")
+
+local _, _, _, _, rep = runSpawns(1, function(name) return bases[name] end, VANILLA)
+SandboxVars = vars({ [owner[k0]] = 0 })
+for _, h in ipairs(rep) do h() end
+VehicleZoneDistribution[z0].vehicles = {}
+SandboxVars = vars()
+for _, h in ipairs(rep) do h() end
+check(next(VehicleZoneDistribution[z0].vehicles) == nil, "倍率 0 拿掉列之後別的 MOD 換掉整張區表，改回 1 不會把列放進新表")
 
 local read = {}
 local spy = setmetatable({}, { __index = function(_, k) read[k] = true; return 1 end })

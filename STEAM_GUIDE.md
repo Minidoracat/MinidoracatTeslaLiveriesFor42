@@ -54,17 +54,18 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 === ⚙️ 沙盒設定
 在沙盒設定的「特斯拉官方外觀包」頁。數字是生成權重的倍率：2 是兩倍權重，0 是不生成。
 [table]
-[tr][th]選項[/th][th]預設[/th][th]範圍[/th][th]管哪幾款[/th][/tr]
-[tr][td]警車外觀生成倍率[/td][td]1[/td][td]0～10[/td][td]12 款警車（含 Airport Security）[/td][/tr]
-[tr][td]軍用風外觀生成倍率[/td][td]1[/td][td]0～10[/td][td]Urban Camo、Recon Green、Rust Wrap[/td][/tr]
-[tr][td]公務與載客外觀生成倍率[/td][td]1[/td][td]0～10[/td][td]Taxi、Robotaxi、Sky Blue Ride、Mobile Mechanics[/td][/tr]
-[tr][td]官方特別塗裝生成倍率[/td][td]1[/td][td]0～10[/td][td]Graffiti Camo、Crew Transport[/td][/tr]
+[tr][th]選項[/th][th]預設[/th][th]範圍[/th][th]管哪幾款[/th][th]設定檔鍵名[/th][/tr]
+[tr][td]警車外觀生成倍率[/td][td]1[/td][td]0～10[/td][td]12 款警車（含 Airport Security）[/td][td]PoliceSpawnMultiplier[/td][/tr]
+[tr][td]軍用風外觀生成倍率[/td][td]1[/td][td]0～10[/td][td]Urban Camo、Recon Green、Rust Wrap[/td][td]MilitarySpawnMultiplier[/td][/tr]
+[tr][td]公務與載客外觀生成倍率[/td][td]1[/td][td]0～10[/td][td]Taxi、Robotaxi、Sky Blue Ride、Mobile Mechanics[/td][td]ServiceSpawnMultiplier[/td][/tr]
+[tr][td]官方特別塗裝生成倍率[/td][td]1[/td][td]0～10[/td][td]Graffiti Camo、Crew Transport[/td][td]ShowcaseSpawnMultiplier[/td][/tr]
 [/table]
 [list]
-[*] [b]直接改伺服器設定檔[/b]：鍵名是 MinidoracatTeslaLiveriesFor42.PoliceSpawnMultiplier，另外三個把 Police 換成 Military、Service、Showcase
+[*] [b]設定檔鍵名[/b]：專用伺服器直接改 <伺服器名>_SandboxVars.lua 時，鍵在 MinidoracatTeslaLiveriesFor42 = { … } 底下
 [*] [b]想逐款、逐區調整[/b]：推薦搭配我們的 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812410742]Minidoracat Vehicle Spawn Control[/url]，它顯示的權重已經乘過這裡的倍率
 [*] [b]兩邊都設時[/b]：Vehicle Spawn Control 裡設定的權重優先，這裡設 0 也蓋不掉
-[*] [b]什麼時候生效[/b]：改完要重開伺服器或重新讀檔，只影響還沒載入過的區域，已經在地圖上的車不會變
+[*] [b]什麼時候生效[/b]：改完要重開伺服器或重新讀檔，只影響之後才生成的車，已經在地圖上的車不會變
+[*] [b]開了 Vehicle Spawn Control 的停車場補車時[/b]：原版只在第一次載入的區域生車；補車會在去過的舊區補車，補出的車也照新的權重
 [/list]
 === ⚠️ 移除本 MOD 前
 [list]

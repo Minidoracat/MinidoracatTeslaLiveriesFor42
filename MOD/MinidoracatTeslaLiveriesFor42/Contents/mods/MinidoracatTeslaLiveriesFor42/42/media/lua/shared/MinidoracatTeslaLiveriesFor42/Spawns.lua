@@ -12,7 +12,8 @@
 -- next to vanilla's 100 there). Airport Security too: vanilla's airport security pickup also comes out of police-zone
 -- rolls, swapped in near the airport (ProfessionVehicles.lua:104).
 -- Zones are ones the map or a vehicle story actually rolls: the story-only tables at the end of
--- VehicleZoneDefinition.lua (trades, delivery, professional, middleClass, struggling) never spawn anything.
+-- VehicleZoneDefinition.lua (trades, delivery, professional, middleClass, struggling) never spawn anything, and
+-- "evacuee" is never rolled either: the stories pass "Evacuee" as the car's loot table (RVSDeadEnd.java:106).
 require "MinidoracatTesla/API"
 
 local Z = VehicleZoneDistribution
@@ -62,9 +63,10 @@ add("Service", "parkingstall", "MinidoracatTesla_ModelY", "ModelY_SkyBlueRide", 
 add("Showcase", "airportservice", "MinidoracatTesla_ModelX", "ModelX_CrewTransport", 1)
 add("Showcase", "good", "MinidoracatTesla_Cybertruck", "Cybertruck_GraffitiCamo", 1)
 
--- Rewrites every row from its base weight, so firing twice never compounds. Only rows still in the zone table
--- (or ones this handler removed) are touched: a row another mod deleted or a zone table it replaced stays as it
--- left it. 0 removes the row: a zero-weight row is still picked when the roll falls past every other weight
+-- Scales each row from the weight it had the first time this ran (after every mod's file-level code), so a mod that
+-- re-weighted a pack row keeps its weight at 1 and firing twice never compounds. Only spawnChance changes; rows
+-- another mod deleted, or a zone table it replaced, stay as it left them. 0 takes the row out (kept here to put back
+-- into the same table): a zero-weight row is still picked when the roll falls past every other weight
 -- (IsoChunk.java:1316-1330). VehicleType caches the zones on first use (VehicleType.java:135), so the cache is
 -- dropped in case anything read it before this ran.
 Events.OnInitGlobalModData.Add(function()
@@ -73,9 +75,12 @@ Events.OnInitGlobalModData.Add(function()
         local m = tonumber(s and s[r.class .. "SpawnMultiplier"]) or 1
         local z = VehicleZoneDistribution[r.zone]
         local v = z and z.vehicles
-        if v and (v[r.key] or r.removed) then
-            v[r.key] = m > 0 and { index = -1, spawnChance = r.chance * m } or nil
-            r.removed = not (m > 0)
+        local row = v and (v[r.key] or (r.removedFrom == v and r.row))
+        if row then
+            r.row, r.base = row, r.base or tonumber(row.spawnChance) or r.chance
+            row.spawnChance = r.base * m
+            v[r.key] = m > 0 and row or nil
+            r.removedFrom = not (m > 0) and v or nil
         end
     end
     VehicleType.Reset()
