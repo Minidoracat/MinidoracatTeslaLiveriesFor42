@@ -29,8 +29,9 @@ def bake(key, spec, out_dir, to_mod):
         cmd += [f"--{v}", str(vdir / f"{v}.png")]
     if to_mod:
         cmd += ["--mod", str(MOD_DIR), "--mod-id", MOD_ID, "--id", spec["id"], "--name", spec["name"]]
-        if spec["lightbar"]:
-            cmd.append("--lightbar")
+        for key in ("lightbar", "pushbar", "taxi_sign"):  # 主 MOD 0.17.0 起的共用配件；範本行的順序由 bake.js 決定
+            if spec.get(key):
+                cmd.append("--" + key.replace("_", "-"))
     else:
         cmd += ["--out", str(out_dir / "skin.png")]
     r = subprocess.run(cmd, cwd=MAIN_REPO, capture_output=True, text=True, encoding="utf-8", errors="replace")

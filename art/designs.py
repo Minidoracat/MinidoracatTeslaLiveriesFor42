@@ -114,7 +114,8 @@ LIVERIES = {
                                         base="#1c1d1f", finish="gloss", blend="smooth", lightbar=True,
                                         draw=police_bw_cybertruck),
     "Model3_Taxi": dict(car="model_3", id="Taxi", name="Taxi",
-                        base="#f4b50f", finish="gloss", blend="smooth", lightbar=False, draw=taxi_model3),
+                        base="#f4b50f", finish="gloss", blend="smooth", lightbar=False, taxi_sign=True,
+                        draw=taxi_model3),
     "ModelY_Robotaxi": dict(car="model_y", id="Robotaxi", name="Robotaxi",
                             base="#a3121d", finish="gloss", blend="smooth", lightbar=False, draw=robotaxi_modely),
 }

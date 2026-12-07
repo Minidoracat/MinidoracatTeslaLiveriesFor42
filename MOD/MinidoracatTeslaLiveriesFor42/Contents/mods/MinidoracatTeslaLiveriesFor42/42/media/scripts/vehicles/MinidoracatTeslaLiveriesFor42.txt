@@ -29,6 +29,7 @@ module Base
     {
         template! = MinidoracatTesla_Body_Model3,
         carModelName = MinidoracatTesla_Model3,
+        template = MinidoracatTesla_TaxiSign_Model3/part/TeslaTaxiSign,
         skin
         {
             texture = Vehicles/MinidoracatTeslaLiveriesFor42_Model3_Taxi,
@@ -111,6 +112,7 @@ module Base
             leftCol = 1;0;0,
             rightCol = 0;0;1,
         }
+        template = MinidoracatTesla_PushBar_ModelY/part/TeslaPushBar,
         skin
         {
             texture = Vehicles/MinidoracatTeslaLiveriesFor42_ModelY_PoliceBlackWhite,
@@ -143,6 +145,7 @@ module Base
             leftCol = 1;0;0,
             rightCol = 0;0;1,
         }
+        template = MinidoracatTesla_PushBar_ModelY/part/TeslaPushBar,
         skin
         {
             texture = Vehicles/MinidoracatTeslaLiveriesFor42_ModelY_PoliceStripes,

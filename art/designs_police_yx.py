@@ -163,13 +163,13 @@ def police_checker_modelx(car):
 # ---------------------------------------------------------------- 登記表（鍵與 id 發布後永不改）
 LIVERIES = {
     "ModelY_PoliceBlackWhite": dict(car="model_y", id="PoliceBlackWhite", name="Muldraugh Police",
-                                    base="#1c1d1f", finish="gloss", blend="smooth", lightbar=True,
+                                    base="#1c1d1f", finish="gloss", blend="smooth", lightbar=True, pushbar=True,
                                     draw=police_bw_modely),
     "ModelY_PoliceWhiteOrange": dict(car="model_y", id="PoliceWhiteOrange", name="Airport Security",
                                      base="white", finish="gloss", blend="smooth", lightbar=True,
                                      draw=airport_modely),
     "ModelY_PoliceStripes": dict(car="model_y", id="PoliceStripes", name="Sheriff Deputy",
-                                 base="white", finish="gloss", blend="smooth", lightbar=True,
+                                 base="white", finish="gloss", blend="smooth", lightbar=True, pushbar=True,
                                  draw=sheriff_stripes_modely),
     "ModelX_PoliceChecker": dict(car="model_x", id="PoliceChecker", name="State Police Checker",
                                  base=BLUE, finish="gloss", blend="smooth", lightbar=True,
