@@ -8,7 +8,7 @@ MOD 本體（Steam Workshop）：
 https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [olist]
 [*] [b]同時啟用兩個 MOD[/b]：Minidoracat Tesla Collection 與本外觀包
-[*] [b]找到外觀車[/b]：外觀車和原版的車混在同一些地點出現：警察局停車場有警車外觀；一般停車場有計程車與 Robotaxi，機場接駁站也有計程車；高級住宅區與農場偶爾有都市迷彩 Cybertruck
+[*] [b]找到外觀車[/b]：外觀車和原版的車混在同一些地點出現：一般停車場有計程車與 Robotaxi，機場接駁站也有計程車；警車外觀（警察局停車場）和都市迷彩 Cybertruck（高級住宅區、農場）很少見
 [*] [b]開起來和原廠車一樣[/b]：鑰匙、充電、哨兵、露營、手機 App 都照 Tesla Collection 的說明；手機 App 顯示的是外觀的名稱
 [/olist]
 === 🎨 外觀清單

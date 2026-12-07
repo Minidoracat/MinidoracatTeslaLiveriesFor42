@@ -1,7 +1,7 @@
 --[[
 煙霧測試骨架：用假的 PZ 全域載入**真正的** MOD Lua，跑行為情境並斷言結果。
 
-    lua scripts/smoke_harness.lua        （repo 根目錄執行；標準 Lua 5.x 即可）
+    lua scripts/smoke_harness.lua        （repo 根目錄執行；標準 Lua 5.3 以上：用到 math.type 與 read("a")）
 
 為什麼需要（兩類 luac -p 抓不到的錯誤，皆為正式服實際事故）：
 - 改函式簽章漏改呼叫點：語法完全合法，要等該路徑真的執行才炸
@@ -45,8 +45,7 @@ do
     for name, body in txt:gmatch("vehicle%s+([%w_]+)%s*(%b{})") do
         local skins = 0
         for _ in body:gmatch("%f[%w]skin%s*{") do skins = skins + 1 end
-        scripts[name] = { model = body:match("carModelName%s*=%s*([%w_]+)"), skins = skins,
-                          lightbar = body:find("MinidoracatTesla_Lightbar_", 1, true) ~= nil }
+        scripts[name] = { model = body:match("carModelName%s*=%s*([%w_]+)"), skins = skins }
     end
 end
 
@@ -76,10 +75,12 @@ local function problems(def)
     return p
 end
 
--- 生成表：用假的生成區與 API 跑真的 Spawns.lua，回傳 { [區名] = { ["Base.<id>"] = spawnChance } }
+-- 生成表：用假的生成區與 API 跑真的 Spawns.lua，回傳 { [區名] = { ["Base.<id>"] = spawnChance } }、有沒有丟錯、
+-- 以及 Spawns.lua 問過但不存在的區（拼錯或大小寫不對：引擎轉小寫查表，VehicleType.java:160,173，那一列就靜默不生成）
 local ZONES = { "good", "farm", "police", "parkingstall", "airportshuttle", "fire", "ambulance", "spiffo", "fossoil" }
 local function runSpawns(liveryApi, hasBase)
-    VehicleZoneDistribution = {}
+    local missing = {}
+    VehicleZoneDistribution = setmetatable({}, { __index = function(_, k) missing[k] = true end })
     for _, z in ipairs(ZONES) do VehicleZoneDistribution[z] = { vehicles = {} } end
     MinidoracatTeslaAPI = {
         LIVERY_API = liveryApi,
@@ -93,7 +94,7 @@ local function runSpawns(liveryApi, hasBase)
             out[z][k] = v.spawnChance
         end
     end
-    return out, ok, err
+    return out, ok, err, missing
 end
 
 function require(name)
@@ -124,8 +125,11 @@ end
 check(scriptCount == #defs, "車輛腳本 " .. scriptCount .. " 台＝登記 " .. #defs .. " 款")
 
 print("情境二：生成表只生成登記過的外觀，每款至少一個生成區")
-local spawned, ok, err = runSpawns(1, function() return true end)
+local bases = {} -- 主 MOD 只認得登記檔用到的原車；拼錯的 base 在遊戲裡 baseOf 回 nil、整列不生成
+for _, def in ipairs(defs) do bases[def.base] = true end
+local spawned, ok, err, missing = runSpawns(1, function(name) return bases[name] end)
 check(ok, "Spawns.lua 跑完" .. (ok and "" or "：" .. tostring(err)))
+check(next(missing) == nil, "生成區名稱都存在（小寫）" .. (next(missing) and "：問了 " .. next(missing) or ""))
 local reach = {}
 for zone, list in pairs(spawned) do
     for key, chance in pairs(list) do
@@ -138,17 +142,26 @@ end
 for id in pairs(ids) do check(reach[id], id .. " 會在世界上生成") end
 
 print("情境三：反面：舊版主 MOD、缺那台車時不生成")
-local none = runSpawns(nil, function() return true end)
-check(next(none) == nil, "主 MOD 沒有外觀框架（LIVERY_API 不存在）時一台都不生成")
-local noCt = runSpawns(1, function(name) return name ~= "MinidoracatTesla_Cybertruck" end)
-local ctLeft, others = false, false
-for _, list in pairs(noCt) do
-    for key in pairs(list) do
-        local def = ids[key:match("^Base%.(.+)$")]
-        if def and def.base == "MinidoracatTesla_Cybertruck" then ctLeft = true else others = true end
+local none, okNone, errNone = runSpawns(nil, function() return true end)
+check(okNone and next(none) == nil, "主 MOD 沒有外觀框架（LIVERY_API 不存在）時一台都不生成、不丟錯"
+    .. (okNone and "" or "：" .. tostring(errNone)))
+for gone in pairs(bases) do
+    local rows, okGone, errGone = runSpawns(1, function(name) return bases[name] and name ~= gone end)
+    local left, seenBase = false, {}
+    for _, list in pairs(rows) do
+        for key in pairs(list) do
+            local def = ids[key:match("^Base%.(.+)$")]
+            if def then
+                seenBase[def.base] = true
+                if def.base == gone then left = true end
+            end
+        end
     end
+    local othersAll = true
+    for b in pairs(bases) do if b ~= gone and not seenBase[b] then othersAll = false end end
+    check(okGone and not left and othersAll, "主 MOD 沒有 " .. gone .. " 時只少生它的外觀"
+        .. (okGone and "" or "：" .. tostring(errGone)))
 end
-check(not ctLeft and others, "主 MOD 沒有 Cybertruck 時只少生 Cybertruck 的外觀")
 
 print("情境四：檢查本身抓得到違規（植入壞的登記）")
 local bad = { api = 1, id = MOD_ID .. "_Cybertruck_BurntTest", base = "MinidoracatTesla_Cybertruck", name = "X",

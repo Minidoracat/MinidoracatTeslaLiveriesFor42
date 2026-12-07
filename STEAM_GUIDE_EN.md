@@ -8,7 +8,7 @@ The mod (Steam Workshop):
 https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [olist]
 [*] [b]Enable both mods[/b]: Minidoracat Tesla Collection and this livery pack
-[*] [b]Find a livery car[/b]: livery cars spawn among the vanilla cars in the same places: police station lots have the police livery; ordinary parking lots have the taxi and the Robotaxi, and airport shuttle stops have taxis too; upscale neighborhoods and farms now and then have the Urban Camo Cybertruck
+[*] [b]Find a livery car[/b]: livery cars spawn among the vanilla cars in the same places: ordinary parking lots have the taxi and the Robotaxi, and airport shuttle stops have taxis too; the police livery (police station lots) and the Urban Camo Cybertruck (upscale neighborhoods, farms) are rare
 [*] [b]Same as the factory car[/b]: keys, charging, Sentry, Camp and the phone app work as described in the Tesla Collection guide; the phone app shows the livery name
 [/olist]
 === 🎨 Livery List
