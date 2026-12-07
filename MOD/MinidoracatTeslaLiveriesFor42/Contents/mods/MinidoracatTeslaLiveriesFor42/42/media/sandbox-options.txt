@@ -1,0 +1,25 @@
+VERSION = 1,
+
+option MinidoracatTeslaLiveriesFor42.PoliceSpawnMultiplier
+{
+    type = double, min = 0.0, max = 10.0, default = 1.0,
+    page = MinidoracatTeslaLiveriesFor42, translation = MinidoracatTeslaLiveriesFor42_PoliceSpawnMultiplier,
+}
+
+option MinidoracatTeslaLiveriesFor42.MilitarySpawnMultiplier
+{
+    type = double, min = 0.0, max = 10.0, default = 1.0,
+    page = MinidoracatTeslaLiveriesFor42, translation = MinidoracatTeslaLiveriesFor42_MilitarySpawnMultiplier,
+}
+
+option MinidoracatTeslaLiveriesFor42.ServiceSpawnMultiplier
+{
+    type = double, min = 0.0, max = 10.0, default = 1.0,
+    page = MinidoracatTeslaLiveriesFor42, translation = MinidoracatTeslaLiveriesFor42_ServiceSpawnMultiplier,
+}
+
+option MinidoracatTeslaLiveriesFor42.ShowcaseSpawnMultiplier
+{
+    type = double, min = 0.0, max = 10.0, default = 1.0,
+    page = MinidoracatTeslaLiveriesFor42, translation = MinidoracatTeslaLiveriesFor42_ShowcaseSpawnMultiplier,
+}

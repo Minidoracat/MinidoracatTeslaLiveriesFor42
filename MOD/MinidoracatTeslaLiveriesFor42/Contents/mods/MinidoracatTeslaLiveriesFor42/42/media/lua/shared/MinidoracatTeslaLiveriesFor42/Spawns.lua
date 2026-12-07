@@ -1,5 +1,8 @@
--- World spawns for the official liveries, at file top level like the main MOD's shared/MinidoracatTesla/Spawns.lua:
--- VehicleSpawnControl snapshots VehicleZoneDistribution on OnInitGlobalModData, so later edits are lost.
+-- World spawns for the official liveries. The base rows go in at file top level like the main MOD's
+-- shared/MinidoracatTesla/Spawns.lua; the sandbox multipliers (sandbox-options.txt, one per class) go on in
+-- OnInitGlobalModData: SandboxVars only holds the save's or server's values after SandboxOptions.load()
+-- (IsoWorld.java:1909), the event fires later from GlobalModData.init() (IsoWorld.java:2022), and this shared file
+-- registers before VehicleSpawnControl's server file (MVSC_Server.lua:375), so its snapshot sees the scaled weights.
 -- Guard from the livery author guide (section 4): an older Tesla Collection without the livery framework, or one
 -- without that car, spawns none of them (it would spawn an empty shell or a car that is not a Tesla).
 -- Weights sit next to the vanilla cars of the same job (VehicleZoneDefinition.lua): police specials are
@@ -11,16 +14,35 @@ local Z = VehicleZoneDistribution
 local API = MinidoracatTeslaAPI
 if not (Z and API and (API.LIVERY_API or 0) >= 1) then return end
 
-local function add(zone, base, id, chance)
+local rows = {}
+
+-- class picks the sandbox option that scales the row: MinidoracatTeslaLiveriesFor42.<class>SpawnMultiplier
+local function add(class, zone, base, id, chance)
     local z = Z[zone]
     if z and z.vehicles and API.baseOf(base) then
-        z.vehicles["Base.MinidoracatTeslaLiveriesFor42_" .. id] = { index = -1, spawnChance = chance }
+        local key = "Base.MinidoracatTeslaLiveriesFor42_" .. id
+        z.vehicles[key] = { index = -1, spawnChance = chance }
+        rows[#rows + 1] = { class = class, zone = zone, key = key, chance = chance }
     end
 end
 
-add("good", "MinidoracatTesla_Cybertruck", "Cybertruck_UrbanCamo", 1)
-add("farm", "MinidoracatTesla_Cybertruck", "Cybertruck_UrbanCamo", 1)
-add("police", "MinidoracatTesla_Cybertruck", "Cybertruck_PoliceBlackWhite", 5)
-add("parkingstall", "MinidoracatTesla_Model3", "Model3_Taxi", 1)
-add("airportshuttle", "MinidoracatTesla_Model3", "Model3_Taxi", 3)
-add("parkingstall", "MinidoracatTesla_ModelY", "ModelY_Robotaxi", 1)
+add("Military", "good", "MinidoracatTesla_Cybertruck", "Cybertruck_UrbanCamo", 1)
+add("Military", "farm", "MinidoracatTesla_Cybertruck", "Cybertruck_UrbanCamo", 1)
+add("Police", "police", "MinidoracatTesla_Cybertruck", "Cybertruck_PoliceBlackWhite", 5)
+add("Service", "parkingstall", "MinidoracatTesla_Model3", "Model3_Taxi", 1)
+add("Service", "airportshuttle", "MinidoracatTesla_Model3", "Model3_Taxi", 3)
+add("Service", "parkingstall", "MinidoracatTesla_ModelY", "ModelY_Robotaxi", 1)
+
+-- Rewrites every row from its base weight, so firing twice never compounds; the zone table is looked up again
+-- because something may have replaced it since load. 0 removes the row: a zero-weight row is still picked when
+-- the roll falls past every other weight (IsoChunk.java:1316-1330).
+Events.OnInitGlobalModData.Add(function()
+    local s = SandboxVars and SandboxVars.MinidoracatTeslaLiveriesFor42
+    for _, r in ipairs(rows) do
+        local m = tonumber(s and s[r.class .. "SpawnMultiplier"]) or 1
+        local z = VehicleZoneDistribution[r.zone]
+        if z and z.vehicles then
+            z.vehicles[r.key] = m > 0 and { index = -1, spawnChance = r.chance * m } or nil
+        end
+    end
+end)

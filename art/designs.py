@@ -5,9 +5,7 @@
 import math
 import random
 
-from PIL import ImageDraw
-
-from common import VIEWS, blank, font, hexrgb, polygon, rect, text
+from common import INK, VIEWS, WHITE, GOLD, badge, blank, box, checker, font, hexrgb, polygon, rect, sides, text
 
 
 # ---------------------------------------------------------------- M1 都市迷彩
@@ -45,49 +43,6 @@ def urban_camo(car):
         _shards(img, 1206 + i, CAMO)
         views[v] = img
     return views
-
-
-# ---------------------------------------------------------------- 共用
-INK = hexrgb("#17181a")
-WHITE = hexrgb("#f1f1ee")
-GOLD = hexrgb("#d2ab5f")
-
-
-def sides(car, draw_side):
-    """左右兩張側視圖：draw_side(img, X) 用左視圖的 x 座標畫，X() 換成這張圖的 x（右視圖左右對調，字照樣正著寫）。"""
-    out = {}
-    for v in ("left", "right"):
-        img = blank(car, v)
-        w = img.width
-        draw_side(img, (lambda x, w=w: w - x) if v == "right" else (lambda x: x))
-        out[v] = img
-    return out
-
-
-def box(X, x0, y0, x1, y1):
-    a, b = sorted((X(x0), X(x1)))
-    return (a, y0, b, y1)
-
-
-def badge(img, center, r, ring, star):
-    """自畫的七角星警徽（不用真實機關徽章）。"""
-    cx, cy = center
-    d = ImageDraw.Draw(img)
-    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=ring)
-    d.ellipse((cx - r * 0.84, cy - r * 0.84, cx + r * 0.84, cy + r * 0.84), fill=INK)
-    pts = []
-    for k in range(14):
-        a = -math.pi / 2 + k * math.pi / 7
-        rr = r * (0.74 if k % 2 == 0 else 0.36)
-        pts.append((cx + math.cos(a) * rr, cy + math.sin(a) * rr))
-    d.polygon(pts, fill=star)
-
-
-def checker(img, x0, x1, y0, sq=16, rows=2, a=INK, b=WHITE):
-    for r in range(rows):
-        for i in range(int((x1 - x0) // sq) + 1):
-            x = x0 + i * sq
-            rect(img, (x, y0 + r * sq, x + sq - 1, y0 + (r + 1) * sq - 1), a if (i + r) % 2 == 0 else b)
 
 
 # ---------------------------------------------------------------- P1 Cybertruck 黑白警車（Louisville Police）
@@ -161,3 +116,9 @@ LIVERIES = {
     "ModelY_Robotaxi": dict(car="model_y", id="Robotaxi", name="Robotaxi",
                             base="#a3121d", finish="gloss", blend="smooth", lightbar=False, draw=robotaxi_modely),
 }
+
+# 第二批起每組一個檔（designs_<組>.py，只從 common 匯入），各自的 LIVERIES 併進來
+import designs_cybertruck, designs_police_model3, designs_police_yx, designs_service  # noqa: E402,E401
+
+for _m in (designs_police_model3, designs_police_yx, designs_cybertruck, designs_service):
+    LIVERIES.update(_m.LIVERIES)

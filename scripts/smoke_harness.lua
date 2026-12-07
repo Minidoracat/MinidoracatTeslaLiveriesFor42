@@ -75,18 +75,11 @@ local function problems(def)
     return p
 end
 
--- 生成表：用假的生成區與 API 跑真的 Spawns.lua，回傳 { [區名] = { ["Base.<id>"] = spawnChance } }、有沒有丟錯、
--- 以及 Spawns.lua 問過但不存在的區（拼錯或大小寫不對：引擎轉小寫查表，VehicleType.java:160,173，那一列就靜默不生成）
+-- 生成表：用假的生成區、API 與 Events 跑真的 Spawns.lua，回傳 { [區名] = { ["Base.<id>"] = spawnChance } }（觸發沙盒事件前）、
+-- 有沒有丟錯、Spawns.lua 問過但不存在的區（拼錯或大小寫不對：引擎轉小寫查表，VehicleType.java:160,173，那一列就靜默不生成）、
+-- 以及它註冊在 OnInitGlobalModData 的函式。preset 是先放進區裡的假原版車（{ [區名] = { [鍵] = 機率 } }）。
 local ZONES = { "good", "farm", "police", "parkingstall", "airportshuttle", "fire", "ambulance", "spiffo", "fossoil" }
-local function runSpawns(liveryApi, hasBase)
-    local missing = {}
-    VehicleZoneDistribution = setmetatable({}, { __index = function(_, k) missing[k] = true end })
-    for _, z in ipairs(ZONES) do VehicleZoneDistribution[z] = { vehicles = {} } end
-    MinidoracatTeslaAPI = {
-        LIVERY_API = liveryApi,
-        baseOf = function(name) return hasBase(name) and ("Base." .. name) or nil end,
-    }
-    local ok, err = pcall(dofile, ROOT .. "/lua/shared/" .. MOD_ID .. "/Spawns.lua")
+local function snapshot()
     local out = {}
     for z, def in pairs(VehicleZoneDistribution) do
         for k, v in pairs(def.vehicles) do
@@ -94,7 +87,23 @@ local function runSpawns(liveryApi, hasBase)
             out[z][k] = v.spawnChance
         end
     end
-    return out, ok, err, missing
+    return out
+end
+local function runSpawns(liveryApi, hasBase, preset)
+    local missing = {}
+    VehicleZoneDistribution = setmetatable({}, { __index = function(_, k) missing[k] = true end })
+    for _, z in ipairs(ZONES) do VehicleZoneDistribution[z] = { vehicles = {} } end
+    for z, list in pairs(preset or {}) do
+        for k, chance in pairs(list) do VehicleZoneDistribution[z].vehicles[k] = { index = -1, spawnChance = chance } end
+    end
+    MinidoracatTeslaAPI = {
+        LIVERY_API = liveryApi,
+        baseOf = function(name) return hasBase(name) and ("Base." .. name) or nil end,
+    }
+    local handlers = {}
+    Events = { OnInitGlobalModData = { Add = function(fn) handlers[#handlers + 1] = fn end } }
+    local ok, err = pcall(dofile, ROOT .. "/lua/shared/" .. MOD_ID .. "/Spawns.lua")
+    return snapshot(), ok, err, missing, handlers
 end
 
 function require(name)
@@ -142,8 +151,9 @@ end
 for id in pairs(ids) do check(reach[id], id .. " 會在世界上生成") end
 
 print("情境三：反面：舊版主 MOD、缺那台車時不生成")
-local none, okNone, errNone = runSpawns(nil, function() return true end)
-check(okNone and next(none) == nil, "主 MOD 沒有外觀框架（LIVERY_API 不存在）時一台都不生成、不丟錯"
+local none, okNone, errNone, _, noneHandlers = runSpawns(nil, function() return true end)
+check(okNone and next(none) == nil and #noneHandlers == 0,
+    "主 MOD 沒有外觀框架（LIVERY_API 不存在）時一台都不生成、不掛沙盒事件、不丟錯"
     .. (okNone and "" or "：" .. tostring(errNone)))
 for gone in pairs(bases) do
     local rows, okGone, errGone = runSpawns(1, function(name) return bases[name] and name ~= gone end)
@@ -163,7 +173,111 @@ for gone in pairs(bases) do
         .. (okGone and "" or "：" .. tostring(errGone)))
 end
 
-print("情境四：檢查本身抓得到違規（植入壞的登記）")
+print("情境四：沙盒倍率在 OnInitGlobalModData 套，每類一個選項（sandbox-options.txt）")
+local options = {}
+for name, body in readAll(ROOT .. "/sandbox-options.txt"):gmatch("option%s+" .. MOD_ID .. "%.(%w+)%s*(%b{})") do
+    options[name] = true
+    check(body:match("type%s*=%s*double") and body:match("min%s*=%s*0%.0,") and body:match("default%s*=%s*1%.0,")
+        and body:match("translation%s*=%s*" .. MOD_ID .. "_" .. name .. ","),
+        name .. " 是 double、最小 0、預設 1，翻譯鍵對得上")
+end
+check(next(options) ~= nil, "sandbox-options.txt 有選項")
+local VANILLA = { police = { ["Base.CarLightsPolice"] = 60 } }
+-- 跑 Spawns.lua、把 SandboxVars 設成 values、觸發事件 times 次；回傳觸發前（基準）與觸發後的表
+local function fire(values, times)
+    local base, okFire, errFire, _, handlers = runSpawns(1, function(name) return bases[name] end, VANILLA)
+    if not (okFire and #handlers == 1) then
+        check(false, "Spawns.lua 掛了 1 個 OnInitGlobalModData" .. (okFire and "（掛了 " .. #handlers .. " 個）" or "：" .. tostring(errFire)))
+    end
+    SandboxVars = values
+    for _ = 1, times or 1 do for _, h in ipairs(handlers) do h() end end
+    return base, snapshot(), handlers
+end
+local function rows(t)
+    local out = {}
+    for zone, list in pairs(t) do
+        for key, chance in pairs(list) do
+            if key:find("^Base%." .. MOD_ID .. "_") then out[zone .. " " .. key] = chance end
+        end
+    end
+    return out
+end
+local function sameRows(a, b)
+    for k, v in pairs(a) do if b[k] ~= v then return false end end
+    for k in pairs(b) do if a[k] == nil then return false end end
+    return true
+end
+local function vars(over)
+    local t = {}
+    for name in pairs(options) do t[name] = 1 end
+    for k, v in pairs(over or {}) do t[k] = v end
+    return { [MOD_ID] = t }
+end
+
+for label, values in pairs({ ["沒有 SandboxVars"] = false, ["SandboxVars 沒有本 MOD 的區塊"] = {},
+                             ["本 MOD 的區塊是空的"] = { [MOD_ID] = {} }, ["全部 1"] = vars() }) do
+    local base, after = fire(values or nil)
+    check(sameRows(rows(base), rows(after)), label .. "時和基準逐列相同")
+end
+
+local base0 = rows((fire(vars())))
+local owner = {}            -- 列 → 控制它的選項
+for name in pairs(options) do
+    local _, after = fire(vars({ [name] = 2 }))
+    local a, n = rows(after), 0
+    for k, v in pairs(base0) do
+        if a[k] == v * 2 then
+            check(owner[k] == nil, k .. " 只被一個選項控制（" .. tostring(owner[k]) .. "、" .. name .. "）")
+            owner[k] = name
+            n = n + 1
+        else
+            check(a[k] == v, k .. " 在 " .. name .. "=2 時不變或加倍")
+        end
+    end
+    if n == 0 then print("  NOTE  " .. name .. " 目前沒有控制任何一列（那一類還沒有款式）") end
+end
+local ownerOfId = {}
+for k in pairs(base0) do
+    check(owner[k] ~= nil, k .. " 有選項控制")
+    local id = k:match(" (.+)$")
+    check(ownerOfId[id] == nil or ownerOfId[id] == owner[k], id .. " 在每個區都由同一個選項控制")
+    ownerOfId[id] = owner[k]
+end
+
+for name in pairs(options) do
+    local _, zero = fire(vars({ [name] = 0 }))
+    local _, half = fire(vars({ [name] = 0.5 }))
+    local z, h, okZero, okHalf = rows(zero), rows(half), true, true
+    for k, v in pairs(base0) do
+        if owner[k] == name then
+            if z[k] ~= nil then okZero = false end
+            if h[k] ~= v * 0.5 then okHalf = false end
+        elseif z[k] ~= v or h[k] ~= v then okZero, okHalf = false, false end
+    end
+    check(okZero, name .. "=0 時那一類的列整列拿掉（不是留 0：引擎抽到最後會落在 0 的那列），其他列不變")
+    check(okHalf, name .. "=0.5 時那一類減半，其他列不變")
+    check(zero.police and zero.police["Base.CarLightsPolice"] == 60, name .. "=0 時區裡的原版車還在")
+end
+
+local some = owner[next(base0)]   -- 挑一個有控制列的選項
+local _, twice = fire(vars({ [some] = 2 }), 2)
+local okTwice = true
+for k, v in pairs(base0) do
+    if rows(twice)[k] ~= (owner[k] == some and v * 2 or v) then okTwice = false end
+end
+check(okTwice, "事件觸發兩次不會乘兩次（" .. some .. "=2）")
+local _, _, handlers = fire(vars({ [some] = 0 }))
+SandboxVars = vars()
+for _, h in ipairs(handlers) do h() end
+check(sameRows(base0, rows(snapshot())), some .. " 改 0 再改回 1，拿掉的列回來、等於基準")
+
+local read = {}
+local spy = setmetatable({}, { __index = function(_, k) read[k] = true; return 1 end })
+fire({ [MOD_ID] = spy })
+for k in pairs(read) do check(options[k], "Spawns.lua 讀的 " .. k .. " 在 sandbox-options.txt 裡") end
+check(next(read) ~= nil, "Spawns.lua 有讀沙盒選項")
+
+print("情境五：檢查本身抓得到違規（植入壞的登記）")
 local bad = { api = 1, id = MOD_ID .. "_Cybertruck_BurntTest", base = "MinidoracatTesla_Cybertruck", name = "X",
               colors = { { h = 1.2, s = 0.5, v = 0.5 } } }
 local p = problems(bad)
