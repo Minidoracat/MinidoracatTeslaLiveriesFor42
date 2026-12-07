@@ -8,7 +8,7 @@ MOD 本體（Steam Workshop）：
 https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [olist]
 [*] [b]同時啟用兩個 MOD[/b]：Minidoracat Tesla Collection 與本外觀包
-[*] [b]找到外觀車[/b]：外觀車和原版的車混在同一些地點出現，都很少見：
+[*] [b]找到外觀車[/b]：外觀車和原版的車混在同一些地點出現。警察局停車場的警車約每 8 台有 3 台是特斯拉，其他外觀都很少見：
 [list]
 [*] 一般停車場：Taxi、Robotaxi、Sky Blue Ride
 [*] 機場接駁站：Taxi
@@ -53,6 +53,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [/list]
 === ⚙️ 沙盒設定
 在沙盒設定的「特斯拉官方外觀包」頁。數字是生成權重的倍率：2 是兩倍權重，0 是不生成。
+權重是和同一區其他車比的比例，所以 2 不等於兩倍台數：例如警察局的警車預設約 37.5% 是特斯拉，警車倍率 2 時約 54.5%，10 時約 86%。
 [table]
 [tr][th]選項[/th][th]預設[/th][th]範圍[/th][th]管哪幾款[/th][th]設定檔鍵名[/th][/tr]
 [tr][td]警車外觀生成倍率[/td][td]1[/td][td]0～10[/td][td]12 款警車（含 Airport Security）[/td][td]PoliceSpawnMultiplier[/td][/tr]
@@ -64,6 +65,8 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]設定檔鍵名[/b]：專用伺服器直接改 <伺服器名>_SandboxVars.lua 時，鍵在 MinidoracatTeslaLiveriesFor42 = { … } 底下
 [*] [b]想逐款、逐區調整[/b]：推薦搭配我們的 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812410742]Minidoracat Vehicle Spawn Control[/url]，它顯示的權重已經乘過這裡的倍率
 [*] [b]兩邊都設時[/b]：Vehicle Spawn Control 裡設定的權重優先，這裡設 0 也蓋不掉
+[*] [b]Vehicle Spawn Control 的倍率[/b]：它的車款倍率、來源倍率會再乘上這裡的倍率，不是取代
+[*] [b]Vehicle Spawn Control 的 newVehicles 設成 "disable" 時[/b]：比它晚裝的本外觀包會整包標成「新偵測」、先不生成，這裡的倍率也沒有作用；要在它的 vehicles 裡逐款寫 "enabled": true
 [*] [b]什麼時候生效[/b]：改完要重開伺服器或重新讀檔，只影響之後才生成的車，已經在地圖上的車不會變
 [*] [b]開了 Vehicle Spawn Control 的停車場補車時[/b]：原版只在第一次載入的區域生車；補車會在去過的舊區補車，補出的車也照新的權重
 [/list]

@@ -198,17 +198,17 @@ check(next(options) ~= nil, "sandbox-options.txt 有選項")
 check(readAll(ROOT .. "/sandbox-options.txt"):match("^VERSION%s*=%s*1,"), "sandbox-options.txt 開頭是 VERSION = 1,（少了整頁選項都不載）")
 local VANILLA = {}          -- 每個區先放一台假原版車
 for _, z in ipairs(ZONES) do VANILLA[z] = { ["Base.Vanilla_" .. z] = 10 } end
--- 跑 Spawns.lua、把 SandboxVars 設成 values、觸發事件 times 次；回傳觸發前（基準）與觸發後的表
-local function fire(values, times)
+-- 跑 Spawns.lua、把 SandboxVars 設成 values、觸發事件一次（引擎每個 Lua 狀態只觸發一次）；回傳觸發前（基準）與觸發後的表
+local function fire(values)
     local base, okFire, errFire, _, handlers = runSpawns(1, function(name) return bases[name] end, VANILLA)
     if not (okFire and #handlers == 1) then
         check(false, "Spawns.lua 掛了 1 個 OnInitGlobalModData" .. (okFire and "（掛了 " .. #handlers .. " 個）" or "：" .. tostring(errFire)))
     end
     SandboxVars = values
     local before = resets
-    for _ = 1, times or 1 do for _, h in ipairs(handlers) do h() end end
-    check(resets - before == (times or 1), "每次套用後清一次 VehicleType 快取")
-    return base, snapshot(), handlers
+    for _, h in ipairs(handlers) do h() end
+    check(resets - before == 1, "套用後清一次 VehicleType 快取")
+    return base, snapshot()
 end
 local function rows(t)
     local out = {}
@@ -280,18 +280,6 @@ for name in pairs(options) do
     check(vanillaLeft, name .. "=0 時每個區的原版車都還在")
 end
 
-local some = owner[next(base0)]   -- 挑一個有控制列的選項
-local _, twice = fire(vars({ [some] = 2 }), 2)
-local okTwice = true
-for k, v in pairs(base0) do
-    if rows(twice)[k] ~= (owner[k] == some and v * 2 or v) then okTwice = false end
-end
-check(okTwice, "事件觸發兩次不會乘兩次（" .. some .. "=2）")
-local _, _, handlers = fire(vars({ [some] = 0 }))
-SandboxVars = vars()
-for _, h in ipairs(handlers) do h() end
-check(sameRows(base0, rows(snapshot())), some .. " 改 0 再改回 1，拿掉的列回來、等於基準")
-
 local k0 = next(base0)
 local z0, key0 = k0:match("^(%S+) (.+)$")
 local _, _, _, _, others = runSpawns(1, function(name) return bases[name] end, VANILLA)
@@ -300,24 +288,15 @@ SandboxVars = vars({ [owner[k0]] = 2 })
 for _, h in ipairs(others) do h() end
 check(VehicleZoneDistribution[z0].vehicles[key0] == nil, "別的 MOD 在事件前刪掉的列（" .. k0 .. "）不會被放回去")
 
-local _, _, _, _, rew = runSpawns(1, function(name) return bases[name] end, VANILLA)
-local row0 = VehicleZoneDistribution[z0].vehicles[key0]
-row0.spawnChance, row0.index = 0.25, 3
-SandboxVars = vars()
-for _, h in ipairs(rew) do h() end
-check(VehicleZoneDistribution[z0].vehicles[key0] == row0 and row0.spawnChance == 0.25 and row0.index == 3,
-    "別的 MOD 在事件前改過權重的列（" .. k0 .. "），倍率 1 時保留它的權重與 index")
-SandboxVars = vars({ [owner[k0]] = 2 })
-for _, h in ipairs(rew) do h() end
-check(row0.spawnChance == 0.5, "同一列之後改倍率 2，是它改過的權重 × 2（不在上一次的結果上再乘）")
-
-local _, _, _, _, rep = runSpawns(1, function(name) return bases[name] end, VANILLA)
-SandboxVars = vars({ [owner[k0]] = 0 })
-for _, h in ipairs(rep) do h() end
-VehicleZoneDistribution[z0].vehicles = {}
-SandboxVars = vars()
-for _, h in ipairs(rep) do h() end
-check(next(VehicleZoneDistribution[z0].vehicles) == nil, "倍率 0 拿掉列之後別的 MOD 換掉整張區表，改回 1 不會把列放進新表")
+for _, m in ipairs({ 1, 2 }) do
+    local _, _, _, _, rew = runSpawns(1, function(name) return bases[name] end, VANILLA)
+    local row0 = VehicleZoneDistribution[z0].vehicles[key0]
+    row0.spawnChance, row0.index = 0.25, 3
+    SandboxVars = vars({ [owner[k0]] = m })
+    for _, h in ipairs(rew) do h() end
+    check(VehicleZoneDistribution[z0].vehicles[key0] == row0 and row0.spawnChance == 0.25 * m and row0.index == 3,
+        "別的 MOD 在事件前改過權重與 index 的列（" .. k0 .. "），倍率 " .. m .. " 時是它的權重 × " .. m .. "、index 照留")
+end
 
 local read = {}
 local spy = setmetatable({}, { __index = function(_, k) read[k] = true; return 1 end })

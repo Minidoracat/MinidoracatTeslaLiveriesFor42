@@ -8,7 +8,7 @@ The mod (Steam Workshop):
 https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [olist]
 [*] [b]Enable both mods[/b]: Minidoracat Tesla Collection and this livery pack
-[*] [b]Find a livery car[/b]: livery cars spawn among the vanilla cars in the same places, and all of them are rare:
+[*] [b]Find a livery car[/b]: livery cars spawn among the vanilla cars in the same places. At police stations about 3 in 8 police cars are Teslas; the other liveries are rare:
 [list]
 [*] Ordinary parking lots: Taxi, Robotaxi, Sky Blue Ride
 [*] Airport shuttle stops: Taxi
@@ -53,6 +53,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [/list]
 === ⚙️ Sandbox Settings
 On the "Tesla Collection Liveries" page in the sandbox settings. Each number scales the spawn weight: 2 doubles it, 0 turns the group off.
+The weight is a share against the other cars of the same zone, so 2 does not mean twice as many cars: at police stations about 37.5% of the police cars are Teslas by default, about 54.5% at 2 and about 86% at 10.
 [table]
 [tr][th]Option[/th][th]Default[/th][th]Range[/th][th]Liveries[/th][th]Settings file key[/th][/tr]
 [tr][td]Police liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]The 12 police liveries (Airport Security included)[/td][td]PoliceSpawnMultiplier[/td][/tr]
@@ -64,6 +65,8 @@ On the "Tesla Collection Liveries" page in the sandbox settings. Each number sca
 [*] [b]Settings file keys[/b]: when you edit <server name>_SandboxVars.lua on a dedicated server, the keys sit inside MinidoracatTeslaLiveriesFor42 = { … }
 [*] [b]Tune each livery and zone[/b]: we recommend our [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812410742]Minidoracat Vehicle Spawn Control[/url]; the weights it shows already include these multipliers
 [*] [b]If you set both[/b]: weights set in Vehicle Spawn Control take priority, and 0 here does not override them
+[*] [b]Vehicle Spawn Control's multipliers[/b]: its per-vehicle and per-source multipliers multiply with these; they do not replace them
+[*] [b]With Vehicle Spawn Control's newVehicles set to "disable"[/b]: if you add this pack after Vehicle Spawn Control, every livery is marked "New" and does not spawn, and these multipliers do nothing; set "enabled": true for each livery under vehicles
 [*] [b]When it takes effect[/b]: after a server restart or reloading the save, and only for cars that spawn after that; cars already on the map stay as they are
 [*] [b]With Vehicle Spawn Control's parking lot refill on[/b]: vanilla only spawns cars in areas loaded for the first time; the refill adds cars to visited areas, and those cars use the new weights too
 [/list]

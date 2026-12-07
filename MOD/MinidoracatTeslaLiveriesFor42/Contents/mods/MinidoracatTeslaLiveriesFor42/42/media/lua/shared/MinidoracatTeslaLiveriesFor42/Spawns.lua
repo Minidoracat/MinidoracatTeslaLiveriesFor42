@@ -28,7 +28,7 @@ local function add(class, zone, base, id, chance)
     if z and z.vehicles and API.baseOf(base) then
         local key = "Base.MinidoracatTeslaLiveriesFor42_" .. id
         z.vehicles[key] = { index = -1, spawnChance = chance }
-        rows[#rows + 1] = { class = class, zone = zone, key = key, chance = chance }
+        rows[#rows + 1] = { class = class, zone = zone, key = key }
     end
 end
 
@@ -63,24 +63,20 @@ add("Service", "parkingstall", "MinidoracatTesla_ModelY", "ModelY_SkyBlueRide", 
 add("Showcase", "airportservice", "MinidoracatTesla_ModelX", "ModelX_CrewTransport", 1)
 add("Showcase", "good", "MinidoracatTesla_Cybertruck", "Cybertruck_GraffitiCamo", 1)
 
--- Scales each row from the weight it had the first time this ran (after every mod's file-level code), so a mod that
--- re-weighted a pack row keeps its weight at 1 and firing twice never compounds. Only spawnChance changes; rows
--- another mod deleted, or a zone table it replaced, stay as it left them. 0 takes the row out (kept here to put back
--- into the same table): a zero-weight row is still picked when the roll falls past every other weight
--- (IsoChunk.java:1316-1330). VehicleType caches the zones on first use (VehicleType.java:135), so the cache is
--- dropped in case anything read it before this ran.
+-- Scales the rows as every mod's file-level code left them: a pack row another mod re-weighted keeps its weight at
+-- 1 and gets that weight scaled otherwise, its index stays, and a row it deleted stays deleted. The engine fires this
+-- once per Lua state (only from IsoWorld.init(); Lua is rebuilt on quitting to the menu and on joining a server), so
+-- the scaling never compounds. 0 takes the row out: a zero-weight row is still picked when the roll falls past every
+-- other weight (IsoChunk.java:1316-1330). VehicleType caches the zones on first use (VehicleType.java:135), so the
+-- cache is dropped in case anything read it before this ran.
 Events.OnInitGlobalModData.Add(function()
     local s = SandboxVars and SandboxVars.MinidoracatTeslaLiveriesFor42
     for _, r in ipairs(rows) do
         local m = tonumber(s and s[r.class .. "SpawnMultiplier"]) or 1
-        local z = VehicleZoneDistribution[r.zone]
-        local v = z and z.vehicles
-        local row = v and (v[r.key] or (r.removedFrom == v and r.row))
-        if row then
-            r.row, r.base = row, r.base or tonumber(row.spawnChance) or r.chance
-            row.spawnChance = r.base * m
-            v[r.key] = m > 0 and row or nil
-            r.removedFrom = not (m > 0) and v or nil
+        local v = VehicleZoneDistribution[r.zone] and VehicleZoneDistribution[r.zone].vehicles
+        local row = v and v[r.key]
+        if row and m ~= 1 then
+            if m > 0 then row.spawnChance = row.spawnChance * m else v[r.key] = nil end
         end
     end
     VehicleType.Reset()
