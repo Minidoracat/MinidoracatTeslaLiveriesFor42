@@ -44,8 +44,8 @@ def police_stealth(car):
     bold, cond = font(*BOLD), font(*COND)
 
     def side(img, X):
-        text(img, "POLICE", bold, (X(950), 405), GHOST, height=140)
-        text(img, "CITY OF LOUISVILLE", cond, (X(950), 528), GHOST, height=50)
+        text(img, "POLICE", bold, (X(950), 392), GHOST, height=136)
+        text(img, "CITY OF LOUISVILLE", cond, (X(950), 528), GHOST, height=66)   # 50 px 在 512 預覽糊掉，66 才讀得出
         rect(img, box(X, 1360, 300, 1720, 326), GHOST)          # 車斗側一條暗線，停在後輪拱前上方，不碰車尾轉角
         _star(img, (X(1820), 395), 58, GHOST, hexrgb("#2b2e32"), GHOST)
 
@@ -63,14 +63,14 @@ def police_red_gold(car):
 
     def side(img, X):
         rect(img, box(X, 560, 548, 1340, 578), GOLD)            # 門檻上方一道金條，只在前後門
-        rect(img, box(X, 1360, 330, 1740, 356), GOLD)           # 車斗側金條，在後輪拱上方收住
+        rect(img, box(X, 1380, 336, 1740, 360), GOLD)           # 車斗側金條，在後輪拱上方收住
         text(img, "SHERIFF", bold, (X(950), 420), GOLD, height=140)
-        text(img, "MEADE COUNTY", cond, (X(1560), 282), GOLD, height=58)
+        text(img, "MEADE COUNTY", cond, (X(1590), 296), GOLD, height=54)   # 車斗側上緣往車尾斜降，字放低一點才不被切
         badge(img, (X(1830), 400), 58, GOLD, GOLD)
 
     def rear(im):
         rect(im, (212, 448, 811, 474), GOLD)
-        text(im, "SHERIFF", bold, (480, 380), GOLD, height=100)
+        text(im, "SHERIFF", bold, (465, 380), GOLD, height=96)   # 尾門 x≈770 有保留徽章，字往左收
 
     return _views(
         car, side,
@@ -88,12 +88,11 @@ def police_white_green(car):
     bold, cond = font(*BOLD), font(*COND)
 
     def side(img, X):
-        # 車斗側整片深綠，前緣斜切；綠色一路到車尾，所以 rear、top 的車斗也塗綠，轉角才接得起來
-        polygon(img, [(X(1250), 600), (X(1400), 150), (X(2048), 150), (X(2048), 600)], GREEN6)
-        rect(img, box(X, 560, 540, 1340, 600), GREEN6)          # 門檻綠帶接到斜塊
-        text(img, "SHERIFF", bold, (X(940), 410), GREEN6, height=140)
-        text(img, "BULLETIN", cond, (X(1620), 262), WHITE, height=56)
-        text(img, "COUNTY", cond, (X(1620), 330), WHITE, height=46)
+        # 車斗側整片深綠，前緣斜切（從門後緣起，不壓到門上的字）；綠色一路到車尾，所以 rear、top 的車斗也塗綠，轉角才接得起來
+        polygon(img, [(X(1330), 600), (X(1470), 150), (X(2048), 150), (X(2048), 600)], GREEN6)
+        text(img, "SHERIFF", bold, (X(950), 392), GREEN6, height=136)
+        text(img, "BULLETIN COUNTY", cond, (X(950), 528), GREEN6, height=66)
+        _star(img, (X(1640), 292), 60, WHITE, GREEN6, WHITE)
 
     def top(im):
         rect(im, (0, 1340, im.width, im.height), GREEN6)
@@ -101,7 +100,7 @@ def police_white_green(car):
 
     def rear(im):
         rect(im, (0, 0, im.width, im.height), GREEN6)
-        text(im, "SHERIFF", bold, (480, 392), WHITE, height=104)
+        text(im, "SHERIFF", bold, (465, 392), WHITE, height=96)
 
     return _views(car, side, top=top,
                   front=lambda im: text(im, "SHERIFF", bold, (512, 452), GREEN6, height=62), rear=rear)
@@ -139,9 +138,8 @@ def recon_green(car):
     def side(img, X):
         # 下半部黑：前後門與車斗都從 y 470 往下黑，前端停在前輪拱後、後端停在 x 1900 前，不碰車頭車尾轉角
         rect(img, box(X, 560, 470, 1900, 600), BLACK3)
-        polygon(img, [(X(1340), 365), (X(1900), 365), (X(1900), 600), (X(1340), 600)], BLACK3)  # 車斗側後輪拱以下黑
+        rect(img, box(X, 1340, 365, 1900, 600), BLACK3)         # 車斗側後輪拱以下黑
         _stencil(img, "R-07", bold, (X(950), 385), SAND, 150)
-        rect(img, box(X, 600, 454, 1300, 462), SAND)            # 黑綠分界上一道沙色細線
 
     def top(im):
         rect(im, (200, 90, 824, 335), BLACK3)                    # 引擎蓋黑
@@ -182,29 +180,36 @@ RUST = [np.array(c, np.float32) for c in ((176, 96, 40), (138, 66, 28), (82, 42,
 
 def _rust_view(w, h, seed, vertical):
     rng = np.random.default_rng(seed)
-    n = _noise(rng, w, h, 220)
-    tone = _noise(rng, w, h, 90, 3)
+    n = _noise(rng, w, h, 180, 5)
+    tone = _noise(rng, w, h, 60, 3)
+    fine = _noise(rng, w, h, 28, 2)
     yy = np.linspace(0, 1, h, dtype=np.float32)[:, None]
-    bias = 0.18 * yy - 0.06 if vertical else np.full((h, 1), -0.02, np.float32)   # 側面、前後越往下越鏽
-    m = n + bias
-    a = _smooth(0.50, 0.60, m) * 0.92 + _smooth(0.38, 0.55, m) * 0.10          # 鏽斑＋外圍淡淡一圈
-    col = np.where((tone < 0.45)[..., None], RUST[0], RUST[1])
-    col = np.where((m > 0.66)[..., None], RUST[2], col)                          # 鏽最重的核心偏深褐
-    a = np.clip(a, 0, 1)
-    if vertical:   # 流痕：從鏽斑往下拖的細長條，往下漸淡
+    bias = 0.16 * yy - 0.07 if vertical else np.full((h, 1), -0.04, np.float32)   # 側面、前後越往下越鏽
+    m = n + bias + (fine - 0.5) * 0.12                                           # 細雜訊讓鏽斑邊緣破碎
+    core = _smooth(0.53, 0.57, m) * (0.70 + 0.30 * tone)                         # 鏽斑本體，濃淡不均
+    halo = _smooth(0.44, 0.53, m) * 0.30                                         # 外圍淡淡的鏽水漬
+    pits = ((fine > 0.78) & (m > 0.42)) * 0.85                                   # 鏽斑附近的小點蝕
+    a = np.maximum(np.maximum(core, halo), pits).astype(np.float32)
+    t = np.clip((tone - 0.2) / 0.6, 0, 1)[..., None]
+    col = RUST[0] * (1 - t) + RUST[1] * t
+    deep = _smooth(0.62, 0.70, m)[..., None]                                     # 鏽最重的核心偏深褐
+    col = col * (1 - deep) + RUST[2] * deep
+    if vertical:   # 流痕：從鏽斑下緣往下拖、越往下越細越淡
         r = random.Random(seed)
-        ys, xs = np.nonzero(a > 0.8)
-        for _ in range(int(w * h / 26000)):
-            if len(xs) == 0:
-                break
+        ys, xs = np.nonzero(core > 0.6)
+        for _ in range(int(w * h / 30000) if len(xs) else 0):
             i = r.randrange(len(xs))
             x, y = int(xs[i]), int(ys[i])
-            sw, ln = r.randint(8, 20), r.randint(90, 280)
-            y1 = min(h, y + ln)
-            fade = np.linspace(0.75, 0, y1 - y, dtype=np.float32)[:, None]
-            sl = (slice(y, y1), slice(max(0, x - sw // 2), min(w, x + sw // 2)))
-            a[sl] = np.maximum(a[sl], fade)
-            col[sl] = RUST[1]
+            while y < h - 1 and core[y, x] > 0.5:
+                y += 1
+            sw, ln = r.uniform(6, 14), r.randint(80, 260)
+            for j in range(min(ln, h - y)):
+                f = j / ln
+                hw = max(1, round(sw * (1 - 0.6 * f)))
+                sl = (y + j, slice(max(0, x - hw), min(w, x + hw)))
+                fa = 0.65 * (1 - f)
+                col[sl] = np.where((a[sl] < fa)[:, None], RUST[1], col[sl])   # 流痕比原本的鏽濃的地方換流痕色
+                a[sl] = np.maximum(a[sl], fa)
     rgba = np.dstack([col, a[..., None] * 255]).astype(np.uint8)
     return Image.fromarray(rgba, "RGBA")
 
@@ -253,32 +258,33 @@ def _graffiti_view(w, h, seed):
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     k = w * h / (2048 * 768)                                   # 各視圖照面積撒，密度一致
-    for _ in range(round(14 * k)):                              # 灰色大塊
-        cx, cy, s = r.uniform(0, w), r.uniform(0, h), r.uniform(70, 170)
+    # 筆畫都放粗：512 預覽下 2048 原圖約縮 4 倍，30 px 以下的線會糊成灰
+    for _ in range(round(10 * k)):                              # 灰色大塊
+        cx, cy, s = r.uniform(0, w), r.uniform(0, h), r.uniform(120, 240)
         a0 = r.uniform(0, 6.283)
         pts = [(cx + math.cos(a0 + j * 6.283 / 5 + r.uniform(-0.4, 0.4)) * s * r.uniform(0.5, 1.2),
                 cy + math.sin(a0 + j * 6.283 / 5 + r.uniform(-0.4, 0.4)) * s * r.uniform(0.5, 1.0)) for j in range(5)]
         d.polygon(pts, fill=r.choice(GREYS))
-    for _ in range(round(10 * k)):                              # 空心粗線（黑邊白芯，像噴漆泡泡字的筆畫）
+    for _ in range(round(8 * k)):                               # 空心粗線（黑邊白芯，像噴漆泡泡字的筆畫）
         pts = _curve(r, w, h, r.randint(3, 6))
-        wd = r.randint(44, 64)
+        wd = r.randint(70, 96)
         _stroke(d, pts, wd, INK)
-        _stroke(d, pts, wd - 26, WHITE)
-    for _ in range(round(16 * k)):                              # 實心黑、深灰線
+        _stroke(d, pts, wd - 40, WHITE)
+    for _ in range(round(12 * k)):                              # 實心黑、深灰線
         pts = _curve(r, w, h, r.randint(3, 7))
-        _stroke(d, pts, r.randint(22, 40), INK if r.random() < 0.7 else GREYS[2])
-    for _ in range(round(10 * k)):                              # 鋸齒線
+        _stroke(d, pts, r.randint(34, 54), INK if r.random() < 0.7 else GREYS[2])
+    for _ in range(round(8 * k)):                               # 鋸齒線
         x, y = r.uniform(0, w), r.uniform(0, h)
         ang = r.uniform(0, 6.283)
         pts = [(x, y)]
-        for j in range(r.randint(4, 8)):
-            seg = r.uniform(50, 90)
+        for j in range(r.randint(4, 7)):
+            seg = r.uniform(70, 120)
             turn = ang + (0.9 if j % 2 else -0.9)
             x, y = x + math.cos(turn) * seg, y + math.sin(turn) * seg
             pts.append((x, y))
-        d.line(pts, fill=INK, width=r.randint(24, 32), joint="curve")
-    for _ in range(round(40 * k)):                              # 噴點
-        x, y, s = r.uniform(0, w), r.uniform(0, h), r.uniform(10, 22)
+        d.line(pts, fill=INK, width=r.randint(34, 44), joint="curve")
+    for _ in range(round(24 * k)):                              # 噴點
+        x, y, s = r.uniform(0, w), r.uniform(0, h), r.uniform(16, 30)
         d.ellipse((x - s, y - s, x + s, y + s), fill=INK)
     return img
 

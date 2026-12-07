@@ -46,7 +46,7 @@ def airport_modely(car):
     def side(img, X):
         rect(img, box(X, 600, 490, 1420, 590), ORANGE)                   # 只在兩輪之間（再往前後會畫到轉角）
         text(img, "SECURITY", bold, (X(1015), 432), NAVY, height=106)
-        text(img, "AIRPORT", bold, (X(1015), 540), WHITE, height=64)
+        text(img, "AIRPORT", bold, (X(1015), 540), NAVY, height=64)      # 白字在橘底上縮到 512 對比不夠
         text(img, "LAA", bold, (X(1660), 342), NAVY, height=84)
 
     v = sides(car, side)
@@ -82,7 +82,7 @@ def sheriff_stripes_modely(car):
     v["front"] = blank(car, "front")
     text(v["front"], "SHERIFF", bold, (512, 372), NAVY, height=56)
     v["rear"] = blank(car, "rear")
-    text(v["rear"], "SHERIFF", bold, (490, 410), NAVY, height=64)
+    text(v["rear"], "SHERIFF", bold, (470, 410), NAVY, height=64)       # 避開 x 666–709 不可塗的小方塊
     return v
 
 
@@ -100,8 +100,8 @@ def police_checker_modelx(car):
 
     v = sides(car, side)
     v["top"] = blank(car, "top")
-    text(v["top"], "POLICE", bold, (544, 420), BLUE, height=110, angle=180)
-    text(v["top"], "STATE POLICE", semi, (544, 270), BLUE, height=76, angle=180)
+    text(v["top"], "POLICE", bold, (544, 440), BLUE, height=110, angle=180)
+    text(v["top"], "STATE POLICE", semi, (544, 300), BLUE, height=76, angle=180)
     v["front"] = blank(car, "front")
     text(v["front"], "POLICE", bold, (544, 362), BLUE, height=52)
     v["rear"] = blank(car, "rear")

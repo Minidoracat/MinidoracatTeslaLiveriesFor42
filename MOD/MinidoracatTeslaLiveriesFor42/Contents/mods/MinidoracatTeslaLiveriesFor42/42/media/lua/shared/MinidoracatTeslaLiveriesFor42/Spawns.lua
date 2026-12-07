@@ -8,6 +8,8 @@
 -- Weights sit next to the vanilla cars of the same job (VehicleZoneDefinition.lua): police specials are
 -- CarLightsPolice 60 and PickUpVanLightsPolice 35; taxis are 5 in parking stalls and 10 at the airport shuttle;
 -- the camo pickups are 1 in farm zones; the main MOD's Cybertruck is 2 in "good" and its Cybercab 1 in parking stalls.
+-- Every police livery goes in "police" like the vanilla ones: Airport Security too, since vanilla swaps police-zone
+-- cars near the airport for its airport security pickup (ProfessionVehicles.lua:104).
 require "MinidoracatTesla/API"
 
 local Z = VehicleZoneDistribution
@@ -32,6 +34,30 @@ add("Police", "police", "MinidoracatTesla_Cybertruck", "Cybertruck_PoliceBlackWh
 add("Service", "parkingstall", "MinidoracatTesla_Model3", "Model3_Taxi", 1)
 add("Service", "airportshuttle", "MinidoracatTesla_Model3", "Model3_Taxi", 3)
 add("Service", "parkingstall", "MinidoracatTesla_ModelY", "ModelY_Robotaxi", 1)
+
+for _, p in ipairs({
+    { "MinidoracatTesla_Model3", "Model3_PoliceStateTrooper" },
+    { "MinidoracatTesla_Model3", "Model3_PoliceWhiteBlue" },
+    { "MinidoracatTesla_Model3", "Model3_PoliceHiVis" },
+    { "MinidoracatTesla_Model3", "Model3_PoliceSilverChecker" },
+    { "MinidoracatTesla_ModelY", "ModelY_PoliceBlackWhite" },
+    { "MinidoracatTesla_ModelY", "ModelY_PoliceWhiteOrange" },
+    { "MinidoracatTesla_ModelY", "ModelY_PoliceStripes" },
+    { "MinidoracatTesla_ModelX", "ModelX_PoliceChecker" },
+    { "MinidoracatTesla_Cybertruck", "Cybertruck_PoliceStealth" },
+    { "MinidoracatTesla_Cybertruck", "Cybertruck_PoliceRedGold" },
+    { "MinidoracatTesla_Cybertruck", "Cybertruck_PoliceWhiteGreen" },
+}) do
+    add("Police", "police", p[1], p[2], 5)
+end
+add("Military", "farm", "MinidoracatTesla_Cybertruck", "Cybertruck_ReconGreen", 1)
+add("Military", "trailerpark", "MinidoracatTesla_Cybertruck", "Cybertruck_ReconGreen", 1)
+add("Military", "junkyard", "MinidoracatTesla_Cybertruck", "Cybertruck_RustWrap", 1)
+add("Military", "bad", "MinidoracatTesla_Cybertruck", "Cybertruck_RustWrap", 1)
+add("Service", "trades", "MinidoracatTesla_ModelS", "ModelS_MobileMechanics", 1)
+add("Service", "parkingstall", "MinidoracatTesla_ModelY", "ModelY_SkyBlueRide", 1)
+add("Showcase", "airportservice", "MinidoracatTesla_ModelX", "ModelX_CrewTransport", 1)
+add("Showcase", "good", "MinidoracatTesla_Cybertruck", "Cybertruck_GraffitiCamo", 1)
 
 -- Rewrites every row from its base weight, so firing twice never compounds; the zone table is looked up again
 -- because something may have replaced it since load. 0 removes the row: a zero-weight row is still picked when

@@ -78,7 +78,12 @@ end
 -- 生成表：用假的生成區、API 與 Events 跑真的 Spawns.lua，回傳 { [區名] = { ["Base.<id>"] = spawnChance } }（觸發沙盒事件前）、
 -- 有沒有丟錯、Spawns.lua 問過但不存在的區（拼錯或大小寫不對：引擎轉小寫查表，VehicleType.java:160,173，那一列就靜默不生成）、
 -- 以及它註冊在 OnInitGlobalModData 的函式。preset 是先放進區裡的假原版車（{ [區名] = { [鍵] = 機率 } }）。
-local ZONES = { "good", "farm", "police", "parkingstall", "airportshuttle", "fire", "ambulance", "spiffo", "fossoil" }
+-- 原版 VehicleZoneDefinition.lua 的全部小寫鍵（luxuryDealership、middleClass 含大寫、引擎查不到，故意不列）
+local ZONES = { "parkingstall", "trailerpark", "bad", "medium", "good", "sport", "junkyard", "trafficjamw", "trafficjame",
+    "trafficjamn", "trafficjams", "police", "prison", "fire", "ranger", "mccoy", "carpenter", "postal", "spiffo", "ambulance",
+    "radio", "fossoil", "scarlet", "massgenfac", "transit", "kyheralds", "lectromax", "knoxdisti", "advertising",
+    "airportshuttle", "airportservice", "farm", "business", "normalburnt", "specialburnt", "trades", "delivery",
+    "professional", "struggling", "evacuee", "racecar" }
 local function snapshot()
     local out = {}
     for z, def in pairs(VehicleZoneDistribution) do
@@ -234,7 +239,7 @@ for name in pairs(options) do
             check(a[k] == v, k .. " 在 " .. name .. "=2 時不變或加倍")
         end
     end
-    if n == 0 then print("  NOTE  " .. name .. " 目前沒有控制任何一列（那一類還沒有款式）") end
+    check(n > 0, name .. " 控制 " .. n .. " 列（沒控制任何一列的選項在沙盒頁上是空轉的）")
 end
 local ownerOfId = {}
 for k in pairs(base0) do

@@ -67,19 +67,20 @@ def mobile_mechanics_models(car):
     def side(img, X):
         rect(img, box(X, 600, 532, 1400, 580), MM_GREEN)                 # 門檻黃綠條（兩輪之間）
         _mm_at(img, (X(895), 438), 160, MM_OLIVE)                       # 前門：門把下方整個門高
-        text(img, "MOBILE", cond, (X(1235), 372), MM_OLIVE, height=60)
-        text(img, "MECHANICS", cond, (X(1225), 446), MM_OLIVE, height=60)
-        text(img, "TEL: 555-4415", semi, (X(1205), 505), MM_OLIVE, height=34)
+        # 後門：上緣到門把下方、MECHANICS 右端停在後輪拱前（x 1385 以後 y>425 是輪拱，不可塗）。
+        # Model S 的 UV 碎，512 下這兩行只剩輪廓，主字是 MM；電話放車尾（車尾的貼圖密度較高）
+        text(img, "MOBILE", cond, (X(1243), 362), MM_OLIVE, height=78)
+        text(img, "MECHANICS", cond, (X(1243), 445), MM_OLIVE, height=56)
 
     v = sides(car, side)
     top = v["top"] = blank(car, "top")
-    _mm_at(top, (512, 430), 170, MM_OLIVE, angle=180)                  # 引擎蓋的字從車頭前方讀
-    text(top, "MOBILE MECHANICS", cond, (512, 255), MM_OLIVE, height=48, angle=180)
+    # 引擎蓋的貼圖密度低（約為車門的一半），只放一個大 MM 才讀得出來；從車頭前方讀（轉 180°）
+    _mm_at(top, (512, 400), 200, MM_OLIVE, angle=180)
     v["front"] = blank(car, "front")
     _mm_at(v["front"], (512, 455), 48, MM_OLIVE)
     rear = v["rear"] = blank(car, "rear")
-    text(rear, "TEL: 555-4415", semi, (512, 372), MM_OLIVE, height=34)
-    _hazard(rear, 150, 398, 874, 476)
+    text(rear, "TEL: 555-4415", semi, (512, 368), MM_OLIVE, height=46)
+    _hazard(rear, 150, 398, 874, 476, band=48)
     return v
 
 
@@ -101,13 +102,13 @@ def _cloud_logo(img, center, r, angle=0):
 
 
 def sky_blue_ride_modely(car):
-    bold = font("bahnschrift.ttf", 220, "Bold")
     semi = font("bahnschrift.ttf", 220, "Bold SemiCondensed")
 
     def side(img, X):
         _cloud_logo(img, (X(830), 468), 105)                            # 前門：門把下方
-        text(img, "SKY BLUE", bold, (X(1265), 445), WHITE, height=72)   # 後門
-        text(img, "ELECTRIC RIDES", semi, (X(1265), 512), WHITE, height=30)
+        # 後門：門把（y 330–346）和後輪拱（x 1430 以後 y 420 以下）都不可塗，字夾在兩者之間
+        text(img, "SKY BLUE", semi, (X(1274), 383), WHITE, height=70)
+        text(img, "ELECTRIC RIDES", semi, (X(1250), 450), WHITE, height=28)
 
     v = sides(car, side)
     v["top"] = blank(car, "top")
@@ -115,7 +116,7 @@ def sky_blue_ride_modely(car):
     v["front"] = blank(car, "front")
     _cloud_logo(v["front"], (512, 512), 34)
     rear = v["rear"] = blank(car, "rear")
-    _cloud_logo(rear, (512, 395), 44)
+    _cloud_logo(rear, (512, 400), 56)
     return v
 
 
@@ -140,23 +141,21 @@ def _mission_patch(img, center, r):
         d.ellipse((c - 0.62 * r, c - 0.22 * r, c - 0.08 * r, c + 0.32 * r), fill=hexrgb("#4f8fd6"))   # 行星
         ring = Image.new("RGBA", layer.size, (0, 0, 0, 0))
         ImageDraw.Draw(ring).ellipse((c - 0.8 * r, c - 0.3 * r, c + 0.8 * r, c + 0.3 * r),
-                                     outline=ORBIT, width=max(6, round(0.09 * r)))
+                                     outline=ORBIT, width=max(8, round(0.13 * r)))   # 縮到 512 也要看得出環
         layer.alpha_composite(ring.rotate(24, resample=Image.BICUBIC))
-        _star(d, c + 0.34 * r, c - 0.4 * r, 0.3 * r, WHITE)
-        for sx, sy in ((-0.45, -0.5), (0.5, 0.35), (-0.15, 0.6)):
-            _star(d, c + sx * r, c + sy * r, 0.07 * r, WHITE)
+        _star(d, c + 0.34 * r, c - 0.42 * r, 0.34 * r, WHITE)
+        for sx, sy in ((-0.45, -0.48), (0.48, 0.38)):
+            _star(d, c + sx * r, c + sy * r, 0.11 * r, WHITE)
     _layer(img, int(2 * r + 8), center, draw)
 
 
 def crew_transport_modelx(car):
     bold = font("bahnschrift.ttf", 220, "Bold")
-    semi = font("bahnschrift.ttf", 220, "Bold SemiCondensed")
 
     def side(img, X):
         rect(img, box(X, 640, 560, 1380, 590), NAVY)                    # 門檻藏青條＋紅細條（兩輪之間）
         rect(img, box(X, 640, 534, 1380, 558), CREW_RED)
-        text(img, "CREW", bold, (X(870), 450), NAVY, height=118)        # 前門：門把下方
-        text(img, "TRANSPORT", semi, (X(870), 512), NAVY, height=34)
+        text(img, "CREW", bold, (X(872), 452), NAVY, height=112)        # 前門：門把下方，寬度撐滿門板
         _mission_patch(img, (X(1232), 455), 92)                         # 鷗翼門：門把下方
 
     v = sides(car, side)
