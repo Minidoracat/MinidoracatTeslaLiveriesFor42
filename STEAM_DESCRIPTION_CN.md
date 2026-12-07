@@ -26,6 +26,7 @@
 [*] [b]公务与载客[/b]：出租车、Robotaxi、消防与救护应变车
 [*] [b]官方与名车[/b]：告别版、宇航员涂装、爬山赛车与 Semi 车队
 [*] [b]和原厂车一样[/b]：性能、充电、钥匙与手机 App 都照原车
+[*] [b]沙盒可调[/b]：四类外观各有生成倍率；要逐款、逐区调整，推荐搭配 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812410742]Vehicle Spawn Control[/url]
 [/list]
 📖 [b]完整说明与常见问题：[/b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX]Minidoracat Tesla Liveries 完整說明[/url]（繁体中文）
 

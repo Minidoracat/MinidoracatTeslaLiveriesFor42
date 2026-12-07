@@ -24,6 +24,12 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]Same as the vanilla police car[/b]: sit in the car, open the radial menu and pick the lightbar to turn on the lights and the siren
 [*] [b]Needs 12V power[/b]: the Tesla's 12V battery is topped up from the main battery; when the main battery is very low and not plugged in, the lights stay off
 [/list]
+=== ⚙️ Sandbox Settings
+[list]
+[*] [b]A spawn multiplier for each group[/b]: the "Tesla Collection Liveries" page in the sandbox settings has multipliers for police, military-style, service and showcase liveries; 2 doubles it, 0 turns them off, default 1
+[*] [b]Tune each livery and zone[/b]: we recommend our [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812410742]Minidoracat Vehicle Spawn Control[/url]; the weights it shows already include these multipliers
+[*] [b]When it takes effect[/b]: after a server restart or reloading the save, and only in areas where cars have not spawned yet; cars already on the map stay as they are
+[/list]
 === ⚠️ Before Removing This Mod
 [list]
 [*] [b]Livery cars turn into other cars[/b]: the game cannot find the livery car's type and replaces it with a random vanilla car, sometimes a wrecked one you cannot get into; items in the front trunk are lost, and adding the pack back does not restore it

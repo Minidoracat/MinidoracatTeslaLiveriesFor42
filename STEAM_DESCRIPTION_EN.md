@@ -26,6 +26,7 @@ Police, taxi, military camo and special-edition liveries for the Teslas of Tesla
 [*] [b]Service and ride-hailing[/b]: taxi, Robotaxi, fire and ambulance response cars
 [*] [b]Official and special editions[/b]: farewell editions, astronaut liveries, a hill-climb racer and a Semi fleet
 [*] [b]Same as the factory car[/b]: performance, charging, keys and the phone app
+[*] [b]Sandbox settings[/b]: a spawn multiplier for each livery group; to tune each livery and zone, we recommend [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812410742]Vehicle Spawn Control[/url]
 [/list]
 📖 [b]Full guide and FAQ:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX]Minidoracat Tesla Liveries Mod Guide[/url]
 

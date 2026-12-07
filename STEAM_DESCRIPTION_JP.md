@@ -26,6 +26,7 @@ Tesla Collection のテスラに、パトカー、タクシー、軍用迷彩、
 [*] [b]公用・送迎[/b]：タクシー、Robotaxi、消防・救急の対応車
 [*] [b]公式・記念モデル[/b]：最終記念版、宇宙飛行士塗装、ヒルクライム仕様、Semi の車隊
 [*] [b]純正車と同じ[/b]：性能、充電、鍵、スマホアプリはそのまま
+[*] [b]サンドボックス設定[/b]：外装の種類ごとに出現倍率を調整できます。外装ごと・地域ごとの調整には [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812410742]Vehicle Spawn Control[/url] がおすすめです
 [/list]
 📖 [b]完全ガイドと FAQ：[/b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX]Minidoracat Tesla Liveries Mod Guide[/url]（英語）
 
