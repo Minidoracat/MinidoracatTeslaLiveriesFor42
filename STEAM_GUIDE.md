@@ -8,13 +8,16 @@ MOD 本體（Steam Workshop）：
 https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [olist]
 [*] [b]同時啟用兩個 MOD[/b]：Minidoracat Tesla Collection 與本外觀包
-[*] [b]找到外觀車[/b]：XXXX（照生成表寫：哪些地點會出現哪幾款）
+[*] [b]找到外觀車[/b]：外觀車和原版的車混在同一些地點出現：警察局停車場有警車外觀；一般停車場有計程車與 Robotaxi，機場接駁站也有計程車；高級住宅區與農場偶爾有都市迷彩 Cybertruck
 [*] [b]開起來和原廠車一樣[/b]：鑰匙、充電、哨兵、露營、手機 App 都照 Tesla Collection 的說明；手機 App 顯示的是外觀的名稱
 [/olist]
 === 🎨 外觀清單
 {{img:01-XXXX-zh.jpg}}
 [list]
-[*] [b]XXXX[/b]：XXXX（每款一行：車款、外觀名稱、警示燈有沒有）
+[*] [b]Cybertruck：Urban Camo[/b]：灰綠黑白的都市迷彩碎塊、霧面車漆
+[*] [b]Cybertruck：Louisville Police[/b]：黑車身、白車門的 Louisville 警車，車頂有警示燈
+[*] [b]Model 3：Taxi[/b]：黃色計程車，門上有 TAXI 字樣與黑白格紋
+[*] [b]Model Y：Robotaxi[/b]：紅色車身、前門金色 Robotaxi 字樣
 [/list]
 === 🚨 警示燈與警笛
 [list]
@@ -23,8 +26,8 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [/list]
 === ⚠️ 移除本 MOD 前
 [list]
-[*] [b]外觀車會變成別的車[/b]：遊戲找不到外觀車的車種，會把它換成一台隨機的原版車；前車廂的東西會不見，之後裝回外觀包也變不回來
-[*] [b]手機 App[/b]：那台車還會列在手機上，右鍵選「從手機移除」拿掉
+[*] [b]外觀車會變成別的車[/b]：遊戲找不到外觀車的車種，會把它換成一台隨機的原版車，有時是撞壞、進不去的車；前車廂的東西會不見，之後裝回外觀包也變不回來
+[*] [b]手機 App[/b]：那台車不再是特斯拉，伺服器會把它從手機 App 的紀錄裡拿掉
 [*] [b]要換掉的話[/b]：移除前把外觀車上的東西搬到別台車，再移除外觀包
 [*] [b]多人伺服器[/b]：伺服器和每位玩家的外觀包版本要相同
 [/list]

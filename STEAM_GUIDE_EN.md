@@ -8,13 +8,16 @@ The mod (Steam Workshop):
 https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [olist]
 [*] [b]Enable both mods[/b]: Minidoracat Tesla Collection and this livery pack
-[*] [b]Find a livery car[/b]: XXXX (from the spawn table: which places spawn which liveries)
+[*] [b]Find a livery car[/b]: livery cars spawn among the vanilla cars in the same places: police station lots have the police livery; ordinary parking lots have the taxi and the Robotaxi, and airport shuttle stops have taxis too; upscale neighborhoods and farms now and then have the Urban Camo Cybertruck
 [*] [b]Same as the factory car[/b]: keys, charging, Sentry, Camp and the phone app work as described in the Tesla Collection guide; the phone app shows the livery name
 [/olist]
 === 🎨 Livery List
 {{img:01-XXXX-en.jpg}}
 [list]
-[*] [b]XXXX[/b]: XXXX (one line per livery: car, livery name, lightbar or not)
+[*] [b]Cybertruck: Urban Camo[/b]: grey, green, black and white urban camo shards, matte paint
+[*] [b]Cybertruck: Louisville Police[/b]: black body, white doors, Louisville police; lightbar on the roof
+[*] [b]Model 3: Taxi[/b]: yellow taxi with TAXI on the doors and a black and white checker band
+[*] [b]Model Y: Robotaxi[/b]: red body, gold Robotaxi script on the front doors
 [/list]
 === 🚨 Lightbar and Siren
 [list]
@@ -23,8 +26,8 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [/list]
 === ⚠️ Before Removing This Mod
 [list]
-[*] [b]Livery cars turn into other cars[/b]: the game cannot find the livery car's type and replaces it with a random vanilla car; items in the front trunk are lost, and adding the pack back does not restore it
-[*] [b]Phone app[/b]: the car stays listed on the phone; right-click it and pick "Remove from phone"
+[*] [b]Livery cars turn into other cars[/b]: the game cannot find the livery car's type and replaces it with a random vanilla car, sometimes a wrecked one you cannot get into; items in the front trunk are lost, and adding the pack back does not restore it
+[*] [b]Phone app[/b]: the server drops the car from the phone app's records once it is no longer a Tesla
 [*] [b]If you want to remove it[/b]: move your items out of the livery cars first, then remove the pack
 [*] [b]Multiplayer servers[/b]: the server and every player need the same version of the pack
 [/list]
