@@ -23,7 +23,7 @@ MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     base = "MinidoracatTesla_Model3",
     uv = 1,
     name = "Taxi",
-    colors = { { h = 0.122, s = 1, v = 0.803 } },
+    colors = { { h = 0.121, s = 1, v = 0.803 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
@@ -39,7 +39,7 @@ MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     base = "MinidoracatTesla_Model3",
     uv = 1,
     name = "State Trooper",
-    colors = { { h = 0.6, s = 0.556, v = 0.505 } },
+    colors = { { h = 0.611, s = 0.62, v = 0.207 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
@@ -63,7 +63,7 @@ MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     base = "MinidoracatTesla_Model3",
     uv = 1,
     name = "Louisville County Police",
-    colors = { { h = 0.583, s = 0.514, v = 0.579 } },
+    colors = { { h = 0.591, s = 0.568, v = 0.489 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
@@ -79,7 +79,7 @@ MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     base = "MinidoracatTesla_ModelY",
     uv = 1,
     name = "Airport Security",
-    colors = { { h = 0.056, s = 0.5, v = 0.823 } },
+    colors = { { h = 0.032, s = 0.652, v = 0.826 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
@@ -95,7 +95,7 @@ MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     base = "MinidoracatTesla_ModelX",
     uv = 1,
     name = "State Police Checker",
-    colors = { { h = 0.167, s = 0.481, v = 0.787 } },
+    colors = { { h = 0.626, s = 1, v = 0.583 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
@@ -111,7 +111,7 @@ MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     base = "MinidoracatTesla_Cybertruck",
     uv = 1,
     name = "Meade County Sheriff",
-    colors = { { h = 0.984, s = 1, v = 0.419 } },
+    colors = { { h = 0.989, s = 1, v = 0.642 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
@@ -119,7 +119,7 @@ MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     base = "MinidoracatTesla_Cybertruck",
     uv = 1,
     name = "Bulletin County Sheriff",
-    colors = { { h = 0.167, s = 0.476, v = 0.67 } },
+    colors = { { h = 0.167, s = 0.48, v = 0.803 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
@@ -143,7 +143,7 @@ MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     base = "MinidoracatTesla_Cybertruck",
     uv = 1,
     name = "Graffiti Camo",
-    colors = { { h = 0.333, s = 0.476, v = 0.674 } },
+    colors = { { h = 0.5, s = 0.535, v = 0.293 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
@@ -151,7 +151,7 @@ MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     base = "MinidoracatTesla_ModelS",
     uv = 1,
     name = "Mobile Mechanics",
-    colors = { { h = 0.167, s = 0.481, v = 0.744 } },
+    colors = { { h = 0.167, s = 0.476, v = 0.748 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
@@ -167,5 +167,5 @@ MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     base = "MinidoracatTesla_ModelX",
     uv = 1,
     name = "Crew Transport",
-    colors = { { h = 0.167, s = 0.481, v = 0.787 } },
+    colors = { { h = 0.167, s = 0.475, v = 0.795 } },
 }

@@ -6,7 +6,7 @@ Model 3 的門在貼圖上最小（前門約 115×75 texel，遊戲預設再縮�
 """
 from PIL import ImageDraw
 
-from common import GOLD, WHITE, blank, box, font, hexrgb, rect, sides, text
+from common import GOLD, WHITE, blank, box, font, hexrgb, polygon, rect, sides, text
 
 NAVY = hexrgb("#13285e")
 BLUE = hexrgb("#1f49a8")
@@ -43,6 +43,11 @@ def _ends(car, hood, front, rear, ink):
     return v
 
 
+def _bezier(p0, p1, p2, n=24):
+    return [((1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0],
+             (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]) for t in (i / n for i in range(n + 1))]
+
+
 def _blocks(img, x0, x1, y0, w, h, rows, a, b):
     """Battenburg 那種大方塊（寬 w、高 h，兩色交錯）。"""
     for r in range(rows):
@@ -51,7 +56,10 @@ def _blocks(img, x0, x1, y0, w, h, rows, a, b):
             rect(img, (x, y0 + r * h, x + w - 1, y0 + (r + 1) * h - 1), a if (i + r) % 2 == 0 else b)
 
 
-# ---------------------------------------------------------------- P2 State Trooper（中灰、藍側線、KST 圓徽）
+# ---------------------------------------------------------------- P2 State Trooper（照 Berea 警局：深炭灰、藍色大弧線、紅細線、白字）
+RED = hexrgb("#c8202c")
+
+
 def _kst(img, center, r, angle=0):
     """自畫的 KST 圓徽：藏青外圈、金線、白底、藏青 KST 字（不是任何真實機關徽章）。"""
     cx, cy = center
@@ -64,12 +72,15 @@ def _kst(img, center, r, angle=0):
 
 def state_trooper_model3(car):
     def side(img, X):
-        text(img, "TROOPER", _semi(), (X(1045), 413), NAVY, height=132)
-        rect(img, box(X, 664, 512, 1386, 540), BLUE)          # 藍側線，兩輪之間（不伸到轉角）
+        # 藍弧線：從前輪上方起，上緣貼腰線，下緣往後上掃、越往後越窄；紅細線沿著下緣（輪拱處不可塗，自然切掉）
+        top = [(1440, 284), (480, 306)]
+        polygon(img, [(X(x), y) for x, y in _bezier((480, 538), (880, 390), (1440, 340)) + top], RED)
+        polygon(img, [(X(x), y) for x, y in _bezier((480, 520), (880, 372), (1440, 322)) + top], BLUE)
+        text(img, "TROOPER", _semi(), (X(1045), 413), WHITE, height=132)
         _kst(img, (X(1548), 336), 42)                          # 後葉子板的小圓徽
 
     v = sides(car, side)
-    v.update(_ends(car, None, "TROOPER", ("STATE", "TROOPER"), NAVY))
+    v.update(_ends(car, None, "TROOPER", ("STATE", "TROOPER"), WHITE))
     _kst(v["top"], (480, 380), 175, angle=180)
     return v
 
@@ -101,15 +112,33 @@ def hivis_model3(car):
     return v
 
 
-# ---------------------------------------------------------------- P10 Louisville County Police（銀底黃藍格）
+# ---------------------------------------------------------------- P10 Louisville County Police（照泰國警察：銀灰、門中段兩排黃藍大方格、盾徽、藍 POLICE）
 CHECK_YELLOW = hexrgb("#f2c419")
+
+
+def _shield(img, center, h):
+    """自畫的盾徽：金邊、上半藏青下半暗紅、白星（不是任何真實機關徽章）。"""
+    cx, cy = center
+    w = h * 0.8
+
+    def shape(s):
+        hw, hh = w * s / 2, h * s / 2
+        return [(cx - hw, cy - hh), (cx + hw, cy - hh), (cx + hw, cy + hh * 0.2),
+                (cx, cy + hh), (cx - hw, cy + hh * 0.2)]
+
+    polygon(img, shape(1.0), GOLD)
+    polygon(img, shape(0.84), hexrgb("#8e1b24"))
+    rect(img, (cx - w * 0.42, cy - h * 0.42, cx + w * 0.42, cy - h * 0.06), NAVY)
+    text(img, "★", font("seguisym.ttf", 200), (cx, cy - h * 0.24), WHITE, height=h * 0.3)
 
 
 def silver_checker_model3(car):
     def side(img, X):
-        text(img, "POLICE", _bold(), (X(1045), 418), NAVY, height=142)
+        # 方格帶在門中段（門把 y 325–345 不可塗，正好落在帶子上緣），方格 48 px 寬、44 px 高，縮到 512 仍是方格
         x0, _, x1, _ = box(X, 664, 0, 1384, 0)
-        _blocks(img, x0, x1, 500, 40, 40, 2, BATT_BLUE, CHECK_YELLOW)
+        _blocks(img, x0, x1, 330, 48, 44, 2, CHECK_YELLOW, BATT_BLUE)
+        _shield(img, (X(772), 418), 150)                       # 前門前段，壓在方格帶上（真車的徽章位置）
+        text(img, "POLICE", _semi(), (X(1125), 479), BATT_BLUE, height=110)
 
     v = sides(car, side)
     v.update(_ends(car, "POLICE", "POLICE", ("LOUISVILLE", "COUNTY"), NAVY))
@@ -119,7 +148,7 @@ def silver_checker_model3(car):
 # ---------------------------------------------------------------- 登記表（鍵與 id 發布後永不改）
 LIVERIES = {
     "Model3_PoliceStateTrooper": dict(car="model_3", id="PoliceStateTrooper", name="State Trooper",
-                                      base="#878c92", finish="gloss", blend="smooth", lightbar=False,
+                                      base="#2a2c30", finish="gloss", blend="smooth", lightbar=False,
                                       draw=state_trooper_model3),
     "Model3_PoliceWhiteBlue": dict(car="model_3", id="PoliceWhiteBlue", name="West Point Police",
                                    base="white", finish="gloss", blend="smooth", lightbar=True,
@@ -127,6 +156,6 @@ LIVERIES = {
     "Model3_PoliceHiVis": dict(car="model_3", id="PoliceHiVis", name="State Police Hi-Vis",
                                base=HIVIS, finish="gloss", blend="smooth", lightbar=True, draw=hivis_model3),
     "Model3_PoliceSilverChecker": dict(car="model_3", id="PoliceSilverChecker", name="Louisville County Police",
-                                       base="#a3a8ae", finish="gloss", blend="smooth", lightbar=True,
+                                       base="#7f858c", finish="gloss", blend="smooth", lightbar=True,
                                        draw=silver_checker_model3),
 }

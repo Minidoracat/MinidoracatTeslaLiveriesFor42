@@ -5,7 +5,7 @@
 import math
 import random
 
-from common import INK, VIEWS, WHITE, GOLD, badge, blank, box, checker, font, hexrgb, polygon, rect, sides, text
+from common import INK, VIEWS, WHITE, GOLD, badge, blank, box, font, hexrgb, polygon, rect, sides, text
 
 
 # ---------------------------------------------------------------- M1 都市迷彩
@@ -66,19 +66,21 @@ def police_bw_cybertruck(car):
     return v
 
 
-# ---------------------------------------------------------------- C1 Model 3 黃色計程車
+# ---------------------------------------------------------------- C1 Model 3 黃色計程車（照紐約 2020 Model 3 計程車）
 # Model 3 的 UV 給車門、引擎蓋的面積小（前門在 2048 貼圖上約 115×75 texel），遊戲預設又把車輛貼圖縮到 512，
-# 字在遊戲裡只剩十幾個 texel 高：字要撐滿門板的高度、只放一個字，格紋改成後門的大方格（小格子縮到 512 會糊成灰條）。
+# 字在遊戲裡只剩十幾個 texel 高：前門只放一個撐滿門高的 TAXI（代替紐約計程車標誌），後葉子板放車號（真車 8P86 的位置）。
 def taxi_model3(car):
     bold = font("bahnschrift.ttf", 220, "Bold")
+    semi = font("bahnschrift.ttf", 220, "Bold SemiCondensed")
     cond = font("bahnschrift.ttf", 220, "Bold Condensed")
 
     def side(img, X):
         # 門把（前門約 x 990–1060、後門約 1370–1430，y 325–340）不在可塗範圍：字頂放在門把下方，撐到門檻；
         # 寬字體的字洞比窄字大，縮到 512 糊了還看得出 A
         text(img, "TAXI", bold, (X(885), 429), INK, height=168)
-        x0, _, x1, _ = box(X, 1125, 0, 1365, 0)
-        checker(img, x0, x1, 378, sq=48, rows=3)
+        # 後葉子板在後門縫（y 300 處 x≈1495）、尾燈（x≥1690）、後輪拱（y≈380）之間，車號撐滿這塊；
+        # 這塊在 512 貼圖上只有約 13×5 texel，加同色描邊讓筆畫變粗才不糊成一團
+        text(img, "4T21", semi, (X(1594), 337), INK, height=84, stroke=4, stroke_fill=INK)
 
     v = sides(car, side)
     v["top"] = blank(car, "top")

@@ -9,7 +9,7 @@ import random
 import numpy as np
 from PIL import Image, ImageDraw
 
-from common import GOLD, INK, VIEWS, WHITE, badge, blank, box, font, hexrgb, polygon, rect, sides, text
+from common import GOLD, INK, VIEWS, blank, box, font, hexrgb, polygon, rect, sides, text
 
 BOLD = ("bahnschrift.ttf", 220, "Bold")
 COND = ("bahnschrift.ttf", 220, "Bold SemiCondensed")
@@ -57,53 +57,58 @@ def police_stealth(car):
     )
 
 
-# ---------------------------------------------------------------- P5 深紅金條警長車（Meade County Sheriff）
+# ---------------------------------------------------------------- P5 紅車身金徽警長車（Meade County Sheriff）
+# 真車（卡達）只有尾門一個金徽和一行小字，車側沒有大字；使用者選「只留徽章」，網址那行小字不畫。
+RED5 = hexrgb("#b01e28")
+
+
 def police_red_gold(car):
-    bold, cond = font(*BOLD), font(*COND)
-
     def side(img, X):
-        rect(img, box(X, 560, 548, 1340, 578), GOLD)            # 門檻上方一道金條，只在前後門
-        rect(img, box(X, 1380, 336, 1740, 360), GOLD)           # 車斗側金條，在後輪拱上方收住
-        text(img, "SHERIFF", bold, (X(950), 420), GOLD, height=140)
-        text(img, "MEADE COUNTY", cond, (X(1590), 296), GOLD, height=54)   # 車斗側上緣往車尾斜降，字放低一點才不被切
-        badge(img, (X(1830), 400), 58, GOLD, GOLD)
+        _star(img, (X(765), 442), 100, GOLD, RED5, GOLD)        # 前門中央一個中等金徽，側面才不是素紅
 
-    def rear(im):
-        rect(im, (212, 448, 811, 474), GOLD)
-        text(im, "SHERIFF", bold, (465, 380), GOLD, height=96)   # 尾門 x≈770 有保留徽章，字往左收
-
-    return _views(
-        car, side,
-        top=lambda im: text(im, "SHERIFF", bold, (512, 215), GOLD, height=90, angle=180),
-        front=lambda im: text(im, "SHERIFF", bold, (512, 452), GOLD, height=62),
-        rear=rear,
-    )
+    return _views(car, side, rear=lambda im: _star(im, (480, 395), 74, GOLD, RED5, GOLD))   # 尾門 x≈770 有保留徽章，金徽往左放
 
 
 # ---------------------------------------------------------------- P6 白綠警長車（Bulletin County Sheriff）
+# 真車（杜拜）是白車身，門上一道從前門往後門彎下再上揚的綠色新月弧，外側兩排點線，字放在弧的碗裡。
 GREEN6 = hexrgb("#0f5a3a")
+
+
+def _parabola(x0, x1, ytop, ybot, x):
+    u = (x - (x0 + x1) / 2) / ((x1 - x0) / 2)
+    return ybot - (ybot - ytop) * u * u
+
+
+def _dots(img, X, x0, x1, ytop, ybot, r, gap, fill):
+    """沿拋物線等弧長撒圓點（點太小縮到 512 會不見，r 至少 9）。"""
+    d = ImageDraw.Draw(img)
+    xs = np.linspace(x0, x1, 600)
+    ys = _parabola(x0, x1, ytop, ybot, xs)
+    s = np.concatenate(([0], np.cumsum(np.hypot(np.diff(xs), np.diff(ys)))))
+    for t in np.arange(gap / 2, s[-1], gap):
+        x, y = X(float(np.interp(t, s, xs))), float(np.interp(t, s, ys))
+        d.ellipse((x - r, y - r, x + r, y + r), fill=fill)
 
 
 def police_white_green(car):
     bold, cond = font(*BOLD), font(*COND)
 
     def side(img, X):
-        # 車斗側整片深綠，前緣斜切（從門後緣起，不壓到門上的字）；綠色一路到車尾，所以 rear、top 的車斗也塗綠，轉角才接得起來
-        polygon(img, [(X(1330), 600), (X(1470), 150), (X(2048), 150), (X(2048), 600)], GREEN6)
-        text(img, "SHERIFF", bold, (X(950), 392), GREEN6, height=136)
-        text(img, "BULLETIN COUNTY", cond, (X(950), 528), GREEN6, height=66)
-        _star(img, (X(1640), 292), 60, WHITE, GREEN6, WHITE)
+        xs = np.linspace(580, 1330, 120)
+        top = _parabola(580, 1330, 320, 505, xs)
+        low = top + 26 * (1 - ((xs - 955) / 375) ** 2)       # 中間粗、兩端尖的新月
+        polygon(img, [(X(x), y) for x, y in zip(xs, top)] + [(X(x), y) for x, y in zip(xs[::-1], low[::-1])], GREEN6)
+        # 兩排點線拉開 30 px、點距 40：再密縮到 512 就糊成一條粗帶
+        _dots(img, X, 572, 1338, 312, 548, 10, 40, GREEN6)
+        _dots(img, X, 562, 1340, 302, 578, 10, 40, GREEN6)
+        # 全寬 SHERIFF 約 650 px 會壓到弧的兩端，橫向收到 0.8 才整個坐進碗裡
+        text(img, "SHERIFF", bold, (X(955), 362), GREEN6, height=116, stretch=0.8)
+        text(img, "BULLETIN COUNTY", cond, (X(1600), 292), GREEN6, height=56)
 
-    def top(im):
-        rect(im, (0, 1340, im.width, im.height), GREEN6)
-        text(im, "SHERIFF", bold, (512, 215), GREEN6, height=90, angle=180)
-
-    def rear(im):
-        rect(im, (0, 0, im.width, im.height), GREEN6)
-        text(im, "SHERIFF", bold, (465, 392), WHITE, height=96)
-
-    return _views(car, side, top=top,
-                  front=lambda im: text(im, "SHERIFF", bold, (512, 452), GREEN6, height=62), rear=rear)
+    return _views(car, side,
+                  top=lambda im: text(im, "SHERIFF", bold, (512, 215), GREEN6, height=90, angle=180),
+                  front=lambda im: text(im, "SHERIFF", bold, (512, 452), GREEN6, height=62),
+                  rear=lambda im: text(im, "SHERIFF", bold, (465, 392), GREEN6, height=96))
 
 
 # ---------------------------------------------------------------- M3 軍綠黑分區＋模板漆編號（Recon Green）
@@ -222,29 +227,20 @@ def rust_wrap(car):
     return v
 
 
-# ---------------------------------------------------------------- S6 黑白塗鴉迷彩（Graffiti Camo）
-GREYS = [hexrgb("#c4c7ca"), hexrgb("#8d9196"), hexrgb("#5b5f64")]
-
-
-def _curve(r, w, h, n):
-    """隨機平滑曲線：在隨機控制點之間做 Catmull-Rom 內插。"""
-    x, y = r.uniform(0, w), r.uniform(0, h)
-    ang = r.uniform(0, 6.283)
-    ctrl = []
-    for _ in range(n):
-        ctrl.append((x, y))
-        ang += r.uniform(-1.6, 1.6)
-        step = r.uniform(90, 220)
-        x, y = x + math.cos(ang) * step, y + math.sin(ang) * step
-    pts = []
-    for i in range(len(ctrl) - 1):
-        p0, p1, p2, p3 = ctrl[max(i - 1, 0)], ctrl[i], ctrl[i + 1], ctrl[min(i + 2, len(ctrl) - 1)]
-        for t in np.linspace(0, 1, 10, endpoint=False):
-            t2, t3 = t * t, t * t * t
-            pts.append(tuple(0.5 * (2 * p1[k] + (-p0[k] + p2[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2
-                                    + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t3) for k in (0, 1)))
-    pts.append(ctrl[-1])
-    return pts
+# ---------------------------------------------------------------- S6 深炭灰車身＋螢光綠噴漆塗鴉（Graffiti Camo）
+# 真車是深色不鏽鋼車身，兩側一大片螢光綠、黑邊的噴漆字；字形自己畫（抽象筆畫，不照抄真車的字）。
+NEON = hexrgb("#a8e63a")
+GLYPHS = [                                                     # 單位框 0–1（y 往下）裡的折線，稍微超框才像手噴
+    [[(0.9, 0.12), (0.3, 0.0), (0.0, 0.55), (0.35, 1.0), (1.0, 0.85)]],
+    [[(0.0, 0.0), (0.5, 0.5), (1.0, -0.1)], [(0.5, 0.5), (0.35, 1.1)]],
+    [[(0.1, -0.05), (0.15, 1.0)], [(0.1, 0.0), (0.85, 0.2), (0.2, 0.5), (0.95, 0.78), (0.15, 1.0)]],
+    [[(0.1, 1.05), (0.1, 0.0), (0.85, 0.18), (0.2, 0.5), (1.0, 1.0)]],
+    [[(0.0, 0.0), (0.12, 1.0), (0.85, 0.95), (1.0, -0.05)]],
+    [[(0.1, -0.1), (0.15, 1.1)], [(0.95, 0.0), (0.2, 0.55), (1.0, 1.0)]],
+    [[(0.0, 1.0), (0.5, -0.1), (1.0, 1.0)], [(0.15, 0.6), (0.9, 0.55)]],
+    [[(-0.05, 0.05), (1.0, 0.0), (0.0, 1.0), (1.05, 0.95)]],
+    [[(0.0, 1.0), (0.15, 0.0), (0.5, 0.6), (0.85, 0.0), (1.0, 1.0)]],
+]
 
 
 def _stroke(d, pts, width, fill):
@@ -253,48 +249,45 @@ def _stroke(d, pts, width, fill):
         d.ellipse((p[0] - width / 2, p[1] - width / 2, p[0] + width / 2, p[1] + width / 2), fill=fill)
 
 
-def _graffiti_view(w, h, seed):
-    r = random.Random(seed)
-    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+def _tag(img, r, slots, sweep=None, drips=True, width=36):
+    """一排塗鴉字：slots 是 (cx, top, bottom, 字寬)；先畫全部黑邊再畫綠芯，筆畫交疊處才連成一片。
+    線寬 36 是下限：縮到 512 約 9 px，再細就糊成灰。"""
+    lines = []
+    # 同一排字形不重複：重複會拼出 ZAZA 這種讀得出來的字
+    for (cx, top, bot, w), glyph in zip(slots, r.sample(GLYPHS, len(slots))):
+        for pl in glyph:
+            pts = []
+            for u, v in pl:
+                u, v = u + r.uniform(-0.1, 0.1), v + r.uniform(-0.1, 0.1)
+                pts.append((cx + (u - 0.5 + (0.5 - v) * 0.25) * w, top + v * (bot - top)))   # 往前斜，像手噴
+            lines.append((pts, width))
+            low = max(pts, key=lambda p: p[1])
+            if drips and r.random() < 0.45:
+                lines.append(([low, (low[0] + r.uniform(-3, 3), low[1] + r.uniform(30, 70))], width // 2 + 2))
+    if sweep:
+        lines.append((sweep, width))
     d = ImageDraw.Draw(img)
-    k = w * h / (2048 * 768)                                   # 各視圖照面積撒，密度一致
-    # 筆畫都放粗：512 預覽下 2048 原圖約縮 4 倍，30 px 以下的線會糊成灰
-    for _ in range(round(10 * k)):                              # 灰色大塊
-        cx, cy, s = r.uniform(0, w), r.uniform(0, h), r.uniform(120, 240)
-        a0 = r.uniform(0, 6.283)
-        pts = [(cx + math.cos(a0 + j * 6.283 / 5 + r.uniform(-0.4, 0.4)) * s * r.uniform(0.5, 1.2),
-                cy + math.sin(a0 + j * 6.283 / 5 + r.uniform(-0.4, 0.4)) * s * r.uniform(0.5, 1.0)) for j in range(5)]
-        d.polygon(pts, fill=r.choice(GREYS))
-    for _ in range(round(8 * k)):                               # 空心粗線（黑邊白芯，像噴漆泡泡字的筆畫）
-        pts = _curve(r, w, h, r.randint(3, 6))
-        wd = r.randint(70, 96)
-        _stroke(d, pts, wd, INK)
-        _stroke(d, pts, wd - 40, WHITE)
-    for _ in range(round(12 * k)):                              # 實心黑、深灰線
-        pts = _curve(r, w, h, r.randint(3, 7))
-        _stroke(d, pts, r.randint(34, 54), INK if r.random() < 0.7 else GREYS[2])
-    for _ in range(round(8 * k)):                               # 鋸齒線
-        x, y = r.uniform(0, w), r.uniform(0, h)
-        ang = r.uniform(0, 6.283)
-        pts = [(x, y)]
-        for j in range(r.randint(4, 7)):
-            seg = r.uniform(70, 120)
-            turn = ang + (0.9 if j % 2 else -0.9)
-            x, y = x + math.cos(turn) * seg, y + math.sin(turn) * seg
-            pts.append((x, y))
-        d.line(pts, fill=INK, width=r.randint(34, 44), joint="curve")
-    for _ in range(round(24 * k)):                              # 噴點
-        x, y, s = r.uniform(0, w), r.uniform(0, h), r.uniform(16, 30)
-        d.ellipse((x - s, y - s, x + s, y + s), fill=INK)
-    return img
+    for pts, wd in lines:
+        _stroke(d, pts, wd + 26, INK)                          # 黑邊每側 13 px，縮到 512 才還看得到一圈
+    for pts, wd in lines:
+        _stroke(d, pts, wd, NEON)
 
 
 def graffiti_camo(car):
-    v = {}
-    for i, name in enumerate(VIEWS):
-        b = blank(car, name)
-        v[name] = _graffiti_view(b.width, b.height, 6306 + i)
-    return v
+    def side(img, X):
+        r = random.Random(6312)                                # 種子挑過：各排不拼成英文字或俚語（6306 的車斗側是 ZAZA）
+        # 門上 5 個大字＋門檻上一道長掃；車斗側只有後輪拱上方 y 200–365 可塗，4 個矮字且不滴，免得滴進輪拱
+        _tag(img, r, [(X(cx), 335, 540, 165) for cx in (650, 800, 950, 1100, 1250)],
+             sweep=[(X(x), y) for x, y in ((600, 568), (780, 548), (1000, 560), (1220, 538), (1340, 470))])
+        _tag(img, r, [(X(cx), 222, 345, 135) for cx in (1420, 1560, 1700, 1830)], drips=False)
+
+    def top(im):
+        _tag(im, random.Random(6319), [(cx, 140, 285, 140) for cx in (360, 510, 660)], width=30)
+
+    def rear(im):
+        _tag(im, random.Random(6313), [(cx, 330, 450, 110) for cx in (310, 430, 550, 670)], drips=False, width=30)
+
+    return _views(car, side, top=top, rear=rear)
 
 
 # ---------------------------------------------------------------- 登記表（鍵與 id 發布後永不改）
@@ -303,7 +296,7 @@ LIVERIES = {
                                      base="#2b2e32", finish="matte", blend="smooth", lightbar=True,
                                      draw=police_stealth),
     "Cybertruck_PoliceRedGold": dict(car="cybertruck", id="PoliceRedGold", name="Meade County Sheriff",
-                                     base="#6a0f18", finish="gloss", blend="smooth", lightbar=True,
+                                     base="#b01e28", finish="gloss", blend="smooth", lightbar=True,
                                      draw=police_red_gold),
     "Cybertruck_PoliceWhiteGreen": dict(car="cybertruck", id="PoliceWhiteGreen", name="Bulletin County Sheriff",
                                         base="white", finish="gloss", blend="smooth", lightbar=False,
@@ -313,5 +306,5 @@ LIVERIES = {
     "Cybertruck_RustWrap": dict(car="cybertruck", id="RustWrap", name="Rust Wrap",
                                 base="stainless", finish="matte", blend="hard", lightbar=False, draw=rust_wrap),
     "Cybertruck_GraffitiCamo": dict(car="cybertruck", id="GraffitiCamo", name="Graffiti Camo",
-                                    base="white", finish="matte", blend="hard", lightbar=False, draw=graffiti_camo),
+                                    base="#45494d", finish="matte", blend="hard", lightbar=False, draw=graffiti_camo),
 }
