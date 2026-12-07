@@ -23,7 +23,7 @@ MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     base = "MinidoracatTesla_Model3",
     uv = 1,
     name = "Taxi",
-    colors = { { h = 0.122, s = 1, v = 0.811 } },
+    colors = { { h = 0.121, s = 1, v = 0.811 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,

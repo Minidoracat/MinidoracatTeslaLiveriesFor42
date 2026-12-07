@@ -112,24 +112,27 @@ def police_bw_cybertruck(car):
 
 
 # ---------------------------------------------------------------- C1 Model 3 黃色計程車
+# Model 3 的 UV 給車門、引擎蓋的面積小（門板在 2048 貼圖上只有約 115 texel 寬），遊戲裡字會比 Cybertruck 糊：
+# 字要盡量高、筆畫加粗（同色描邊），格紋縮成一列貼門檻，讓出高度給字。
 def taxi_model3(car):
     bold = font("bahnschrift.ttf", 220, "Bold")
+    cond = font("bahnschrift.ttf", 220, "Bold Condensed")   # 窄字才能在門把左邊放得下更高的字
 
     def side(img, X):
         x0, _, x1, _ = box(X, 650, 0, 1400, 0)
-        checker(img, x0, x1, 474)   # 只在兩輪之間：伸到車頭車尾的轉角會和前、後視圖混成模糊的一塊
-        # 門把（前門約 x 990–1060、後門約 1370–1430，y 325–340）不在可塗範圍，字放在門把下方、格紋上方
-        text(img, "TAXI", bold, (X(858), 406), INK, height=118)
-        text(img, "4T21", bold, (X(1258), 406), INK, height=80)
+        checker(img, x0, x1, 500, sq=18, rows=1)   # 只在兩輪之間：伸到車頭車尾的轉角會和前、後視圖混成模糊的一塊
+        # 門把（前門約 x 990–1060、後門約 1370–1430，y 325–340）不在可塗範圍，字放在門把下方（前門的字整個在門把左邊）、格紋上方
+        text(img, "TAXI", cond, (X(832), 420), INK, height=150, stroke=5, stroke_fill=INK)
+        text(img, "4T21", cond, (X(1262), 420), INK, height=120, stroke=4, stroke_fill=INK)
 
     v = sides(car, side)
     v["top"] = blank(car, "top")
-    text(v["top"], "TAXI", bold, (480, 380), INK, height=120, angle=180)
+    text(v["top"], "TAXI", bold, (480, 373), INK, height=190, angle=180, stroke=6, stroke_fill=INK)
     v["front"] = blank(car, "front")
-    text(v["front"], "TAXI", bold, (480, 470), INK, height=64)
+    text(v["front"], "TAXI", bold, (480, 470), INK, height=72, stroke=3, stroke_fill=INK)
     v["rear"] = blank(car, "rear")
-    text(v["rear"], "TAXI", bold, (480, 462), INK, height=64)
-    text(v["rear"], "4T21", bold, (480, 360), INK, height=64)
+    text(v["rear"], "TAXI", bold, (480, 462), INK, height=72, stroke=3, stroke_fill=INK)
+    text(v["rear"], "4T21", bold, (480, 360), INK, height=72, stroke=3, stroke_fill=INK)
     return v
 
 
