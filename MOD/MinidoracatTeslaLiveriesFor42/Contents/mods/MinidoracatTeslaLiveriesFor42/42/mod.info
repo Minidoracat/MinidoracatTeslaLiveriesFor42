@@ -1,0 +1,7 @@
+name=Minidoracat Tesla Liveries for B42
+id=MinidoracatTeslaLiveriesFor42
+description=[B42]Tesla Collection 的官方外觀包：警用、軍用、公務與名車共 31 款特殊外觀。By Minidoracat
+poster=poster.png
+require=\MinidoracatTeslaFor42
+modversion=42.22.2-0.1.0
+versionMin=42.22.2
