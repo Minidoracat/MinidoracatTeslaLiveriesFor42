@@ -8,16 +8,16 @@ The mod (Steam Workshop):
 https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [olist]
 [*] [b]Enable both mods[/b]: Minidoracat Tesla Collection and this livery pack
-[*] [b]Find a livery car[/b]: livery cars spawn among the vanilla cars in the same places. At police stations about 3 in 8 police cars are Teslas; the other liveries are rare:
+[*] [b]Find a livery car[/b]: livery cars spawn among the vanilla cars in the same places. At police stations about a third of the police cars are Teslas; the other liveries are rare:
 [list]
 [*] Ordinary parking lots: Taxi, Robotaxi, Sky Blue Ride
 [*] Airport shuttle stops: Taxi
-[*] Police station lots: the 12 police liveries
+[*] Police station lots: 11 police liveries (all but Airport Security)
 [*] Farms: Urban Camo, Recon Green
 [*] Trailer parks: Recon Green
 [*] Junkyards and run-down blocks: Rust Wrap
 [*] Upscale neighborhoods: Urban Camo, Graffiti Camo
-[*] Airport service areas: Crew Transport, Mobile Mechanics
+[*] Airport service areas: Airport Security, Crew Transport, Mobile Mechanics
 [/list]
 [*] [b]Same as the factory car[/b]: keys, charging, Sentry, Camp and the phone app work as described in the Tesla Collection guide; the phone app shows the livery name
 [/olist]
@@ -53,7 +53,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [/list]
 === ⚙️ Sandbox Settings
 On the "Tesla Collection Liveries" page in the sandbox settings. Each number scales the spawn weight: 2 doubles it, 0 turns the group off.
-The weight is a share against the other cars of the same zone, so 2 does not mean twice as many cars: at police stations about 37.5% of the police cars are Teslas by default, about 54.5% at 2 and about 86% at 10.
+The weight is a share against the other cars of the same zone, so 2 does not mean twice as many cars: at police stations about 35% of the police cars are Teslas by default, about 52% at 2 and about 85% at 10.
 [table]
 [tr][th]Option[/th][th]Default[/th][th]Range[/th][th]Liveries[/th][th]Settings file key[/th][/tr]
 [tr][td]Police liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]The 12 police liveries (Airport Security included)[/td][td]PoliceSpawnMultiplier[/td][/tr]

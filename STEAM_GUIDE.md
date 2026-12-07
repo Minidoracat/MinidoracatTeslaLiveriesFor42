@@ -8,16 +8,16 @@ MOD 本體（Steam Workshop）：
 https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [olist]
 [*] [b]同時啟用兩個 MOD[/b]：Minidoracat Tesla Collection 與本外觀包
-[*] [b]找到外觀車[/b]：外觀車和原版的車混在同一些地點出現。警察局停車場的警車約每 8 台有 3 台是特斯拉，其他外觀都很少見：
+[*] [b]找到外觀車[/b]：外觀車和原版的車混在同一些地點出現。警察局停車場的警車約三分之一是特斯拉，其他外觀都很少見：
 [list]
 [*] 一般停車場：Taxi、Robotaxi、Sky Blue Ride
 [*] 機場接駁站：Taxi
-[*] 警察局停車場：12 款警車外觀
+[*] 警察局停車場：11 款警車外觀（Airport Security 以外）
 [*] 農場：Urban Camo、Recon Green
 [*] 拖車營地：Recon Green
 [*] 廢車場、破舊街區：Rust Wrap
 [*] 高級住宅區：Urban Camo、Graffiti Camo
-[*] 機場作業區：Crew Transport、Mobile Mechanics
+[*] 機場作業區：Airport Security、Crew Transport、Mobile Mechanics
 [/list]
 [*] [b]開起來和原廠車一樣[/b]：鑰匙、充電、哨兵、露營、手機 App 都照 Tesla Collection 的說明；手機 App 顯示的是外觀的名稱
 [/olist]
@@ -53,7 +53,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [/list]
 === ⚙️ 沙盒設定
 在沙盒設定的「特斯拉官方外觀包」頁。數字是生成權重的倍率：2 是兩倍權重，0 是不生成。
-權重是和同一區其他車比的比例，所以 2 不等於兩倍台數：例如警察局的警車預設約 37.5% 是特斯拉，警車倍率 2 時約 54.5%，10 時約 86%。
+權重是和同一區其他車比的比例，所以 2 不等於兩倍台數：例如警察局的警車預設約 35% 是特斯拉，警車倍率 2 時約 52%，10 時約 85%。
 [table]
 [tr][th]選項[/th][th]預設[/th][th]範圍[/th][th]管哪幾款[/th][th]設定檔鍵名[/th][/tr]
 [tr][td]警車外觀生成倍率[/td][td]1[/td][td]0～10[/td][td]12 款警車（含 Airport Security）[/td][td]PoliceSpawnMultiplier[/td][/tr]
