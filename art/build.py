@@ -40,12 +40,14 @@ def bake(key, spec, out_dir, to_mod):
 
 
 def preview(spec, out_dir):
+    from PIL import Image
+    # 遊戲預設把車輛貼圖縮到 512（Core.java:3072-3087，maxVehicleTextureSize 預設 2）：預覽用 512 才看得出字在遊戲裡糊不糊
+    Image.open(out_dir / "skin.png").resize((512, 512), Image.BOX).save(out_dir / "skin512.png")
     r = subprocess.run([BLENDER, "-b", "--factory-startup", "--python", str(REPO / "art/preview_blender.py"), "--",
-                        spec["car"], str(out_dir / "skin.png"), str(out_dir)],
+                        spec["car"], str(out_dir / "skin512.png"), str(out_dir)],
                        cwd=MAIN_REPO, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if "PREVIEW DONE" not in r.stdout:
         sys.exit(f"Blender 預覽失敗：{r.stdout[-2000:]}{r.stderr[-2000:]}")
-    from PIL import Image
     tiles = [Image.open(out_dir / f"pv_{t}.png").convert("RGB") for t in "abcd"]
     w, h = tiles[0].size
     sheet = Image.new("RGB", (w * 2, h * 2))
