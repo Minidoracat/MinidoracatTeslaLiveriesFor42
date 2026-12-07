@@ -65,12 +65,11 @@ def mobile_mechanics_models(car):
     semi = font("bahnschrift.ttf", 220, "Bold SemiCondensed")
 
     def side(img, X):
-        rect(img, box(X, 600, 532, 1400, 580), MM_GREEN)                 # 門檻黃綠條（兩輪之間）
-        _mm_at(img, (X(895), 438), 160, MM_OLIVE)                       # 前門：門把下方整個門高
-        # 後門：上緣到門把下方、MECHANICS 右端停在後輪拱前（x 1385 以後 y>425 是輪拱，不可塗）。
-        # Model S 的 UV 碎，512 下這兩行只剩輪廓，主字是 MM；電話放車尾（車尾的貼圖密度較高）
-        text(img, "MOBILE", cond, (X(1243), 362), MM_OLIVE, height=78)
-        text(img, "MECHANICS", cond, (X(1243), 445), MM_OLIVE, height=56)
+        rect(img, box(X, 600, 500, 1385, 580), MM_GREEN)                 # 黃綠下緣帶（門檻＋門下緣，停在後輪拱前）
+        _mm_at(img, (X(895), 420), 160, MM_OLIVE)                       # 前門：門把下方整個門高
+        # 後門：Model S 的 UV 碎、貼圖密度低，實機上 78 px 的 MOBILE／MECHANICS 糊成一片（2026-12-07 tliv-b2-lookB）；
+        # 改放一支大扳手：形狀在低解析也讀得出來。門把（x 1359+、y 297–310）與後輪拱（x 1385+、y>425）不塗
+        _wrench(img, (X(1235), 400), 250, MM_OLIVE)
 
     v = sides(car, side)
     top = v["top"] = blank(car, "top")
@@ -82,6 +81,21 @@ def mobile_mechanics_models(car):
     text(rear, "TEL: 555-4415", semi, (512, 368), MM_OLIVE, height=46)
     _hazard(rear, 150, 398, 874, 476, band=48)
     return v
+
+
+def _wrench(img, center, length, fill):
+    """自畫的開口扳手：橫放畫好後轉 45°；頭部的開口與尾端的孔挖透明。"""
+    def draw(_, d):
+        c = length / 2 + 10
+        y0, y1 = c - 0.1 * length, c + 0.1 * length
+        d.rectangle((c - 0.3 * length, y0, c + 0.3 * length, y1), fill=fill)           # 握柄
+        hx, hr = c - 0.3 * length, 0.2 * length                                          # 開口那頭
+        d.ellipse((hx - hr, c - hr, hx + hr, c + hr), fill=fill)
+        d.rectangle((hx - hr - 2, c - 0.08 * length, hx - 0.02 * length, c + 0.08 * length), fill=(0, 0, 0, 0))
+        tx, tr = c + 0.32 * length, 0.15 * length                                          # 尾端的環
+        d.ellipse((tx - tr, c - tr, tx + tr, c + tr), fill=fill)
+        d.ellipse((tx - tr * 0.4, c - tr * 0.4, tx + tr * 0.4, c + tr * 0.4), fill=(0, 0, 0, 0))
+    _layer(img, int(length + 20), center, draw, 45)
 
 
 # ---------------------------------------------------------------- C6 Model Y 天藍叫車
@@ -107,8 +121,8 @@ def sky_blue_ride_modely(car):
     def side(img, X):
         _cloud_logo(img, (X(830), 468), 105)                            # 前門：門把下方
         # 後門：門把（y 330–346）和後輪拱（x 1430 以後 y 420 以下）都不可塗，字夾在兩者之間
-        text(img, "SKY BLUE", semi, (X(1274), 383), WHITE, height=70)
-        text(img, "ELECTRIC RIDES", semi, (X(1250), 450), WHITE, height=28)
+        # 白字在淺藍底上實機幾乎看不見（2026-12-07 tliv-b2-lookB），改深藍；28 px 的副標讀不出來，拿掉
+        text(img, "SKY BLUE", semi, (X(1274), 383), hexrgb("#0e2f55"), height=70)
 
     v = sides(car, side)
     v["top"] = blank(car, "top")

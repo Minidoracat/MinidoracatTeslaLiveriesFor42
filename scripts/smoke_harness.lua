@@ -78,12 +78,13 @@ end
 -- 生成表：用假的生成區、API 與 Events 跑真的 Spawns.lua，回傳 { [區名] = { ["Base.<id>"] = spawnChance } }（觸發沙盒事件前）、
 -- 有沒有丟錯、Spawns.lua 問過但不存在的區（拼錯或大小寫不對：引擎轉小寫查表，VehicleType.java:160,173，那一列就靜默不生成）、
 -- 以及它註冊在 OnInitGlobalModData 的函式。preset 是先放進區裡的假原版車（{ [區名] = { [鍵] = 機率 } }）。
--- 原版 VehicleZoneDefinition.lua 的全部小寫鍵（luxuryDealership、middleClass 含大寫、引擎查不到，故意不列）
+-- 原版會生車的小寫鍵：地圖停車區與車輛故事會抽的（故事傳 "Evacuee" 這類大寫名，查表前轉小寫）。故意不列：
+-- VehicleZoneDefinition.lua 結尾的 trades、delivery、professional、struggling（只是表，沒有任何程式抽）；
+-- luxuryDealership、middleClass（含大寫、引擎查不到）；business2–12（指向 business 同一張表，要用就寫 business）。
 local ZONES = { "parkingstall", "trailerpark", "bad", "medium", "good", "sport", "junkyard", "trafficjamw", "trafficjame",
     "trafficjamn", "trafficjams", "police", "prison", "fire", "ranger", "mccoy", "carpenter", "postal", "spiffo", "ambulance",
     "radio", "fossoil", "scarlet", "massgenfac", "transit", "kyheralds", "lectromax", "knoxdisti", "advertising",
-    "airportshuttle", "airportservice", "farm", "business", "normalburnt", "specialburnt", "trades", "delivery",
-    "professional", "struggling", "evacuee", "racecar" }
+    "airportshuttle", "airportservice", "farm", "business", "network3", "normalburnt", "specialburnt", "evacuee", "racecar" }
 local function snapshot()
     local out = {}
     for z, def in pairs(VehicleZoneDistribution) do
@@ -94,6 +95,7 @@ local function snapshot()
     end
     return out
 end
+local resets = 0            -- Spawns.lua 清 VehicleType 快取的次數
 local function runSpawns(liveryApi, hasBase, preset)
     local missing = {}
     VehicleZoneDistribution = setmetatable({}, { __index = function(_, k) missing[k] = true end })
@@ -107,6 +109,7 @@ local function runSpawns(liveryApi, hasBase, preset)
     }
     local handlers = {}
     Events = { OnInitGlobalModData = { Add = function(fn) handlers[#handlers + 1] = fn end } }
+    VehicleType = { Reset = function() resets = resets + 1 end }
     local ok, err = pcall(dofile, ROOT .. "/lua/shared/" .. MOD_ID .. "/Spawns.lua")
     return snapshot(), ok, err, missing, handlers
 end
@@ -155,13 +158,16 @@ for zone, list in pairs(spawned) do
 end
 for id in pairs(ids) do check(reach[id], id .. " 會在世界上生成") end
 
-print("情境三：反面：舊版主 MOD、缺那台車時不生成")
+print("情境三：反面：舊版主 MOD、缺那台車時不生成（沙盒事件跑過之後也一樣）")
 local none, okNone, errNone, _, noneHandlers = runSpawns(nil, function() return true end)
 check(okNone and next(none) == nil and #noneHandlers == 0,
     "主 MOD 沒有外觀框架（LIVERY_API 不存在）時一台都不生成、不掛沙盒事件、不丟錯"
     .. (okNone and "" or "：" .. tostring(errNone)))
 for gone in pairs(bases) do
-    local rows, okGone, errGone = runSpawns(1, function(name) return bases[name] and name ~= gone end)
+    local _, okGone, errGone, _, goneHandlers = runSpawns(1, function(name) return bases[name] and name ~= gone end)
+    SandboxVars = nil
+    for _, h in ipairs(goneHandlers) do h() end
+    local rows = snapshot()
     local left, seenBase = false, {}
     for _, list in pairs(rows) do
         for key in pairs(list) do
@@ -182,12 +188,15 @@ print("情境四：沙盒倍率在 OnInitGlobalModData 套，每類一個選項�
 local options = {}
 for name, body in readAll(ROOT .. "/sandbox-options.txt"):gmatch("option%s+" .. MOD_ID .. "%.(%w+)%s*(%b{})") do
     options[name] = true
-    check(body:match("type%s*=%s*double") and body:match("min%s*=%s*0%.0,") and body:match("default%s*=%s*1%.0,")
+    check(body:match("type%s*=%s*double") and body:match("min%s*=%s*0%.0,") and body:match("max%s*=%s*10%.0,")
+        and body:match("default%s*=%s*1%.0,") and body:match("page%s*=%s*" .. MOD_ID .. ",")
         and body:match("translation%s*=%s*" .. MOD_ID .. "_" .. name .. ","),
-        name .. " 是 double、最小 0、預設 1，翻譯鍵對得上")
+        name .. " 是 double、0～10、預設 1，在本 MOD 的沙盒頁，翻譯鍵對得上")
 end
 check(next(options) ~= nil, "sandbox-options.txt 有選項")
-local VANILLA = { police = { ["Base.CarLightsPolice"] = 60 } }
+check(readAll(ROOT .. "/sandbox-options.txt"):match("^VERSION%s*=%s*1,"), "sandbox-options.txt 開頭是 VERSION = 1,（少了整頁選項都不載）")
+local VANILLA = {}          -- 每個區先放一台假原版車
+for _, z in ipairs(ZONES) do VANILLA[z] = { ["Base.Vanilla_" .. z] = 10 } end
 -- 跑 Spawns.lua、把 SandboxVars 設成 values、觸發事件 times 次；回傳觸發前（基準）與觸發後的表
 local function fire(values, times)
     local base, okFire, errFire, _, handlers = runSpawns(1, function(name) return bases[name] end, VANILLA)
@@ -195,7 +204,9 @@ local function fire(values, times)
         check(false, "Spawns.lua 掛了 1 個 OnInitGlobalModData" .. (okFire and "（掛了 " .. #handlers .. " 個）" or "：" .. tostring(errFire)))
     end
     SandboxVars = values
+    local before = resets
     for _ = 1, times or 1 do for _, h in ipairs(handlers) do h() end end
+    check(resets - before == (times or 1), "每次套用後清一次 VehicleType 快取")
     return base, snapshot(), handlers
 end
 local function rows(t)
@@ -261,7 +272,11 @@ for name in pairs(options) do
     end
     check(okZero, name .. "=0 時那一類的列整列拿掉（不是留 0：引擎抽到最後會落在 0 的那列），其他列不變")
     check(okHalf, name .. "=0.5 時那一類減半，其他列不變")
-    check(zero.police and zero.police["Base.CarLightsPolice"] == 60, name .. "=0 時區裡的原版車還在")
+    local vanillaLeft = true
+    for z in pairs(VANILLA) do
+        if not (zero[z] and zero[z]["Base.Vanilla_" .. z] == 10) then vanillaLeft = false end
+    end
+    check(vanillaLeft, name .. "=0 時每個區的原版車都還在")
 end
 
 local some = owner[next(base0)]   -- 挑一個有控制列的選項
@@ -275,6 +290,14 @@ local _, _, handlers = fire(vars({ [some] = 0 }))
 SandboxVars = vars()
 for _, h in ipairs(handlers) do h() end
 check(sameRows(base0, rows(snapshot())), some .. " 改 0 再改回 1，拿掉的列回來、等於基準")
+
+local k0 = next(base0)
+local z0, key0 = k0:match("^(%S+) (.+)$")
+local _, _, _, _, others = runSpawns(1, function(name) return bases[name] end, VANILLA)
+VehicleZoneDistribution[z0].vehicles[key0] = nil
+SandboxVars = vars({ [owner[k0]] = 2 })
+for _, h in ipairs(others) do h() end
+check(VehicleZoneDistribution[z0].vehicles[key0] == nil, "別的 MOD 在事件前刪掉的列（" .. k0 .. "）不會被放回去")
 
 local read = {}
 local spy = setmetatable({}, { __index = function(_, k) read[k] = true; return 1 end })

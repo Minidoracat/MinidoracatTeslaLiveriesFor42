@@ -8,8 +8,11 @@
 -- Weights sit next to the vanilla cars of the same job (VehicleZoneDefinition.lua): police specials are
 -- CarLightsPolice 60 and PickUpVanLightsPolice 35; taxis are 5 in parking stalls and 10 at the airport shuttle;
 -- the camo pickups are 1 in farm zones; the main MOD's Cybertruck is 2 in "good" and its Cybercab 1 in parking stalls.
--- Every police livery goes in "police" like the vanilla ones: Airport Security too, since vanilla swaps police-zone
--- cars near the airport for its airport security pickup (ProfessionVehicles.lua:104).
+-- Every police livery goes in "police" like the vanilla ones, so each one spawns at any town's station (12 x 5 = 60
+-- next to vanilla's 100 there). Airport Security too: vanilla's airport security pickup also comes out of police-zone
+-- rolls, swapped in near the airport (ProfessionVehicles.lua:104).
+-- Zones are ones the map or a vehicle story actually rolls: the story-only tables at the end of
+-- VehicleZoneDefinition.lua (trades, delivery, professional, middleClass, struggling) never spawn anything.
 require "MinidoracatTesla/API"
 
 local Z = VehicleZoneDistribution
@@ -54,21 +57,26 @@ add("Military", "farm", "MinidoracatTesla_Cybertruck", "Cybertruck_ReconGreen", 
 add("Military", "trailerpark", "MinidoracatTesla_Cybertruck", "Cybertruck_ReconGreen", 1)
 add("Military", "junkyard", "MinidoracatTesla_Cybertruck", "Cybertruck_RustWrap", 1)
 add("Military", "bad", "MinidoracatTesla_Cybertruck", "Cybertruck_RustWrap", 1)
-add("Service", "trades", "MinidoracatTesla_ModelS", "ModelS_MobileMechanics", 1)
+add("Service", "airportservice", "MinidoracatTesla_ModelS", "ModelS_MobileMechanics", 1)
 add("Service", "parkingstall", "MinidoracatTesla_ModelY", "ModelY_SkyBlueRide", 1)
 add("Showcase", "airportservice", "MinidoracatTesla_ModelX", "ModelX_CrewTransport", 1)
 add("Showcase", "good", "MinidoracatTesla_Cybertruck", "Cybertruck_GraffitiCamo", 1)
 
--- Rewrites every row from its base weight, so firing twice never compounds; the zone table is looked up again
--- because something may have replaced it since load. 0 removes the row: a zero-weight row is still picked when
--- the roll falls past every other weight (IsoChunk.java:1316-1330).
+-- Rewrites every row from its base weight, so firing twice never compounds. Only rows still in the zone table
+-- (or ones this handler removed) are touched: a row another mod deleted or a zone table it replaced stays as it
+-- left it. 0 removes the row: a zero-weight row is still picked when the roll falls past every other weight
+-- (IsoChunk.java:1316-1330). VehicleType caches the zones on first use (VehicleType.java:135), so the cache is
+-- dropped in case anything read it before this ran.
 Events.OnInitGlobalModData.Add(function()
     local s = SandboxVars and SandboxVars.MinidoracatTeslaLiveriesFor42
     for _, r in ipairs(rows) do
         local m = tonumber(s and s[r.class .. "SpawnMultiplier"]) or 1
         local z = VehicleZoneDistribution[r.zone]
-        if z and z.vehicles then
-            z.vehicles[r.key] = m > 0 and { index = -1, spawnChance = r.chance * m } or nil
+        local v = z and z.vehicles
+        if v and (v[r.key] or r.removed) then
+            v[r.key] = m > 0 and { index = -1, spawnChance = r.chance * m } or nil
+            r.removed = not (m > 0)
         end
     end
+    VehicleType.Reset()
 end)

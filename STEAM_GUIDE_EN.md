@@ -8,7 +8,17 @@ The mod (Steam Workshop):
 https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [olist]
 [*] [b]Enable both mods[/b]: Minidoracat Tesla Collection and this livery pack
-[*] [b]Find a livery car[/b]: livery cars spawn among the vanilla cars in the same places: ordinary parking lots have the taxi and the Robotaxi, and airport shuttle stops have taxis too; the police livery (police station lots) and the Urban Camo Cybertruck (upscale neighborhoods, farms) are rare
+[*] [b]Find a livery car[/b]: livery cars spawn among the vanilla cars in the same places, and all of them are rare:
+[list]
+[*] Ordinary parking lots: Taxi, Robotaxi, Sky Blue Ride
+[*] Airport shuttle stops: Taxi
+[*] Police station lots: the 12 police liveries
+[*] Farms: Urban Camo, Recon Green
+[*] Trailer parks: Recon Green
+[*] Junkyards and run-down blocks: Rust Wrap
+[*] Upscale neighborhoods: Urban Camo, Graffiti Camo
+[*] Airport service areas: Crew Transport, Mobile Mechanics
+[/list]
 [*] [b]Same as the factory car[/b]: keys, charging, Sentry, Camp and the phone app work as described in the Tesla Collection guide; the phone app shows the livery name
 [/olist]
 === 🎨 Livery List
@@ -16,8 +26,25 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [list]
 [*] [b]Cybertruck: Urban Camo[/b]: grey, green, black and white urban camo shards, matte paint
 [*] [b]Cybertruck: Louisville Police[/b]: black body, white doors, Louisville police; lightbar on the roof
-[*] [b]Model 3: Taxi[/b]: yellow taxi with TAXI on the doors and a black and white checker band
+[*] [b]Cybertruck: Louisville Police Stealth[/b]: dark grey matte body, ghost-grey POLICE lettering; lightbar on the roof
+[*] [b]Cybertruck: Meade County Sheriff[/b]: deep red body, gold SHERIFF lettering and stripes; lightbar on the roof
+[*] [b]Cybertruck: Bulletin County Sheriff[/b]: white body, dark green bed sides and green SHERIFF lettering; no lightbar
+[*] [b]Cybertruck: Recon Green[/b]: matte olive green with a black lower half and a sand-colored R-07 stencil number
+[*] [b]Cybertruck: Rust Wrap[/b]: stainless steel body covered in rust
+[*] [b]Cybertruck: Graffiti Camo[/b]: black and grey graffiti camo on white, matte paint
+[*] [b]Model 3: Taxi[/b]: yellow taxi with a big TAXI on the front doors and large black and white checks on the rear doors
+[*] [b]Model 3: State Trooper[/b]: grey body, navy TROOPER lettering and a KST seal; no lightbar
+[*] [b]Model 3: West Point Police[/b]: white body, blue POLICE and a navy stripe; lightbar on the roof
+[*] [b]Model 3: State Police Hi-Vis[/b]: fluorescent yellow body with blue and yellow blocks; lightbar on the roof
+[*] [b]Model 3: Louisville County Police[/b]: silver body, navy POLICE and a yellow and blue checker band; lightbar on the roof
 [*] [b]Model Y: Robotaxi[/b]: red body, gold Robotaxi script on the front doors
+[*] [b]Model Y: Muldraugh Police[/b]: black body, white doors, Muldraugh police; lightbar on the roof
+[*] [b]Model Y: Airport Security[/b]: white body, an orange reflective band and SECURITY lettering; lightbar on the roof
+[*] [b]Model Y: Sheriff Deputy[/b]: white body, blue, yellow and red stripes and SHERIFF lettering; lightbar on the roof
+[*] [b]Model Y: Sky Blue Ride[/b]: sky blue ride-hailing car with a white cloud logo
+[*] [b]Model X: State Police Checker[/b]: white body, large blue and white checks and POLICE lettering; lightbar on the roof
+[*] [b]Model X: Crew Transport[/b]: white crew shuttle with CREW lettering and a mission patch
+[*] [b]Model S: Mobile Mechanics[/b]: white body, MM logo, a lime sill stripe and red and white chevrons at the back
 [/list]
 === 🚨 Lightbar and Siren
 [list]
@@ -25,10 +52,19 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]Needs 12V power[/b]: the Tesla's 12V battery is topped up from the main battery; when the main battery is very low and not plugged in, the lights stay off
 [/list]
 === ⚙️ Sandbox Settings
+On the "Tesla Collection Liveries" page in the sandbox settings. Each number scales the spawn weight: 2 doubles it, 0 turns the group off.
+[table]
+[tr][th]Option[/th][th]Default[/th][th]Range[/th][th]Liveries[/th][/tr]
+[tr][td]Police liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]The 12 police liveries (Airport Security included)[/td][/tr]
+[tr][td]Military-style liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]Urban Camo, Recon Green, Rust Wrap[/td][/tr]
+[tr][td]Service liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]Taxi, Robotaxi, Sky Blue Ride, Mobile Mechanics[/td][/tr]
+[tr][td]Showcase liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]Graffiti Camo, Crew Transport[/td][/tr]
+[/table]
 [list]
-[*] [b]A spawn multiplier for each group[/b]: the "Tesla Collection Liveries" page in the sandbox settings has multipliers for police, military-style, service and showcase liveries; 2 doubles it, 0 turns them off, default 1
+[*] [b]Editing the server's settings file[/b]: the key is MinidoracatTeslaLiveriesFor42.PoliceSpawnMultiplier; for the other three, replace Police with Military, Service or Showcase
 [*] [b]Tune each livery and zone[/b]: we recommend our [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812410742]Minidoracat Vehicle Spawn Control[/url]; the weights it shows already include these multipliers
-[*] [b]When it takes effect[/b]: after a server restart or reloading the save, and only in areas where cars have not spawned yet; cars already on the map stay as they are
+[*] [b]If you set both[/b]: weights set in Vehicle Spawn Control take priority, and 0 here does not override them
+[*] [b]When it takes effect[/b]: after a server restart or reloading the save, only in areas the game has not loaded yet; cars already on the map stay as they are
 [/list]
 === ⚠️ Before Removing This Mod
 [list]

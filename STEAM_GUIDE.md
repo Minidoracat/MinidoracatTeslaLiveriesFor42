@@ -8,7 +8,17 @@ MOD 本體（Steam Workshop）：
 https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [olist]
 [*] [b]同時啟用兩個 MOD[/b]：Minidoracat Tesla Collection 與本外觀包
-[*] [b]找到外觀車[/b]：外觀車和原版的車混在同一些地點出現：一般停車場有計程車與 Robotaxi，機場接駁站也有計程車；警車外觀（警察局停車場）和都市迷彩 Cybertruck（高級住宅區、農場）很少見
+[*] [b]找到外觀車[/b]：外觀車和原版的車混在同一些地點出現，都很少見：
+[list]
+[*] 一般停車場：Taxi、Robotaxi、Sky Blue Ride
+[*] 機場接駁站：Taxi
+[*] 警察局停車場：12 款警車外觀
+[*] 農場：Urban Camo、Recon Green
+[*] 拖車營地：Recon Green
+[*] 廢車場、破舊街區：Rust Wrap
+[*] 高級住宅區：Urban Camo、Graffiti Camo
+[*] 機場作業區：Crew Transport、Mobile Mechanics
+[/list]
 [*] [b]開起來和原廠車一樣[/b]：鑰匙、充電、哨兵、露營、手機 App 都照 Tesla Collection 的說明；手機 App 顯示的是外觀的名稱
 [/olist]
 === 🎨 外觀清單
@@ -16,8 +26,25 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [list]
 [*] [b]Cybertruck：Urban Camo[/b]：灰綠黑白的都市迷彩碎塊、霧面車漆
 [*] [b]Cybertruck：Louisville Police[/b]：黑車身、白車門的 Louisville 警車，車頂有警示燈
-[*] [b]Model 3：Taxi[/b]：黃色計程車，門上有 TAXI 字樣與黑白格紋
+[*] [b]Cybertruck：Louisville Police Stealth[/b]：深灰霧面車身、淺灰暗字 POLICE，車頂有警示燈
+[*] [b]Cybertruck：Meade County Sheriff[/b]：深紅車身、金色 SHERIFF 字樣與金條，車頂有警示燈
+[*] [b]Cybertruck：Bulletin County Sheriff[/b]：白車身、深綠車斗與綠字 SHERIFF，沒有警示燈
+[*] [b]Cybertruck：Recon Green[/b]：橄欖綠霧面、黑色下半部，沙色 R-07 模板漆編號
+[*] [b]Cybertruck：Rust Wrap[/b]：不鏽鋼車身布滿鏽斑
+[*] [b]Cybertruck：Graffiti Camo[/b]：白底黑灰的塗鴉迷彩、霧面車漆
+[*] [b]Model 3：Taxi[/b]：黃色計程車，前門大大的 TAXI、後門黑白大方格
+[*] [b]Model 3：State Trooper[/b]：灰車身、藏青 TROOPER 字樣與 KST 圓徽，沒有警示燈
+[*] [b]Model 3：West Point Police[/b]：白車身、藍色 POLICE 與藏青寬條，車頂有警示燈
+[*] [b]Model 3：State Police Hi-Vis[/b]：螢光黃車身、藍黃方塊，車頂有警示燈
+[*] [b]Model 3：Louisville County Police[/b]：銀灰車身、藏青 POLICE 與黃藍格帶，車頂有警示燈
 [*] [b]Model Y：Robotaxi[/b]：紅色車身、前門金色 Robotaxi 字樣
+[*] [b]Model Y：Muldraugh Police[/b]：黑車身、白車門的 Muldraugh 警車，車頂有警示燈
+[*] [b]Model Y：Airport Security[/b]：白車身、橘色反光帶與 SECURITY 字樣，車頂有警示燈
+[*] [b]Model Y：Sheriff Deputy[/b]：白車身、藍黃紅三色條與 SHERIFF 字樣，車頂有警示燈
+[*] [b]Model Y：Sky Blue Ride[/b]：天藍車身、白色雲朵標誌的叫車服務
+[*] [b]Model X：State Police Checker[/b]：白車身、藍白大方格與 POLICE 字樣，車頂有警示燈
+[*] [b]Model X：Crew Transport[/b]：白車身、CREW 字樣與任務徽章的接送車
+[*] [b]Model S：Mobile Mechanics[/b]：白車身、MM 字標、黃綠門檻條與車尾紅白斜紋的行動維修車
 [/list]
 === 🚨 警示燈與警笛
 [list]
@@ -25,10 +52,19 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]要 12V 有電[/b]：特斯拉的 12V 由主電池補；主電池很低又沒插電時，燈不會亮
 [/list]
 === ⚙️ 沙盒設定
+在沙盒設定的「特斯拉官方外觀包」頁。數字是生成權重的倍率：2 是兩倍權重，0 是不生成。
+[table]
+[tr][th]選項[/th][th]預設[/th][th]範圍[/th][th]管哪幾款[/th][/tr]
+[tr][td]警車外觀生成倍率[/td][td]1[/td][td]0～10[/td][td]12 款警車（含 Airport Security）[/td][/tr]
+[tr][td]軍用風外觀生成倍率[/td][td]1[/td][td]0～10[/td][td]Urban Camo、Recon Green、Rust Wrap[/td][/tr]
+[tr][td]公務與載客外觀生成倍率[/td][td]1[/td][td]0～10[/td][td]Taxi、Robotaxi、Sky Blue Ride、Mobile Mechanics[/td][/tr]
+[tr][td]官方特別塗裝生成倍率[/td][td]1[/td][td]0～10[/td][td]Graffiti Camo、Crew Transport[/td][/tr]
+[/table]
 [list]
-[*] [b]四類外觀各有生成倍率[/b]：沙盒設定的「特斯拉官方外觀包」頁有警車、軍用風、公務與載客、官方特別塗裝四個倍率；2 是兩倍，0 是不生成，預設 1
-[*] [b]想逐款、逐區調整[/b]：推薦搭配我們的 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812410742]Minidoracat Vehicle Spawn Control[/url]；它顯示的權重已經乘過這裡的倍率
-[*] [b]什麼時候生效[/b]：改完要重開伺服器或重新讀檔，而且只影響還沒生成過車的區域；已經在地圖上的車不會變
+[*] [b]直接改伺服器設定檔[/b]：鍵名是 MinidoracatTeslaLiveriesFor42.PoliceSpawnMultiplier，另外三個把 Police 換成 Military、Service、Showcase
+[*] [b]想逐款、逐區調整[/b]：推薦搭配我們的 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812410742]Minidoracat Vehicle Spawn Control[/url]，它顯示的權重已經乘過這裡的倍率
+[*] [b]兩邊都設時[/b]：Vehicle Spawn Control 裡設定的權重優先，這裡設 0 也蓋不掉
+[*] [b]什麼時候生效[/b]：改完要重開伺服器或重新讀檔，只影響還沒載入過的區域，已經在地圖上的車不會變
 [/list]
 === ⚠️ 移除本 MOD 前
 [list]
