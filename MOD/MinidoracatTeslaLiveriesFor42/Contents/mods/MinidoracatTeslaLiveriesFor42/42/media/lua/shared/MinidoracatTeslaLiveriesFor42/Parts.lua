@@ -48,6 +48,7 @@ end
 -- OnTick runs only while a Starman car is loaded on this client.
 M.watched = {}              -- vehicle id -> the dummy shown on the last tick
 local watching = 0
+local function wanted(v) return v:getCharacter(0) == nil and v:isSeatInstalled(0) end
 local function tick()
     for vid, shown in pairs(M.watched) do
         local v = getVehicleById(vid)
@@ -56,7 +57,7 @@ local function tick()
             M.watched[vid] = nil
             watching = watching - 1
         else
-            local want = v:getCharacter(0) == nil and v:isSeatInstalled(0)
+            local want = wanted(v)
             part:setModelVisible("Default", want)
             if want and not shown then glassLast(v) end
             M.watched[vid] = want
@@ -66,15 +67,19 @@ local function tick()
 end
 M.tick = tick
 
+-- also rerun on a loaded car (the main MOD's packInits after the outer kit goes on or off, an admin repair): with
+-- someone at the wheel the dummy goes again in this same call, so no frame shows it
 function M.Init.Starman(vehicle, part)
     M.Init.Part(vehicle, part)
     if isServer() then return end
+    local want = wanted(vehicle)
+    if not want then part:setModelVisible("Default", false) end
     local vid = vehicle:getId()
     if M.watched[vid] == nil then
         watching = watching + 1
         if watching == 1 then Events.OnTick.Add(tick) end
     end
-    M.watched[vid] = true
+    M.watched[vid] = want
 end
 
 -- S3 spawns with its soft top down. create runs once per car (VehicleParts.java:240-241; `created` is saved,

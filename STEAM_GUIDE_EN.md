@@ -85,7 +85,7 @@ The weight is a share against the other cars of the same zone, so 2 does not mea
 [*] [b]If you set both[/b]: weights set in Vehicle Spawn Control take priority, and 0 here does not override them
 [*] [b]Vehicle Spawn Control's multipliers[/b]: its per-vehicle and per-source multipliers multiply with these; they do not replace them
 [*] [b]With Vehicle Spawn Control's newVehicles set to "disable"[/b]: if you add this pack after Vehicle Spawn Control, every livery is marked "New" and does not spawn, and these multipliers do nothing; set "enabled": true for each livery under vehicles
-[*] [b]Semi liveries[/b]: the Semi and its trailer are placed by Tesla Collection itself, not through Vehicle Spawn Control; these multipliers still apply, and Tesla Collection's Semi spawn chance sets how many there are in all
+[*] [b]Semi liveries[/b]: the Semi and its trailer are placed by Tesla Collection itself, not through Vehicle Spawn Control; these multipliers still apply, and Tesla Collection's Semi spawn chance sets how many there are in all. Each parking lot gets its one try only: places an old save has already been to get no Semi liveries
 [*] [b]When it takes effect[/b]: after a server restart or reloading the save, and only for cars that spawn after that; cars already on the map stay as they are
 [*] [b]With Vehicle Spawn Control's parking lot refill on[/b]: vanilla only spawns cars in areas loaded for the first time; the refill adds cars to visited areas, and those cars use the new weights too
 [/list]

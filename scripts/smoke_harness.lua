@@ -521,6 +521,18 @@ check(d1.shown == false, "駕駛座椅拆掉：假人不浮空")
 cars[11], cars[12] = nil, nil
 M.tick()
 check(next(ticks) == nil and next(M.watched) == nil, "兩台都卸載：OnTick 拿掉、清單清空")
+local s3 = fakeCar(13)
+s3.driver = {}
+local d3 = fakePart(s3, "TeslaLiveryStarman")
+M.Init.Starman(s3, d3)     -- packInits 重跑（裝卸外側套件、管理員修車）時駕駛座有人
+check(d3.shown == false, "init 時駕駛座有人：同一次呼叫就藏起，不閃一幀")
+local g3 = s3.glass
+s3.driver = nil
+M.tick()
+check(d3.shown == true and s3.glass == g3 + 1, "那台的駕駛下車：假人回來，玻璃排到最後")
+cars[13] = nil
+M.tick()
+check(next(ticks) == nil and next(M.watched) == nil, "卸載後 OnTick 拿掉")
 
 M = loadParts("server", glassApi())
 local sv = fakeCar(21)

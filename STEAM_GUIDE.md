@@ -85,7 +85,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]兩邊都設時[/b]：Vehicle Spawn Control 裡設定的權重優先，這裡設 0 也蓋不掉
 [*] [b]Vehicle Spawn Control 的倍率[/b]：它的車款倍率、來源倍率會再乘上這裡的倍率，不是取代
 [*] [b]Vehicle Spawn Control 的 newVehicles 設成 "disable" 時[/b]：比它晚裝的本外觀包會整包標成「新偵測」、先不生成，這裡的倍率也沒有作用；要在它的 vehicles 裡逐款寫 "enabled": true
-[*] [b]Semi 的外觀[/b]：Semi 和拖車是 Tesla Collection 自己放的，不經過 Vehicle Spawn Control；這裡的倍率照樣有效，總共放幾台由 Tesla Collection 的 Semi 生成機率決定
+[*] [b]Semi 的外觀[/b]：Semi 和拖車是 Tesla Collection 自己放的，不經過 Vehicle Spawn Control；這裡的倍率照樣有效，總共放幾台由 Tesla Collection 的 Semi 生成機率決定。每個停車場只放一次：舊存檔裡已經去過的地方不會補出 Semi 外觀
 [*] [b]什麼時候生效[/b]：改完要重開伺服器或重新讀檔，只影響之後才生成的車，已經在地圖上的車不會變
 [*] [b]開了 Vehicle Spawn Control 的停車場補車時[/b]：原版只在第一次載入的區域生車；補車會在去過的舊區補車，補出的車也照新的權重
 [/list]
