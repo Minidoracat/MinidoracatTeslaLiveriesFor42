@@ -36,7 +36,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]Cybertruck：Rust Wrap[/b]：不鏽鋼車身布滿鏽斑
 [*] [b]Cybertruck：Graffiti Camo[/b]：白底黑灰的塗鴉迷彩、霧面車漆
 [*] [b]Cybertruck：Tactical Patrol[/b]：霧面黑車身、門上 TACTICAL 與 RAPID RESPONSE 字樣和徽章，車頂有警示燈
-[*] [b]Cybertruck：Desert Overland[/b]：沙色車身、深灰引擎蓋，車頭有推桿、車頂前緣有一支 LED 燈條
+[*] [b]Cybertruck：Desert Overland[/b]：沙色車身、深灰引擎蓋，車頭有推桿、車頂前緣有一支 LED 燈條，夜裡跟頭燈一起亮
 [*] [b]Model 3：Taxi[/b]：黃色計程車，前門大大的 TAXI、後門黑白大方格
 [*] [b]Model 3：State Trooper[/b]：灰車身、藏青 TROOPER 字樣與 KST 圓徽，沒有警示燈
 [*] [b]Model 3：West Point Police[/b]：白車身、藍色 POLICE 與藏青寬條，車頂有警示燈

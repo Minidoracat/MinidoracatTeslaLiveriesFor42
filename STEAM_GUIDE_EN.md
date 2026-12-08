@@ -36,7 +36,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]Cybertruck: Rust Wrap[/b]: stainless steel body covered in rust
 [*] [b]Cybertruck: Graffiti Camo[/b]: black and grey graffiti camo on white, matte paint
 [*] [b]Cybertruck: Tactical Patrol[/b]: matte black body, TACTICAL and RAPID RESPONSE lettering and a badge on the doors; lightbar on the roof
-[*] [b]Cybertruck: Desert Overland[/b]: sand body, dark grey hood, a push bar on the front and an LED light bar across the front of the roof
+[*] [b]Cybertruck: Desert Overland[/b]: sand body, dark grey hood, a push bar on the front and an LED light bar across the front of the roof that lights up with the headlights
 [*] [b]Model 3: Taxi[/b]: yellow taxi with a big TAXI on the front doors and large black and white checks on the rear doors
 [*] [b]Model 3: State Trooper[/b]: grey body, navy TROOPER lettering and a KST seal; no lightbar
 [*] [b]Model 3: West Point Police[/b]: white body, blue POLICE and a navy stripe; lightbar on the roof
