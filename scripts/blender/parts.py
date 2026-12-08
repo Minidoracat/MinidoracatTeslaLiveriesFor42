@@ -336,8 +336,9 @@ def starman(kit):
         loc = foot @ np.c_[f_, lat, u_]
         lo, hi = loc.min(0), loc.max(0)
         ctr = np.c_[f_, lat, u_] @ ((lo + hi) / 2)
-        hx = (hi - lo) / 2 * np.array((0.97, 0.95, 0.92))   # 腳尖頂著前壁、腳底貼地板：靴子不比腳大
-        ctr = ctr - f_ * 0.008 + u_ * 0.012
+        hx = (hi - lo) / 2 * np.array((0.97, 0.95, 0.92))   # 腳底貼地板：靴子不比腳大
+        # 往後挪 0.038：原版腳尖頂進前壁，靴尖會從前輪拱露出來（starman_check 的 footwell walls，挪完離前壁約 0.016）
+        ctr = ctr - f_ * 0.038 + u_ * 0.012
         ellipsoid(kit, ctr, [lat * hx[1], u_ * hx[2], f_ * hx[0]], "sole", n=10, m=8)
 
 
@@ -357,17 +358,22 @@ def starman_check(kit, car, res, bad):
     cell = np.where(u <= pv.CABIN_UV1_U + 0.5, np.rint(pv.CABIN_UV1_U - u).astype(int), -1)
     v, t = car.world(ob)
     shell = t[~np.isin(cell, allow)]
-    # z -0.20 以下是腳踏空間與椅墊底下：主 MOD 的原版坐姿腳底、臀部本來就壓進這裡的地板與前壁，
-    # 從遊戲的視角被儀表、引擎蓋與椅墊擋住。這區只記數量，其他車殼一點都不能碰
+    # z -0.20 以下是腳踏空間與椅墊底下：主 MOD 的原版坐姿腳底、臀部本來就壓進這裡的地板，
+    # 地板只有從車底才看得到。這區的地板只記數量；前壁、側壁（朝向水平的面）後面是輪拱與門檻，
+    # 碰到就會從車外看到（實機 tliv-b3b-sm：左靴尖穿過前壁，從左前輪拱露出一角），和其他車殼一樣不能碰
     low = v[shell].mean(1)[:, 2] < LOW_Z
     against(kit, "body shell", [(v, shell[~low])], res, bad, min_gap=0.004)
+    lowt = shell[low]
+    n = np.cross(v[lowt[:, 1]] - v[lowt[:, 0]], v[lowt[:, 2]] - v[lowt[:, 0]])
+    wall = np.abs(n[:, 2]) < 0.7 * np.linalg.norm(n, axis=1)
+    against(kit, "footwell walls", [(v, lowt[wall])], res, bad, min_gap=0.004)
     V, T = np.concatenate(kit.V), np.concatenate(kit.T)
-    pairs = BVHTree.FromPolygons(V.tolist(), T.tolist()).overlap(BVHTree.FromPolygons(v.tolist(), shell[low].tolist()))
-    res["footwell (below z %.2f, counted only)" % LOW_Z] = {
+    pairs = BVHTree.FromPolygons(V.tolist(), T.tolist()).overlap(BVHTree.FromPolygons(v.tolist(), lowt[~wall].tolist()))
+    res["footwell floor (below z %.2f, counted only)" % LOW_Z] = {
         "overlaps": len(pairs), "kit_top_z": round(max((float(V[T[i]][:, 2].max()) for i, _ in pairs), default=LOW_Z), 3)}
     against(kit, "glass", [car.world(bpy.data.objects[pv.NAME + "_Glass"])], res, bad, min_gap=0.004)
-    if res["footwell (below z %.2f, counted only)" % LOW_Z]["kit_top_z"] > LOW_Z + 0.03:
-        bad.append("footwell")              # 壓進下方的只能是靴底、臀底，不能是高處的部位往下穿
+    if res["footwell floor (below z %.2f, counted only)" % LOW_Z]["kit_top_z"] > LOW_Z + 0.03:
+        bad.append("footwell floor")        # 壓進下方的只能是靴底、臀底，不能是高處的部位往下穿
     for part in pv.DOORS:
         against(kit, part + " (every frame)", [(fv, ft) for _, fv, ft in car.poses(part)], res, bad, min_gap=0.004)
 
