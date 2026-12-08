@@ -22,15 +22,17 @@ Included Liveries:
 - Base.MinidoracatTeslaLiveriesFor42_Cybertruck_ReconGreen — Recon Green (Tesla Cybertruck (Cyberbeast), uv=1)
 - Base.MinidoracatTeslaLiveriesFor42_Cybertruck_RustWrap — Rust Wrap (Tesla Cybertruck (Cyberbeast), uv=1)
 - Base.MinidoracatTeslaLiveriesFor42_Cybertruck_GraffitiCamo — Graffiti Camo (Tesla Cybertruck (Cyberbeast), uv=1)
-- Base.MinidoracatTeslaLiveriesFor42_ModelS_MobileMechanics — Mobile Mechanics (Tesla Model S (Plaid), uv=1)
+- Base.MinidoracatTeslaLiveriesFor42_ModelS_MobileMechanics — Mobile Mechanics (Tesla Model S (Plaid), uv=2)
 - Base.MinidoracatTeslaLiveriesFor42_ModelY_SkyBlueRide — Sky Blue Ride (Tesla Model Y (Performance), uv=1)
 - Base.MinidoracatTeslaLiveriesFor42_ModelX_CrewTransport — Crew Transport (Tesla Model X (Plaid), uv=1)
 - Base.MinidoracatTeslaLiveriesFor42_Cybertruck_PoliceTactical — Tactical Patrol (Tesla Cybertruck (Cyberbeast), uv=1, lightbar)
-- Base.MinidoracatTeslaLiveriesFor42_Cybertruck_DesertOverland — Desert Overland (Tesla Cybertruck (Cyberbeast), uv=1, push bar)
+- Base.MinidoracatTeslaLiveriesFor42_Cybertruck_DesertOverland — Desert Overland (Tesla Cybertruck (Cyberbeast), uv=1, push bar, own part TeslaLiveryLedBar)
 - Base.MinidoracatTeslaLiveriesFor42_Model3_FireCommand — Fire Department (Tesla Model 3 (Performance), uv=1, lightbar (red))
 - Base.MinidoracatTeslaLiveriesFor42_ModelX_Ambulance — Ambulance (Tesla Model X (Plaid), uv=1, lightbar (blue))
 - Base.MinidoracatTeslaLiveriesFor42_ModelX_Signature — Signature (Tesla Model X (Plaid), uv=1)
-- Base.MinidoracatTeslaLiveriesFor42_Roadster_Starman — Starman (Tesla Roadster (2.5 Sport), uv=1)
+- Base.MinidoracatTeslaLiveriesFor42_Roadster_Starman — Starman (Tesla Roadster (2.5 Sport), uv=1, own part TeslaLiveryStarman)
+- Base.MinidoracatTeslaLiveriesFor42_ModelS_Signature — Signature (Tesla Model S (Plaid), uv=2)
+- Base.MinidoracatTeslaLiveriesFor42_ModelS_PikesPeak — Pikes Peak (Tesla Model S (Plaid), uv=2, own part TeslaLiveryAero)
 
 Installation
 ------------

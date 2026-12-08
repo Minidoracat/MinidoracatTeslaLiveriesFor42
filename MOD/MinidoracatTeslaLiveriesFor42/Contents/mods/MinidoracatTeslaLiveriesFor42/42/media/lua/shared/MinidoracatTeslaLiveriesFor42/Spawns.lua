@@ -72,6 +72,9 @@ add("Service", "fire", "MinidoracatTesla_Model3", "Model3_FireCommand", 10)
 add("Service", "ambulance", "MinidoracatTesla_ModelX", "ModelX_Ambulance", 10)
 add("Showcase", "good", "MinidoracatTesla_ModelX", "ModelX_Signature", 1)
 add("Showcase", "sport", "MinidoracatTesla_Roadster", "Roadster_Starman", 1)
+add("Showcase", "good", "MinidoracatTesla_ModelS", "ModelS_Signature", 1)
+add("Showcase", "racecar", "MinidoracatTesla_ModelS", "ModelS_PikesPeak", 10)
+add("Showcase", "sport", "MinidoracatTesla_ModelS", "ModelS_PikesPeak", 1)
 
 -- Scales the rows as every mod's file-level code left them: a pack row another mod re-weighted keeps its weight at
 -- 1 and gets that weight scaled otherwise, its index stays, and a row it deleted stays deleted. The engine fires this

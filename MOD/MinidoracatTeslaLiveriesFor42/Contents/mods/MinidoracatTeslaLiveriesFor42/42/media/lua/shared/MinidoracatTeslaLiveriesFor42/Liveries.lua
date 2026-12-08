@@ -149,9 +149,9 @@ MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_ModelS_MobileMechanics",
     base = "MinidoracatTesla_ModelS",
-    uv = 1,
+    uv = 2,
     name = "Mobile Mechanics",
-    colors = { { h = 0.167, s = 0.476, v = 0.748 } },
+    colors = { { h = 0.167, s = 0.475, v = 0.779 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
@@ -216,4 +216,20 @@ MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     uv = 1,
     name = "Starman",
     colors = { { h = 0.985, s = 1, v = 0.544 } },
+}
+MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
+    api = 1,
+    id = "MinidoracatTeslaLiveriesFor42_ModelS_Signature",
+    base = "MinidoracatTesla_ModelS",
+    uv = 2,
+    name = "Signature",
+    colors = { { h = 0.975, s = 1, v = 0.45 } },
+}
+MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
+    api = 1,
+    id = "MinidoracatTeslaLiveriesFor42_ModelS_PikesPeak",
+    base = "MinidoracatTesla_ModelS",
+    uv = 2,
+    name = "Pikes Peak",
+    colors = { { h = 0.611, s = 0.62, v = 0.128 } },
 }

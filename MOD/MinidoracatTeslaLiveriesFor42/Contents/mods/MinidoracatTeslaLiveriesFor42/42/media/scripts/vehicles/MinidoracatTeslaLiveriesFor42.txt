@@ -340,4 +340,23 @@ module Base
             texture = Vehicles/MinidoracatTeslaLiveriesFor42_Roadster_Starman,
         }
     }
+    vehicle MinidoracatTeslaLiveriesFor42_ModelS_Signature
+    {
+        template! = MinidoracatTesla_Body_ModelS,
+        carModelName = MinidoracatTesla_ModelS,
+        skin
+        {
+            texture = Vehicles/MinidoracatTeslaLiveriesFor42_ModelS_Signature,
+        }
+    }
+    vehicle MinidoracatTeslaLiveriesFor42_ModelS_PikesPeak
+    {
+        template! = MinidoracatTesla_Body_ModelS,
+        carModelName = MinidoracatTesla_ModelS,
+        template = MinidoracatTeslaLiveriesFor42_Aero_ModelS/part/TeslaLiveryAero,
+        skin
+        {
+            texture = Vehicles/MinidoracatTeslaLiveriesFor42_ModelS_PikesPeak,
+        }
+    }
 }

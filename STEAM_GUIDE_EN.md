@@ -19,7 +19,8 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] Trailer parks: Recon Green, Desert Overland
 [*] Junkyards and run-down blocks: Rust Wrap
 [*] Upscale neighborhoods: Urban Camo, Graffiti Camo, Signature
-[*] Spots where vanilla parks sports cars: Starman
+[*] Spots where vanilla parks sports cars: Starman, Pikes Peak
+[*] Spots where vanilla parks burnt race cars: Pikes Peak
 [*] Airport service areas: Airport Security, Crew Transport, Mobile Mechanics
 [/list]
 [*] [b]Same as the factory car[/b]: keys, charging, Sentry, Camp and the phone app work as described in the Tesla Collection guide; the phone app shows the livery name
@@ -53,6 +54,8 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]Model X: Ambulance[/b]: fluorescent yellow body, red and blue chevrons and AMBULANCE lettering; blue lightbar on the roof
 [*] [b]Model X: Signature[/b]: garnet red body with gold Signature script at the back
 [*] [b]Model S: Mobile Mechanics[/b]: white body, MM logo, a lime sill stripe and red and white chevrons at the back
+[*] [b]Model S: Signature[/b]: garnet red body with gold Signature script on the trunk lid
+[*] [b]Model S: Pikes Peak[/b]: hill climb racer with a black body, a big white number 23 on the front doors, FOSSOIL on the rear doors, white stripes on the hood and red sills; a big rear wing and a front splitter
 [*] [b]Roadster: Starman[/b]: red first-generation Roadster with the soft top down and a spacesuit dummy in the driver's seat; the dummy steps aside while someone sits there
 [/list]
 === 🚨 Lightbar and Siren
@@ -69,7 +72,7 @@ The weight is a share against the other cars of the same zone, so 2 does not mea
 [tr][td]Police liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]The 13 police liveries (Airport Security and Tactical Patrol included)[/td][td]PoliceSpawnMultiplier[/td][/tr]
 [tr][td]Military-style liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]Urban Camo, Recon Green, Rust Wrap, Desert Overland[/td][td]MilitarySpawnMultiplier[/td][/tr]
 [tr][td]Service liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]Taxi, Robotaxi, Sky Blue Ride, Mobile Mechanics, Fire Department, Ambulance[/td][td]ServiceSpawnMultiplier[/td][/tr]
-[tr][td]Showcase liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]Graffiti Camo, Crew Transport, Signature, Starman[/td][td]ShowcaseSpawnMultiplier[/td][/tr]
+[tr][td]Showcase liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]Graffiti Camo, Crew Transport, Signature (Model X and Model S), Starman, Pikes Peak[/td][td]ShowcaseSpawnMultiplier[/td][/tr]
 [/table]
 [list]
 [*] [b]Settings file keys[/b]: when you edit <server name>_SandboxVars.lua on a dedicated server, the keys sit inside MinidoracatTeslaLiveriesFor42 = { … }

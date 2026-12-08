@@ -19,7 +19,8 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] 拖車營地：Recon Green、Desert Overland
 [*] 廢車場、破舊街區：Rust Wrap
 [*] 高級住宅區：Urban Camo、Graffiti Camo、Signature
-[*] 原版放跑車的停車位：Starman
+[*] 原版放跑車的停車位：Starman、Pikes Peak
+[*] 原版放燒毀賽車的停車位：Pikes Peak
 [*] 機場作業區：Airport Security、Crew Transport、Mobile Mechanics
 [/list]
 [*] [b]開起來和原廠車一樣[/b]：鑰匙、充電、哨兵、露營、手機 App 都照 Tesla Collection 的說明；手機 App 顯示的是外觀的名稱
@@ -53,6 +54,8 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]Model X：Ambulance[/b]：螢光黃車身、紅藍斜紋與 AMBULANCE 字樣，車頂有藍色警示燈
 [*] [b]Model X：Signature[/b]：石榴紅車身、車尾金色 Signature 字樣
 [*] [b]Model S：Mobile Mechanics[/b]：白車身、MM 字標、黃綠門檻條與車尾紅白斜紋的行動維修車
+[*] [b]Model S：Signature[/b]：石榴紅車身、行李箱蓋上金色 Signature 字樣
+[*] [b]Model S：Pikes Peak[/b]：爬山賽車，黑車身、前門白色大車號 23、後門 FOSSOIL、引擎蓋白色縱紋、紅色門檻，車尾有大尾翼、車頭有前鏟
 [*] [b]Roadster：Starman[/b]：紅色初代 Roadster，軟頂放下，駕駛座坐著太空人；有人坐上駕駛座時太空人會先收起來
 [/list]
 === 🚨 警示燈與警笛
@@ -69,7 +72,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [tr][td]警車外觀生成倍率[/td][td]1[/td][td]0～10[/td][td]13 款警車（含 Airport Security、Tactical Patrol）[/td][td]PoliceSpawnMultiplier[/td][/tr]
 [tr][td]軍用風外觀生成倍率[/td][td]1[/td][td]0～10[/td][td]Urban Camo、Recon Green、Rust Wrap、Desert Overland[/td][td]MilitarySpawnMultiplier[/td][/tr]
 [tr][td]公務與載客外觀生成倍率[/td][td]1[/td][td]0～10[/td][td]Taxi、Robotaxi、Sky Blue Ride、Mobile Mechanics、Fire Department、Ambulance[/td][td]ServiceSpawnMultiplier[/td][/tr]
-[tr][td]官方特別塗裝生成倍率[/td][td]1[/td][td]0～10[/td][td]Graffiti Camo、Crew Transport、Signature、Starman[/td][td]ShowcaseSpawnMultiplier[/td][/tr]
+[tr][td]官方特別塗裝生成倍率[/td][td]1[/td][td]0～10[/td][td]Graffiti Camo、Crew Transport、Signature（Model X、Model S）、Starman、Pikes Peak[/td][td]ShowcaseSpawnMultiplier[/td][/tr]
 [/table]
 [list]
 [*] [b]設定檔鍵名[/b]：專用伺服器直接改 <伺服器名>_SandboxVars.lua 時，鍵在 MinidoracatTeslaLiveriesFor42 = { … } 底下
