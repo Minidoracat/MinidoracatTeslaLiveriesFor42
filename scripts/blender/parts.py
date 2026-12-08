@@ -35,6 +35,9 @@ PREFIX = "MinidoracatTeslaLiveriesFor42"
 MEDIA = os.path.join(PACK, "MOD", PREFIX, "Contents", "mods", PREFIX, "42", "media")
 OUT = os.path.join(PACK, "temp", "parts")
 LOW_Z = -0.20                     # Roadster 腳踏空間與椅墊底下（starman_check）
+# 假人坐著本來就壓進這幾格（握方向盤、坐椅子、膝蓋碰儀表下緣）：記互穿的三角形對數並設上限（32321b4 的姿勢實測），
+# 改姿勢變多就擋下來，重看俯視截圖有沒有穿出儀表、中控上表面再調上限
+CABIN_CAP = {"seat": 355, "dash": 207, "console": 147, "wheel": 169}
 TEX, TEX_PX, CELL_PX = PREFIX + "_Parts", 64, 16
 # 色格：順序就是在貼圖上的位置，改順序要三個模型一起重建
 RGB = {"black": (20, 20, 22),     # 尾翼、前鏟、燈條外殼
@@ -366,12 +369,18 @@ def starman_check(kit, car, res, bad):
     against(kit, "body shell", [(v, shell[~low])], res, bad, min_gap=0.004)
     lowt = shell[low]
     n = np.cross(v[lowt[:, 1]] - v[lowt[:, 0]], v[lowt[:, 2]] - v[lowt[:, 0]])
-    wall = np.abs(n[:, 2]) < 0.7 * np.linalg.norm(n, axis=1)
+    wall = np.abs(n[:, 2]) < 0.95 * np.linalg.norm(n, axis=1)   # 只有近水平（傾斜不到約 18°）的才算地板
     against(kit, "footwell walls", [(v, lowt[wall])], res, bad, min_gap=0.004)
     V, T = np.concatenate(kit.V), np.concatenate(kit.T)
-    pairs = BVHTree.FromPolygons(V.tolist(), T.tolist()).overlap(BVHTree.FromPolygons(v.tolist(), lowt[~wall].tolist()))
+    kb = BVHTree.FromPolygons(V.tolist(), T.tolist())
+    pairs = kb.overlap(BVHTree.FromPolygons(v.tolist(), lowt[~wall].tolist()))
     res["footwell floor (below z %.2f, counted only)" % LOW_Z] = {
         "overlaps": len(pairs), "kit_top_z": round(max((float(V[T[i]][:, 2].max()) for i, _ in pairs), default=LOW_Z), 3)}
+    for c, cap in CABIN_CAP.items():
+        n_c = len(kb.overlap(BVHTree.FromPolygons(v.tolist(), t[cell == pv.CABIN_CELLS.index(c)].tolist())))
+        res["cabin " + c] = {"overlaps": n_c, "cap": cap}
+        if n_c > cap:
+            bad.append("cabin " + c)
     against(kit, "glass", [car.world(bpy.data.objects[pv.NAME + "_Glass"])], res, bad, min_gap=0.004)
     if res["footwell floor (below z %.2f, counted only)" % LOW_Z]["kit_top_z"] > LOW_Z + 0.03:
         bad.append("footwell floor")        # 壓進下方的只能是靴底、臀底，不能是高處的部位往下穿
@@ -390,6 +399,7 @@ def main():
         starman(kit)
         ob = mesh(kit, name)
         starman_check(kit, car, res, bad)
+        upgrades(kit, ("Armor",), res, bad)
     else:
         (ledbar if PART == "ledbar" else aero)(kit, car)
         ob = mesh(kit, name)

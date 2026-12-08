@@ -65,7 +65,7 @@ add("Service", "parkingstall", "MinidoracatTesla_ModelY", "ModelY_SkyBlueRide", 
 add("Showcase", "airportservice", "MinidoracatTesla_ModelX", "ModelX_CrewTransport", 5)
 add("Showcase", "good", "MinidoracatTesla_Cybertruck", "Cybertruck_GraffitiCamo", 1)
 -- third batch
-add("Police", "police", "MinidoracatTesla_Cybertruck", "Cybertruck_TacticalBlack", 5)
+add("Police", "police", "MinidoracatTesla_Cybertruck", "Cybertruck_PoliceTactical", 5)
 add("Military", "farm", "MinidoracatTesla_Cybertruck", "Cybertruck_DesertOverland", 1)
 add("Military", "trailerpark", "MinidoracatTesla_Cybertruck", "Cybertruck_DesertOverland", 1)
 add("Service", "fire", "MinidoracatTesla_Model3", "Model3_FireCommand", 10)

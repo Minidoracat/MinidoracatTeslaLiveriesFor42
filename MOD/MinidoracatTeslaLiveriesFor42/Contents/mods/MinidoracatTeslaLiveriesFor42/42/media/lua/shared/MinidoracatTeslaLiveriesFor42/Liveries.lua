@@ -171,7 +171,7 @@ MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
-    id = "MinidoracatTeslaLiveriesFor42_Cybertruck_TacticalBlack",
+    id = "MinidoracatTeslaLiveriesFor42_Cybertruck_PoliceTactical",
     base = "MinidoracatTesla_Cybertruck",
     uv = 1,
     name = "Tactical Patrol",

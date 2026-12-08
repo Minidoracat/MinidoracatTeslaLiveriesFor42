@@ -25,7 +25,7 @@ Included Liveries:
 - Base.MinidoracatTeslaLiveriesFor42_ModelS_MobileMechanics — Mobile Mechanics (Tesla Model S (Plaid), uv=1)
 - Base.MinidoracatTeslaLiveriesFor42_ModelY_SkyBlueRide — Sky Blue Ride (Tesla Model Y (Performance), uv=1)
 - Base.MinidoracatTeslaLiveriesFor42_ModelX_CrewTransport — Crew Transport (Tesla Model X (Plaid), uv=1)
-- Base.MinidoracatTeslaLiveriesFor42_Cybertruck_TacticalBlack — Tactical Patrol (Tesla Cybertruck (Cyberbeast), uv=1, lightbar)
+- Base.MinidoracatTeslaLiveriesFor42_Cybertruck_PoliceTactical — Tactical Patrol (Tesla Cybertruck (Cyberbeast), uv=1, lightbar)
 - Base.MinidoracatTeslaLiveriesFor42_Cybertruck_DesertOverland — Desert Overland (Tesla Cybertruck (Cyberbeast), uv=1, push bar)
 - Base.MinidoracatTeslaLiveriesFor42_Model3_FireCommand — Fire Department (Tesla Model 3 (Performance), uv=1, lightbar (red))
 - Base.MinidoracatTeslaLiveriesFor42_ModelX_Ambulance — Ambulance (Tesla Model X (Plaid), uv=1, lightbar (blue))
