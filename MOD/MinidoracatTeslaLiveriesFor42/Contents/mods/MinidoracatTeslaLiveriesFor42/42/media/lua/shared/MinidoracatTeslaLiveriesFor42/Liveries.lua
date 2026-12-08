@@ -5,71 +5,71 @@ MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_Cybertruck_UrbanCamo",
     base = "MinidoracatTesla_Cybertruck",
-    uv = 1,
+    uv = 2,
     name = "Urban Camo",
-    colors = { { h = 0.3, s = 0.556, v = 0.505 } },
+    colors = { { h = 0.303, s = 0.561, v = 0.525 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_Cybertruck_PoliceBlackWhite",
     base = "MinidoracatTesla_Cybertruck",
-    uv = 1,
+    uv = 2,
     name = "Louisville Police",
-    colors = { { h = 0.611, s = 0.577, v = 0.16 } },
+    colors = { { h = 0.611, s = 0.567, v = 0.172 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_Model3_Taxi",
     base = "MinidoracatTesla_Model3",
-    uv = 1,
+    uv = 2,
     name = "Taxi",
-    colors = { { h = 0.121, s = 1, v = 0.803 } },
+    colors = { { h = 0.121, s = 1, v = 0.854 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_ModelY_Robotaxi",
     base = "MinidoracatTesla_ModelY",
-    uv = 1,
+    uv = 2,
     name = "Robotaxi",
-    colors = { { h = 0.988, s = 1, v = 0.607 } },
+    colors = { { h = 0.987, s = 1, v = 0.615 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_Model3_PoliceStateTrooper",
     base = "MinidoracatTesla_Model3",
-    uv = 1,
+    uv = 2,
     name = "State Trooper",
-    colors = { { h = 0.611, s = 0.62, v = 0.207 } },
+    colors = { { h = 0.583, s = 0.652, v = 0.223 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_Model3_PoliceWhiteBlue",
     base = "MinidoracatTesla_Model3",
-    uv = 1,
+    uv = 2,
     name = "West Point Police",
-    colors = { { h = 0.167, s = 0.481, v = 0.756 } },
+    colors = { { h = 0.25, s = 0.481, v = 0.791 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_Model3_PoliceHiVis",
     base = "MinidoracatTesla_Model3",
-    uv = 1,
+    uv = 2,
     name = "State Police Hi-Vis",
-    colors = { { h = 0.174, s = 1, v = 0.748 } },
+    colors = { { h = 0.174, s = 1, v = 0.795 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_Model3_PoliceSilverChecker",
     base = "MinidoracatTesla_Model3",
-    uv = 1,
+    uv = 2,
     name = "Louisville County Police",
-    colors = { { h = 0.591, s = 0.568, v = 0.489 } },
+    colors = { { h = 0.591, s = 0.562, v = 0.517 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_ModelY_PoliceBlackWhite",
     base = "MinidoracatTesla_ModelY",
-    uv = 1,
+    uv = 2,
     name = "Muldraugh Police",
     colors = { { h = 0.611, s = 0.573, v = 0.164 } },
 }
@@ -77,73 +77,73 @@ MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_ModelY_PoliceWhiteOrange",
     base = "MinidoracatTesla_ModelY",
-    uv = 1,
+    uv = 2,
     name = "Airport Security",
-    colors = { { h = 0.032, s = 0.652, v = 0.826 } },
+    colors = { { h = 0.018, s = 0.611, v = 0.826 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_ModelY_PoliceStripes",
     base = "MinidoracatTesla_ModelY",
-    uv = 1,
+    uv = 2,
     name = "Sheriff Deputy",
-    colors = { { h = 0.111, s = 0.485, v = 0.811 } },
+    colors = { { h = 0.083, s = 0.491, v = 0.811 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_ModelX_PoliceChecker",
     base = "MinidoracatTesla_ModelX",
-    uv = 1,
+    uv = 2,
     name = "State Police Checker",
-    colors = { { h = 0.626, s = 1, v = 0.583 } },
+    colors = { { h = 0.622, s = 1, v = 0.603 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_Cybertruck_PoliceStealth",
     base = "MinidoracatTesla_Cybertruck",
-    uv = 1,
+    uv = 2,
     name = "Louisville Police Stealth",
-    colors = { { h = 0.595, s = 0.629, v = 0.223 } },
+    colors = { { h = 0.595, s = 0.616, v = 0.238 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_Cybertruck_PoliceRedGold",
     base = "MinidoracatTesla_Cybertruck",
-    uv = 1,
+    uv = 2,
     name = "Meade County Sheriff",
-    colors = { { h = 0.989, s = 1, v = 0.642 } },
+    colors = { { h = 0.988, s = 1, v = 0.701 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_Cybertruck_PoliceWhiteGreen",
     base = "MinidoracatTesla_Cybertruck",
-    uv = 1,
+    uv = 2,
     name = "Bulletin County Sheriff",
-    colors = { { h = 0.167, s = 0.48, v = 0.803 } },
+    colors = { { h = 0.167, s = 0.48, v = 0.85 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_Cybertruck_ReconGreen",
     base = "MinidoracatTesla_Cybertruck",
-    uv = 1,
+    uv = 2,
     name = "Recon Green",
-    colors = { { h = 0.204, s = 0.935, v = 0.387 } },
+    colors = { { h = 0.205, s = 0.937, v = 0.411 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_Cybertruck_RustWrap",
     base = "MinidoracatTesla_Cybertruck",
-    uv = 1,
+    uv = 2,
     name = "Rust Wrap",
-    colors = { { h = 0.069, s = 0.911, v = 0.415 } },
+    colors = { { h = 0.061, s = 0.876, v = 0.446 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_Cybertruck_GraffitiCamo",
     base = "MinidoracatTesla_Cybertruck",
-    uv = 1,
+    uv = 2,
     name = "Graffiti Camo",
-    colors = { { h = 0.5, s = 0.535, v = 0.293 } },
+    colors = { { h = 0.3, s = 0.542, v = 0.321 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
@@ -157,65 +157,65 @@ MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_ModelY_SkyBlueRide",
     base = "MinidoracatTesla_ModelY",
-    uv = 1,
+    uv = 2,
     name = "Sky Blue Ride",
-    colors = { { h = 0.56, s = 1, v = 0.834 } },
+    colors = { { h = 0.559, s = 1, v = 0.842 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_ModelX_CrewTransport",
     base = "MinidoracatTesla_ModelX",
-    uv = 1,
+    uv = 2,
     name = "Crew Transport",
-    colors = { { h = 0.167, s = 0.475, v = 0.795 } },
+    colors = { { h = 0.167, s = 0.48, v = 0.85 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_Cybertruck_PoliceTactical",
     base = "MinidoracatTesla_Cybertruck",
-    uv = 1,
+    uv = 2,
     name = "Tactical Patrol",
-    colors = { { h = 0.6, s = 0.642, v = 0.164 } },
+    colors = { { h = 0.583, s = 0.599, v = 0.172 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_Cybertruck_DesertOverland",
     base = "MinidoracatTesla_Cybertruck",
-    uv = 1,
+    uv = 2,
     name = "Desert Overland",
-    colors = { { h = 0.107, s = 0.926, v = 0.677 } },
+    colors = { { h = 0.106, s = 0.927, v = 0.736 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_Model3_FireCommand",
     base = "MinidoracatTesla_Model3",
-    uv = 1,
+    uv = 2,
     name = "Fire Department",
-    colors = { { h = 0.167, s = 0.487, v = 0.76 } },
+    colors = { { h = 0.042, s = 0.49, v = 0.823 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_ModelX_Ambulance",
     base = "MinidoracatTesla_ModelX",
-    uv = 1,
+    uv = 2,
     name = "Ambulance",
-    colors = { { h = 0.171, s = 1, v = 0.787 } },
+    colors = { { h = 0.17, s = 1, v = 0.834 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_ModelX_Signature",
     base = "MinidoracatTesla_ModelX",
-    uv = 1,
+    uv = 2,
     name = "Signature",
-    colors = { { h = 0.975, s = 1, v = 0.454 } },
+    colors = { { h = 0.975, s = 1, v = 0.485 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_Roadster_Starman",
     base = "MinidoracatTesla_Roadster",
-    uv = 1,
+    uv = 2,
     name = "Starman",
-    colors = { { h = 0.985, s = 1, v = 0.544 } },
+    colors = { { h = 0.986, s = 1, v = 0.556 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
@@ -237,17 +237,17 @@ MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_Semi_FleetRed",
     base = "MinidoracatTesla_Semi",
-    uv = 1,
+    uv = 2,
     name = "Fleet Red",
-    colors = { { h = 0.988, s = 1, v = 0.705 } },
+    colors = { { h = 0.988, s = 1, v = 0.709 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_Semi_FoodDelivery",
     base = "MinidoracatTesla_Semi",
-    uv = 1,
+    uv = 2,
     name = "Spiffo's",
-    colors = { { h = 0.026, s = 1, v = 0.862 } },
+    colors = { { h = 0.024, s = 1, v = 0.866 } },
 }
 MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
@@ -261,7 +261,7 @@ MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     api = 1,
     id = "MinidoracatTeslaLiveriesFor42_Cybertruck_ArmorPlated",
     base = "MinidoracatTesla_Cybertruck",
-    uv = 1,
+    uv = 2,
     name = "Armor Plated",
-    colors = { { h = 0.119, s = 0.658, v = 0.489 } },
+    colors = { { h = 0.116, s = 0.659, v = 0.528 } },
 }
