@@ -253,8 +253,9 @@ def signature_modelx(car):
     v = sides(car, lambda img, X: None)
     v["top"], v["front"] = blank(car, "top"), blank(car, "front")
     v["rear"] = r = blank(car, "rear")
-    # 草寫字筆畫細，縮到 512 糊成一片：同色描邊 5 px 加粗（同 C5 Robotaxi 的做法）
-    text(r, "Signature", font("segoeprb.ttf", 220), (544, 476), GOLD, height=78, stroke=5, stroke_fill=GOLD)
+    # 草寫字筆畫細，縮到 512 糊成一片：同色描邊 5 px 加粗（同 C5 Robotaxi 的做法）。放保險桿上的車身色帶（y 465–535）；
+    # 第一版 (544,476) 跨尾門下緣的接縫，實機糊成一團（tliv-b3a-look）
+    text(r, "Signature", font("segoeprb.ttf", 220), (544, 502), GOLD, height=66, stroke=5, stroke_fill=GOLD)
     return v
 
 
