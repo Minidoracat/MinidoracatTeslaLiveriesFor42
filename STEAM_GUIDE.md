@@ -23,7 +23,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] 原版放跑車的停車位：Starman、Pikes Peak
 [*] 原版放燒毀賽車的停車位：Pikes Peak
 [*] 機場作業區：Airport Security、Crew Transport、Mobile Mechanics
-[*] 放得下 Semi 的大型停車場：Fleet Red、Spiffo's（車頭與拖車分開出現，和原廠 Semi 一樣）
+[*] 放得下 Semi 的大型停車場（需要 Tesla Collection 0.19.0 以上）：Fleet Red、Spiffo's（車頭與拖車分開出現，和原廠 Semi 一樣）
 [/list]
 [*] [b]開起來和原廠車一樣[/b]：鑰匙、充電、哨兵、露營、手機 App 都照 Tesla Collection 的說明；手機 App 顯示的是外觀的名稱
 [/olist]
@@ -40,7 +40,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]Cybertruck：Graffiti Camo[/b]：深炭灰車身、螢光綠的噴漆塗鴉
 [*] [b]Cybertruck：Tactical Patrol[/b]：霧面黑車身、門上 TACTICAL 與 RAPID RESPONSE 字樣和徽章，車頂有警示燈
 [*] [b]Cybertruck：Desert Overland[/b]：沙色車身、深灰引擎蓋，車頭有推桿、車頂前緣有一支 LED 燈條，夜裡跟頭燈一起亮
-[*] [b]Cybertruck：Armor Plated[/b]：做舊的砂灰車身、銅橄欖色角狀輪拱板，車頭有厚重的保桿和方燈，車斗後段有架子和兩支天線；純外觀，沒有防護值，車高照原車；裝上外側防護件時保桿會收起來
+[*] [b]Cybertruck：Armor Plated[/b]：做舊的砂灰車身、銅橄欖色角狀輪拱板，車頭有厚重的保桿和方燈，車斗後段有架子和兩支天線；純外觀，沒有防護值，車高照原車；裝上外側防護件時保桿換成防護件的保桿（需要 Tesla Collection 0.19.0 以上，較舊的版本兩者會疊在一起）
 [*] [b]Model 3：Taxi[/b]：黃色計程車，車門上大大的 TAXI、後葉子板有車號
 [*] [b]Model 3：State Trooper[/b]：深炭灰車身、藍色大弧線與紅色細線、白字 TROOPER 與 KST 圓徽，沒有警示燈
 [*] [b]Model 3：West Point Police[/b]：白車身、藍色 POLICE 與藏青寬條，車頂有警示燈
@@ -61,7 +61,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]Model S：Pikes Peak[/b]：爬山賽車，黑車身、前門白色大車號 23、後門 FOSSOIL、引擎蓋白色縱紋、紅色門檻，車尾有大尾翼、車頭有前鏟
 [*] [b]Roadster：Starman[/b]：紅色初代 Roadster，軟頂放下，駕駛座坐著太空人；有人坐上駕駛座時太空人會先收起來
 [*] [b]Semi：Fleet Red[/b]：特斯拉自家車隊那種整台亮紅的 Semi
-[*] [b]Semi：Spiffo's[/b]：零食配送車，車頭上紅下黃漸層、導流罩和車廂側面有 Spiffo's 字樣；搭配的 53 呎拖車也有一款 Spiffo's，紅底黃字
+[*] [b]Semi：Spiffo's[/b]：零食配送車，車頭上紅下黃漸層、導流罩正面和車門後方有 Spiffo's 字樣；搭配的 53 呎拖車也有一款 Spiffo's，紅底黃字
 [/list]
 === 🚨 警示燈與警笛
 [list]
@@ -92,6 +92,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 === ⚠️ 移除本 MOD 前
 [list]
 [*] [b]外觀車會變成別的車[/b]：遊戲找不到外觀車的車種，會把它換成一台隨機的原版車，有時是撞壞、進不去的車；前車廂的東西會不見，之後裝回外觀包也變不回來
+[*] [b]Spiffo's 拖車[/b]：一樣會變成隨機的原版車，貨艙裡的東西會不見
 [*] [b]手機 App[/b]：那台車不再是特斯拉，伺服器會把它從手機 App 的紀錄裡拿掉
 [*] [b]要換掉的話[/b]：移除前把外觀車上的東西搬到別台車，再移除外觀包
 [*] [b]多人伺服器[/b]：伺服器和每位玩家的外觀包版本要相同

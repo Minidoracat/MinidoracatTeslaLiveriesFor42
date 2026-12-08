@@ -81,8 +81,8 @@ add("Showcase", "sport", "MinidoracatTesla_ModelS", "ModelS_PikesPeak", 1)
 -- fourth batch
 add("Military", "junkyard", "MinidoracatTesla_Cybertruck", "Cybertruck_ArmorPlated", 1)
 add("Military", "farm", "MinidoracatTesla_Cybertruck", "Cybertruck_ArmorPlated", 1)
--- The Semi and its trailer never spawn from the map's zones: the main MOD places them at truck stops and depots
--- itself, rolling its semiSpawns table by weight (stock 100 each). A main MOD without that table spawns no Semi
+-- The Semi and its trailer never spawn from the map's zones: the main MOD places them in parking lots long enough for
+-- a Semi, rolling its semiSpawns table by weight (stock 100 each). A main MOD without that table spawns no Semi
 -- livery; the rows above still go in.
 if API.semiSpawns then
     add("Service", "semi", "MinidoracatTesla_Semi", "Semi_FoodDelivery", 10, API.semiSpawns)

@@ -23,7 +23,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] Spots where vanilla parks sports cars: Starman, Pikes Peak
 [*] Spots where vanilla parks burnt race cars: Pikes Peak
 [*] Airport service areas: Airport Security, Crew Transport, Mobile Mechanics
-[*] Large parking lots with room for a Semi: Fleet Red, Spiffo's (the tractor and the trailer appear on their own, like the factory Semi)
+[*] Large parking lots with room for a Semi (needs Tesla Collection 0.19.0 or later): Fleet Red, Spiffo's (the tractor and the trailer appear on their own, like the factory Semi)
 [/list]
 [*] [b]Same as the factory car[/b]: keys, charging, Sentry, Camp and the phone app work as described in the Tesla Collection guide; the phone app shows the livery name
 [/olist]
@@ -40,7 +40,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]Cybertruck: Graffiti Camo[/b]: dark charcoal body with neon green spray-paint graffiti
 [*] [b]Cybertruck: Tactical Patrol[/b]: matte black body, TACTICAL and RAPID RESPONSE lettering and a badge on the doors; lightbar on the roof
 [*] [b]Cybertruck: Desert Overland[/b]: sand body, dark grey hood, a push bar on the front and an LED light bar across the front of the roof that lights up with the headlights
-[*] [b]Cybertruck: Armor Plated[/b]: weathered sand-grey body, bronze-olive angular fender plates, a heavy front bumper with square lamps, a rack and two antennas on the back of the bed; looks only, no protection value, factory ride height; the bumper folds away while the outer protection kit is fitted
+[*] [b]Cybertruck: Armor Plated[/b]: weathered sand-grey body, bronze-olive angular fender plates, a heavy front bumper with square lamps, a rack and two antennas on the back of the bed; looks only, no protection value, factory ride height; with the outer protection kit fitted, the kit's bumper replaces it (needs Tesla Collection 0.19.0 or later; older versions show both at once)
 [*] [b]Model 3: Taxi[/b]: yellow taxi with a big TAXI across the doors and a cab number on the rear fenders
 [*] [b]Model 3: State Trooper[/b]: dark charcoal body, a big blue swoosh with a thin red line, white TROOPER lettering and a KST seal; no lightbar
 [*] [b]Model 3: West Point Police[/b]: white body, blue POLICE and a navy stripe; lightbar on the roof
@@ -61,7 +61,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]Model S: Pikes Peak[/b]: hill climb racer with a black body, a big white number 23 on the front doors, FOSSOIL on the rear doors, white stripes on the hood and red sills; a big rear wing and a front splitter
 [*] [b]Roadster: Starman[/b]: red first-generation Roadster with the soft top down and a spacesuit dummy in the driver's seat; the dummy steps aside while someone sits there
 [*] [b]Semi: Fleet Red[/b]: an all-red Semi like the ones in Tesla's own fleet
-[*] [b]Semi: Spiffo's[/b]: snack delivery truck, red on top fading to yellow at the nose, Spiffo's lettering on the roof fairing and the cab sides; the 53 ft trailer has a matching Spiffo's livery, yellow lettering on red
+[*] [b]Semi: Spiffo's[/b]: snack delivery truck, red on top fading to yellow at the nose, Spiffo's lettering on the front of the roof fairing and behind the doors; the 53 ft trailer has a matching Spiffo's livery, yellow lettering on red
 [/list]
 === 🚨 Lightbar and Siren
 [list]
@@ -92,6 +92,7 @@ The weight is a share against the other cars of the same zone, so 2 does not mea
 === ⚠️ Before Removing This Mod
 [list]
 [*] [b]Livery cars turn into other cars[/b]: the game cannot find the livery car's type and replaces it with a random vanilla car, sometimes a wrecked one you cannot get into; items in the front trunk are lost, and adding the pack back does not restore it
+[*] [b]Spiffo's trailer[/b]: it also becomes a random vanilla car, and everything in its cargo is lost
 [*] [b]Phone app[/b]: the server drops the car from the phone app's records once it is no longer a Tesla
 [*] [b]If you want to remove it[/b]: move your items out of the livery cars first, then remove the pack
 [*] [b]Multiplayer servers[/b]: the server and every player need the same version of the pack

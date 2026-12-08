@@ -86,7 +86,7 @@ local ZONES = { "parkingstall", "trailerpark", "bad", "medium", "good", "sport",
     "trafficjamn", "trafficjams", "police", "prison", "fire", "ranger", "mccoy", "carpenter", "postal", "spiffo", "ambulance",
     "radio", "fossoil", "scarlet", "massgenfac", "transit", "kyheralds", "lectromax", "knoxdisti", "advertising",
     "airportshuttle", "airportservice", "farm", "business", "network3", "normalburnt", "specialburnt", "racecar" }
--- 主 MOD 的 semiSpawns（0.19.0 起）：Semi 與拖車不走地圖的區，它在卡車休息站與車場照這張表的權重抽車；
+-- 主 MOD 的 semiSpawns（0.19.0 起）：Semi 與拖車不走地圖的區，它在夠長的 parkingstall 停車場照這張表的權重抽車；
 -- 快照裡記成 "semiSpawns.<區>"，原廠那兩列（STOCK）不算進快照
 local SEMI_STOCK = { semi = "Base.MinidoracatTesla_Semi", trailer = "Base.MinidoracatTesla_SemiTrailer" }
 local STOCK = { [SEMI_STOCK.semi] = true, [SEMI_STOCK.trailer] = true }
