@@ -31,29 +31,29 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]Cybertruck：Urban Camo[/b]：灰綠黑白的都市迷彩碎塊、霧面車漆
 [*] [b]Cybertruck：Louisville Police[/b]：黑車身、白車門的 Louisville 警車，車頂有警示燈
 [*] [b]Cybertruck：Louisville Police Stealth[/b]：深灰霧面車身、淺灰暗字 POLICE，車頂有警示燈
-[*] [b]Cybertruck：Meade County Sheriff[/b]：深紅車身、金色 SHERIFF 字樣與金條，車頂有警示燈
-[*] [b]Cybertruck：Bulletin County Sheriff[/b]：白車身、深綠車斗與綠字 SHERIFF，沒有警示燈
+[*] [b]Cybertruck：Meade County Sheriff[/b]：深紅車身、門上金色星形徽章，車頂有警示燈
+[*] [b]Cybertruck：Bulletin County Sheriff[/b]：白車身、門上綠色弧線、綠字 SHERIFF 與 BULLETIN COUNTY，沒有警示燈
 [*] [b]Cybertruck：Recon Green[/b]：橄欖綠霧面、黑色下半部，沙色 R-07 模板漆編號
 [*] [b]Cybertruck：Rust Wrap[/b]：不鏽鋼車身布滿鏽斑
-[*] [b]Cybertruck：Graffiti Camo[/b]：白底黑灰的塗鴉迷彩、霧面車漆
+[*] [b]Cybertruck：Graffiti Camo[/b]：深炭灰車身、螢光綠的噴漆塗鴉
 [*] [b]Cybertruck：Tactical Patrol[/b]：霧面黑車身、門上 TACTICAL 與 RAPID RESPONSE 字樣和徽章，車頂有警示燈
 [*] [b]Cybertruck：Desert Overland[/b]：沙色車身、深灰引擎蓋，車頭有推桿、車頂前緣有一支 LED 燈條，夜裡跟頭燈一起亮
-[*] [b]Model 3：Taxi[/b]：黃色計程車，前門大大的 TAXI、後門黑白大方格
-[*] [b]Model 3：State Trooper[/b]：灰車身、藏青 TROOPER 字樣與 KST 圓徽，沒有警示燈
+[*] [b]Model 3：Taxi[/b]：黃色計程車，車門上大大的 TAXI、後葉子板有車號
+[*] [b]Model 3：State Trooper[/b]：深炭灰車身、藍色大弧線與紅色細線、白字 TROOPER 與 KST 圓徽，沒有警示燈
 [*] [b]Model 3：West Point Police[/b]：白車身、藍色 POLICE 與藏青寬條，車頂有警示燈
 [*] [b]Model 3：State Police Hi-Vis[/b]：螢光黃車身、藍黃方塊，車頂有警示燈
-[*] [b]Model 3：Louisville County Police[/b]：銀灰車身、藏青 POLICE 與黃藍格帶，車頂有警示燈
+[*] [b]Model 3：Louisville County Police[/b]：銀灰車身、藏青 POLICE 與門中段的黃藍大方格，車頂有警示燈
 [*] [b]Model 3：Fire Department[/b]：白車身、金色腰線、紅色十字徽章與 FIRE 字樣，車頂有紅色警示燈
 [*] [b]Model Y：Robotaxi[/b]：紅色車身、前門金色 Robotaxi 字樣
 [*] [b]Model Y：Muldraugh Police[/b]：黑車身、白車門的 Muldraugh 警車，車頂有警示燈
-[*] [b]Model Y：Airport Security[/b]：白車身、橘色反光帶與 SECURITY 字樣，車頂有警示燈
+[*] [b]Model Y：Airport Security[/b]：白車身、寬橘帶與白色斜紋、SECURITY 字樣，車頂有警示燈
 [*] [b]Model Y：Sheriff Deputy[/b]：白車身、藍黃紅三色條與 SHERIFF 字樣，車頂有警示燈
 [*] [b]Model Y：Sky Blue Ride[/b]：天藍車身、白色雲朵標誌的叫車服務
-[*] [b]Model X：State Police Checker[/b]：白車身、藍白大方格與 POLICE 字樣，車頂有警示燈
-[*] [b]Model X：Crew Transport[/b]：白車身、CREW 字樣與任務徽章的接送車
+[*] [b]Model X：State Police Checker[/b]：寶藍車身、黃字 POLICE、門檻和引擎蓋上藍白方格，車頂有警示燈
+[*] [b]Model X：Crew Transport[/b]：白車身的接送車，門上和引擎蓋有自畫的任務徽章
 [*] [b]Model X：Ambulance[/b]：螢光黃車身、紅藍斜紋與 AMBULANCE 字樣，車頂有藍色警示燈
 [*] [b]Model X：Signature[/b]：石榴紅車身、車尾金色 Signature 字樣
-[*] [b]Model S：Mobile Mechanics[/b]：白車身、MM 字標、黃綠門檻條與車尾紅白斜紋的行動維修車
+[*] [b]Model S：Mobile Mechanics[/b]：白車身的行動維修車，前門橄欖綠 MM 字標，後門一條紅色直條和白色扳手
 [*] [b]Model S：Signature[/b]：石榴紅車身、行李箱蓋上金色 Signature 字樣
 [*] [b]Model S：Pikes Peak[/b]：爬山賽車，黑車身、前門白色大車號 23、後門 FOSSOIL、引擎蓋白色縱紋、紅色門檻，車尾有大尾翼、車頭有前鏟
 [*] [b]Roadster：Starman[/b]：紅色初代 Roadster，軟頂放下，駕駛座坐著太空人；有人坐上駕駛座時太空人會先收起來

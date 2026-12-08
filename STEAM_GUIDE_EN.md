@@ -31,29 +31,29 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]Cybertruck: Urban Camo[/b]: grey, green, black and white urban camo shards, matte paint
 [*] [b]Cybertruck: Louisville Police[/b]: black body, white doors, Louisville police; lightbar on the roof
 [*] [b]Cybertruck: Louisville Police Stealth[/b]: dark grey matte body, ghost-grey POLICE lettering; lightbar on the roof
-[*] [b]Cybertruck: Meade County Sheriff[/b]: deep red body, gold SHERIFF lettering and stripes; lightbar on the roof
-[*] [b]Cybertruck: Bulletin County Sheriff[/b]: white body, dark green bed sides and green SHERIFF lettering; no lightbar
+[*] [b]Cybertruck: Meade County Sheriff[/b]: deep red body with a gold star badge on the doors; lightbar on the roof
+[*] [b]Cybertruck: Bulletin County Sheriff[/b]: white body, a green swoosh on the doors, green SHERIFF and BULLETIN COUNTY lettering; no lightbar
 [*] [b]Cybertruck: Recon Green[/b]: matte olive green with a black lower half and a sand-colored R-07 stencil number
 [*] [b]Cybertruck: Rust Wrap[/b]: stainless steel body covered in rust
-[*] [b]Cybertruck: Graffiti Camo[/b]: black and grey graffiti camo on white, matte paint
+[*] [b]Cybertruck: Graffiti Camo[/b]: dark charcoal body with neon green spray-paint graffiti
 [*] [b]Cybertruck: Tactical Patrol[/b]: matte black body, TACTICAL and RAPID RESPONSE lettering and a badge on the doors; lightbar on the roof
 [*] [b]Cybertruck: Desert Overland[/b]: sand body, dark grey hood, a push bar on the front and an LED light bar across the front of the roof that lights up with the headlights
-[*] [b]Model 3: Taxi[/b]: yellow taxi with a big TAXI on the front doors and large black and white checks on the rear doors
-[*] [b]Model 3: State Trooper[/b]: grey body, navy TROOPER lettering and a KST seal; no lightbar
+[*] [b]Model 3: Taxi[/b]: yellow taxi with a big TAXI across the doors and a cab number on the rear fenders
+[*] [b]Model 3: State Trooper[/b]: dark charcoal body, a big blue swoosh with a thin red line, white TROOPER lettering and a KST seal; no lightbar
 [*] [b]Model 3: West Point Police[/b]: white body, blue POLICE and a navy stripe; lightbar on the roof
 [*] [b]Model 3: State Police Hi-Vis[/b]: fluorescent yellow body with blue and yellow blocks; lightbar on the roof
-[*] [b]Model 3: Louisville County Police[/b]: silver body, navy POLICE and a yellow and blue checker band; lightbar on the roof
+[*] [b]Model 3: Louisville County Police[/b]: silver body, navy POLICE and large yellow and blue checks across the middle of the doors; lightbar on the roof
 [*] [b]Model 3: Fire Department[/b]: white body, a gold waistline stripe, a red cross badge and FIRE lettering; red lightbar on the roof
 [*] [b]Model Y: Robotaxi[/b]: red body, gold Robotaxi script on the front doors
 [*] [b]Model Y: Muldraugh Police[/b]: black body, white doors, Muldraugh police; lightbar on the roof
-[*] [b]Model Y: Airport Security[/b]: white body, an orange reflective band and SECURITY lettering; lightbar on the roof
+[*] [b]Model Y: Airport Security[/b]: white body, a wide orange band with white chevrons and SECURITY lettering; lightbar on the roof
 [*] [b]Model Y: Sheriff Deputy[/b]: white body, blue, yellow and red stripes and SHERIFF lettering; lightbar on the roof
 [*] [b]Model Y: Sky Blue Ride[/b]: sky blue ride-hailing car with a white cloud logo
-[*] [b]Model X: State Police Checker[/b]: white body, large blue and white checks and POLICE lettering; lightbar on the roof
-[*] [b]Model X: Crew Transport[/b]: white crew shuttle with CREW lettering and a mission patch
+[*] [b]Model X: State Police Checker[/b]: royal blue body, yellow POLICE lettering, blue and white checks along the sills and on the hood; lightbar on the roof
+[*] [b]Model X: Crew Transport[/b]: white crew shuttle with a mission patch on the doors and the hood
 [*] [b]Model X: Ambulance[/b]: fluorescent yellow body, red and blue chevrons and AMBULANCE lettering; blue lightbar on the roof
 [*] [b]Model X: Signature[/b]: garnet red body with gold Signature script at the back
-[*] [b]Model S: Mobile Mechanics[/b]: white body, MM logo, a lime sill stripe and red and white chevrons at the back
+[*] [b]Model S: Mobile Mechanics[/b]: white mobile service car with an olive MM logo on the front doors and a red band with a white wrench on the rear doors
 [*] [b]Model S: Signature[/b]: garnet red body with gold Signature script on the trunk lid
 [*] [b]Model S: Pikes Peak[/b]: hill climb racer with a black body, a big white number 23 on the front doors, FOSSOIL on the rear doors, white stripes on the hood and red sills; a big rear wing and a front splitter
 [*] [b]Roadster: Starman[/b]: red first-generation Roadster with the soft top down and a spacesuit dummy in the driver's seat; the dummy steps aside while someone sits there
