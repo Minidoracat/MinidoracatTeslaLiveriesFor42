@@ -22,6 +22,14 @@ function M.Init.Part(vehicle, part)
     glassLast(vehicle)
 end
 
+-- M5: the LED face is a second model on the main MOD's car shader, lit with the headlights (uv cell 17). A main MOD
+-- without SHADER_API (0.17.0 and older) has no cell 17, so the face stays hidden there and the bar's shell shows.
+function M.Init.LedBar(vehicle, part)
+    local api = MinidoracatTeslaAPI
+    part:setModelVisible("Lamp", api ~= nil and (api.SHADER_API or 0) >= 1)
+    M.Init.Part(vehicle, part)
+end
+
 -- S3: the dummy sits in the driver's seat, so it gives way to a real driver. Each client works it out from the
 -- seats it already syncs (the main MOD's RemoteSeat.lua reads other players' seats the same way); the server always
 -- shows it and keeps no state. setModelVisible again with the same value does nothing (BaseVehicle.java:1719-1763), so

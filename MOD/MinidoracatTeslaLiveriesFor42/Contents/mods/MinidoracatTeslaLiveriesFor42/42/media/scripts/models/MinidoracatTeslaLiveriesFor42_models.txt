@@ -13,6 +13,17 @@ module Base
         scale = 0.5495,
     }
 
+    /* M5's LED face: the main MOD's car shader lights uv cell 17 with the headlights (its livery guide, "lamp face",
+       main MOD 42.22.2-0.18.0 and later). No texture: that shader reads the car's body texture, not the model's. */
+    model MinidoracatTeslaLiveriesFor42_Cybertruck_LedBar_Lamp
+    {
+        mesh = vehicles/MinidoracatTeslaLiveriesFor42_Cybertruck_LedBar_Lamp,
+        shader = MinidoracatTesla_vehicle,
+        static = true,
+        invertX = false,
+        scale = 0.5495,
+    }
+
     model MinidoracatTeslaLiveriesFor42_ModelS_Aero
     {
         mesh = vehicles/MinidoracatTeslaLiveriesFor42_ModelS_Aero,

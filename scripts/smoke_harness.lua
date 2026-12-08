@@ -320,6 +320,7 @@ local function partTemplates(txt)
         pbody = pbody or ""
         local lua = pbody:match("%f[%w]lua%s*(%b{})") or ""
         local file = (pbody:match("model%s+Default%s*(%b{})") or ""):match("file%s*=%s*([%w_]+)")
+        local lamp = (pbody:match("model%s+Lamp%s*(%b{})") or ""):match("file%s*=%s*([%w_]+)")
         local p = {}
         if not tname:match("^" .. MOD_ID .. "_") then p[#p + 1] = "範本名不是 " .. MOD_ID .. "_ 開頭" end
         if not (pid and pid:match("^TeslaLivery")) then p[#p + 1] = "零件 id 不是 TeslaLivery 開頭" end
@@ -327,7 +328,7 @@ local function partTemplates(txt)
         if not pbody:match("setAllModelsVisible%s*=%s*false%s*,") then p[#p + 1] = "沒有 setAllModelsVisible = false" end
         if pbody:match("itemType") or pbody:match("area%s*=") then p[#p + 1] = "有 itemType 或 area" end
         if not file then p[#p + 1] = "model Default 沒有 file" end
-        out[tname] = { part = pid, file = file, init = lua:match("init%s*=%s*([%w_%.]+)"),
+        out[tname] = { part = pid, file = file, lamp = lamp, init = lua:match("init%s*=%s*([%w_%.]+)"),
                        create = lua:match("create%s*=%s*([%w_%.]+)"), problems = p }
     end
     return out
@@ -336,7 +337,8 @@ local templates = partTemplates(readAll(ROOT .. "/scripts/vehicles/" .. MOD_ID .
 local models = {}
 for name, body in readAll(ROOT .. "/scripts/models/" .. MOD_ID .. "_models.txt"):gmatch("model%s+([%w_]+)%s*(%b{})") do
     models[name] = { mesh = body:match("mesh%s*=%s*([%w_/]+)"), texture = body:match("texture%s*=%s*([%w_/]+)"),
-                     uvShader = body:match("shader%s*=%s*vehiclewheel%s*,") ~= nil }
+                     uvShader = body:match("shader%s*=%s*vehiclewheel%s*,") ~= nil,
+                     carShader = body:match("shader%s*=%s*MinidoracatTesla_vehicle%s*,") ~= nil }
 end
 local function exists(rel)
     local f = io.open(ROOT .. "/" .. rel, "rb")
@@ -374,7 +376,11 @@ local function fakeCar(id)
 end
 local function fakePart(car, pid)
     local part = { id = pid }
-    function part:setModelVisible(m, v) self.model, self.shown = m, v end
+    function part:setModelVisible(m, v)
+        self.model, self.shown = m, v
+        self.vis = self.vis or {}
+        self.vis[m] = v
+    end
     car.parts[pid] = part
     return part
 end
@@ -387,6 +393,11 @@ for tname, t in pairs(templates) do
     check(m ~= nil and m.uvShader, tname .. " 的 file 對得到 model 腳本，shader 是 vehiclewheel")
     check(m ~= nil and exists("models_X/" .. (m.mesh or "?") .. ".fbx") and exists("textures/" .. (m.texture or "?") .. ".png"),
         tname .. " 的網格與貼圖檔都在")
+    if t.lamp then      -- 燈面：主 MOD 車輛 shader 讀車身貼圖，model 不能寫 texture
+        local l = models[t.lamp]
+        check(l ~= nil and l.carShader and l.texture == nil and exists("models_X/" .. (l.mesh or "?") .. ".fbx"),
+            tname .. " 的燈面 " .. t.lamp .. "：shader MinidoracatTesla_vehicle、沒寫 texture、網格檔在")
+    end
     check(type(resolve(t.init)) == "function", tname .. " 的 init " .. tostring(t.init) .. " 在 Parts.lua 裡")
     check(t.create == nil or type(resolve(t.create)) == "function", tname .. " 的 create 在 Parts.lua 裡")
 end
@@ -404,6 +415,23 @@ local ledPart = fakePart(led, "TeslaLiveryLedBar")
 M.Init.Part(led, ledPart)
 check(ledPart.model == "Default" and ledPart.shown == true and led.glass == 1, "一般零件 init：顯示模型、玻璃排到最後一次")
 check(next(ticks) == nil, "一般零件不掛 OnTick")
+
+for _, case in ipairs({ { api = 1, lamp = true, label = "主 MOD 有 SHADER_API" },
+                        { api = nil, lamp = false, label = "主 MOD 沒有 SHADER_API（0.17.0）" } }) do
+    local a = glassApi()
+    a.SHADER_API = case.api
+    M = loadParts("client", a)
+    local c = fakeCar(2)
+    local p = fakePart(c, "TeslaLiveryLedBar")
+    M.Init.LedBar(c, p)
+    check(p.vis.Default == true and p.vis.Lamp == case.lamp and c.glass == 1,
+        "燈條 init，" .. case.label .. "：外殼顯示、燈面" .. (case.lamp and "顯示" or "藏起") .. "、玻璃排到最後")
+end
+M = loadParts("client", nil)
+local nl = fakePart(fakeCar(3), "TeslaLiveryLedBar")
+check(pcall(M.Init.LedBar, cars[3], nl) and nl.vis.Lamp == false and nl.vis.Default == true, "燈條 init，沒有 MinidoracatTeslaAPI：不丟錯、燈面藏起")
+cars[2], cars[3] = nil, nil
+M = loadParts("client", glassApi())
 
 local s1, s2 = fakeCar(11), fakeCar(12)
 local d1, d2 = fakePart(s1, "TeslaLiveryStarman"), fakePart(s2, "TeslaLiveryStarman")

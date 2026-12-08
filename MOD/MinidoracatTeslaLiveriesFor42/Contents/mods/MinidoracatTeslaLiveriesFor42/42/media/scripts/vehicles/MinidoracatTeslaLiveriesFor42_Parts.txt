@@ -10,7 +10,8 @@ module Base
        (lua/shared/MinidoracatTeslaLiveriesFor42/Parts.lua). Template names and part ids are published ids: a save
        finds a part by its id, and a changed Starman id would run its create again. */
 
-    /* M5 Desert Overland: an LED bar on the roof's front edge, a look only (no light) */
+    /* M5 Desert Overland: an LED bar on the roof's front edge. Its LED face is a second model on the main MOD's car
+       shader, lit with the headlights; the init shows it only on a main MOD with SHADER_API (else the shell shows) */
     template vehicle MinidoracatTeslaLiveriesFor42_LedBar_Cybertruck
     {
         part TeslaLiveryLedBar
@@ -21,9 +22,13 @@ module Base
             {
                 file = MinidoracatTeslaLiveriesFor42_Cybertruck_LedBar,
             }
+            model Lamp
+            {
+                file = MinidoracatTeslaLiveriesFor42_Cybertruck_LedBar_Lamp,
+            }
             lua
             {
-                init = MinidoracatTeslaLiveriesFor42.Init.Part,
+                init = MinidoracatTeslaLiveriesFor42.Init.LedBar,
             }
         }
     }

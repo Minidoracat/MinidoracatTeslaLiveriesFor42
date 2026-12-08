@@ -3,7 +3,8 @@
     B="C:/Program Files/Blender Foundation/Blender 5.2/blender.exe"
     "$B" -b --factory-startup --python scripts/blender/parts.py -- ledbar      # 或 aero、starman
 
-- ledbar：M5 Cybertruck 沙色越野的車頂 LED 燈條（model MinidoracatTeslaLiveriesFor42_Cybertruck_LedBar）
+- ledbar：M5 Cybertruck 沙色越野的車頂 LED 燈條：外殼與支架 model MinidoracatTeslaLiveriesFor42_Cybertruck_LedBar，
+  LED 燈面拆成 _Cybertruck_LedBar_Lamp（主 MOD 的車輛 shader，跟頭燈一起亮）；檢查照整支量
 - aero：S7 Model S Pikes Peak 的尾翼與前鏟（_ModelS_Aero）
 - starman：S3 Roadster 駕駛座的太空衣假人（_Roadster_Starman），照主 MOD 這台車的駕駛坐姿
 
@@ -39,11 +40,14 @@ LOW_Z = -0.20                     # Roadster 腳踏空間與椅墊底下（starm
 # 改姿勢變多就擋下來，重看俯視截圖有沒有穿出儀表、中控上表面再調上限
 CABIN_CAP = {"seat": 355, "dash": 207, "console": 147, "wheel": 169}
 TEX, TEX_PX, CELL_PX = PREFIX + "_Parts", 64, 16
+# 主 MOD 車輛 shader（MinidoracatTesla_vehicle）的燈面：UV1 填 cell 17，跟頭燈一起亮白光
+# （主 repo docs/livery/README_ZH.md「跟大燈一起亮的燈面」；主 MOD 有 MinidoracatTeslaAPI.SHADER_API 才認得）
+LAMP_UV1 = (-81.5, 0.5)
 # 色格：順序就是在貼圖上的位置，改順序要三個模型一起重建
 RGB = {"black": (20, 20, 22),     # 尾翼、前鏟、燈條外殼
        "mount": (36, 37, 40),     # 支架
        "red": (176, 24, 30),      # S7 側板、前鏟前緣
-       "lens": (238, 238, 230),   # LED 燈面
+       "lens": (238, 238, 230),   # LED 燈面：拆到 _Lamp 模型後只剩檢查用（色格留著，後面的格才不會移位）
        "suit": (226, 226, 222),   # 太空衣、頭盔
        "trim": (52, 54, 58),      # 太空衣深色片、手套
        "visor": (8, 8, 10),       # 面罩
@@ -120,13 +124,20 @@ def frame(d):
     return d, a, np.cross(d, a)
 
 
-def mesh(kit, name):
-    V, T = np.concatenate(kit.V), np.concatenate(kit.T)
+def mesh(kit, name, cells=None, lamp=False):
+    """cells：只留這幾格的三角形（None 全留）。lamp：主 MOD 車輛 shader 的燈面，UV0 不讀但要在、UV1 一律 cell 17，
+    網格只能有這兩層 UV（遊戲照順序讀前兩層）"""
+    V, T, C = np.concatenate(kit.V), np.concatenate(kit.T), np.array(kit.cell)
+    if cells is not None:
+        keep = np.isin(C, cells)
+        used, inv = np.unique(T[keep], return_inverse=True)
+        V, T, C = V[used], inv.reshape(-1, 3), C[keep]
     me = bpy.data.meshes.new(name)
     me.from_pydata(V.tolist(), [], T.tolist())
-    uv = np.repeat(np.array([cell_uv(c) for c in kit.cell]), 3, axis=0).ravel()
-    for layer in ("UV0", "UV1"):           # vehiclewheel 讀第二層；只有一層時貼圖會亂、不報錯
-        me.uv_layers.new(name=layer).data.foreach_set("uv", uv)
+    uv = np.repeat(np.array([cell_uv(c) for c in C]), 3, axis=0).ravel()
+    uv0, uv1 = (np.full_like(uv, 0.5), np.tile(LAMP_UV1, 3 * len(T))) if lamp else (uv, uv)
+    for layer, u in (("UV0", uv0), ("UV1", uv1)):   # vehiclewheel 讀第二層；只有一層時貼圖會亂、不報錯
+        me.uv_layers.new(name=layer).data.foreach_set("uv", u)
     me.polygons.foreach_set("use_smooth", np.zeros(len(T), bool))
     me.validate()
     ob = bpy.data.objects.new(name, me)
@@ -420,7 +431,13 @@ def main():
            "bbox": [V.min(0).round(4).tolist(), V.max(0).round(4).tolist()], **res}
     json.dump(res, open(os.path.join(OUT, PART + "_check.json"), "w"), indent=1)
     print("PARTS", PART, json.dumps(res))
-    export(ob, name, OUT if bad else os.path.join(MEDIA, "models_X", "vehicles"))
+    dest = OUT if bad else os.path.join(MEDIA, "models_X", "vehicles")
+    if PART == "ledbar":                   # 燈面拆成第二個 model（外殼在燈面後面留著面，燈面凸出 4 mm）
+        bpy.data.objects.remove(ob)
+        export(mesh(kit, name, cells=[c for c in RGB if c != "lens"]), name, dest)
+        export(mesh(kit, name + "_Lamp", cells=["lens"], lamp=True), name + "_Lamp", dest)
+    else:
+        export(ob, name, dest)
     if bad:
         raise SystemExit(f"{name}: 檢查不過 {bad}（temp/parts/{PART}_check.json）")
 
