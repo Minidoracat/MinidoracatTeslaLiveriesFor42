@@ -50,7 +50,8 @@ def preview(spec, out_dir):
     Image.open(out_dir / "skin.png").resize((512, 512), Image.BOX).save(out_dir / "skin512.png")
     # 零件：主 MOD 的推桿、外觀包自帶的（spec["parts"] 列 models_X/vehicles 底下的短名）；stow：要收起來拍的車門（S3 軟頂）
     main_media = MAIN_REPO / "MOD/MinidoracatTeslaFor42/Contents/mods/MinidoracatTeslaFor42/42/media"
-    parts = [[str(main_media / "models_X/vehicles/MinidoracatTesla_Cybertruck_PushBar.fbx"),
+    vehicle = json.loads((PACKS / spec["car"] / "meta.json").read_text(encoding="utf-8"))["vehicle"]
+    parts = [[str(main_media / f"models_X/vehicles/{vehicle}_PushBar.fbx"),
               str(main_media / "textures/Vehicles/MinidoracatTesla_Armor.png")]] if spec.get("pushbar") else []
     parts += [[str(MOD_DIR / f"42/media/models_X/vehicles/{MOD_ID}_{p}.fbx"),
                str(MOD_DIR / f"42/media/textures/Vehicles/{MOD_ID}_Parts.png")] for p in spec.get("parts", [])]

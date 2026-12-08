@@ -107,7 +107,7 @@ def load_fbx(path, skip=()):
             continue
         V = np.array(kids(g, "Vertices")[0].props[0]).reshape(-1, 3)[:, [0, 2, 1]] * [1, -1, 1]
         pvi = np.array(kids(g, "PolygonVertexIndex")[0].props[0])
-        T = np.where(pvi < 0, -pvi - 1, pvi).reshape(-1, 3)
+        T = T0 = np.where(pvi < 0, -pvi - 1, pvi).reshape(-1, 3)
         uvs = [np.array(kids(uv, "UV")[0].props[0]).reshape(-1, 2)[np.array(kids(uv, "UVIndex")[0].props[0])]
                for uv in kids(g, "LayerElementUV")]
         if len(uvs) > 1:
@@ -117,6 +117,7 @@ def load_fbx(path, skip=()):
             P = V[T[cab]]
             n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
             n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
+            T = T0.copy()
             T[cab] = len(V) + np.arange(len(P) * 3).reshape(-1, 3)
             V = np.concatenate([V, (P + 0.0015 * n[:, None]).reshape(-1, 3)])
         me = bpy.data.meshes.new(gname)
@@ -127,7 +128,10 @@ def load_fbx(path, skip=()):
         if nl:
             n = np.array(kids(nl[0], "Normals")[0].props[0]).reshape(-1, 3)[:, [0, 2, 1]] * [1, -1, 1]
             ni = kids(nl[0], "NormalsIndex")
-            me.normals_split_custom_set((n[np.array(ni[0].props[0])] if ni else n).tolist())
+            n = n[np.array(ni[0].props[0])] if ni else n
+            if kids(nl[0], "MappingInformationType")[0].props[0] == b"ByVertice":   # 主 MOD 的推桿這類零件
+                n = n[T0.ravel()]
+            me.normals_split_custom_set(n.tolist())
         o = bpy.data.objects.new(gname, me)
         bpy.context.scene.collection.objects.link(o)
         out.append(o)
