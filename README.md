@@ -6,8 +6,8 @@ Project Zomboid Build 42 MOD，需要 [Minidoracat Tesla Collection](https://ste
 
 ## 功能
 
-- 每款外觀是一台新的車，沿用 Tesla Collection 的車身：開車、充電、上鎖、手機 App 都和原廠車一樣，只有車漆不同。
-- 警車帶原版警車的警示燈與警笛。
+- 每款外觀是一台新的車，沿用 Tesla Collection 的車身：開車、充電、上鎖、手機 App 都和原廠車一樣，只有車漆和少數款自帶的裝飾（車頂 LED 燈條、太空人假人）不同。
+- 警車帶原版警車的警示燈與警笛；消防車的燈罩兩邊都是紅色，救護車兩邊都是藍色。
 - 沙盒設定有四個生成倍率（警用、軍用風、公務與載客、官方特別塗裝），0 是不生成；要逐款、逐區調整，推薦搭配 [Minidoracat Vehicle Spawn Control](https://steamcommunity.com/sharedfiles/filedetails/?id=3812410742)。
 - 格式照 Tesla Collection 的外觀包指南（[`docs/livery/README_ZH.md`](https://github.com/Minidoracat/MinidoracatTeslaFor42/blob/main/docs/livery/README_ZH.md)），貼圖、車輛腳本與登記檔都由它的工具產生。
 

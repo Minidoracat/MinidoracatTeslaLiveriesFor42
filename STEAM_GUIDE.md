@@ -12,11 +12,14 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [list]
 [*] 一般停車場：Taxi、Robotaxi、Sky Blue Ride
 [*] 機場接駁站：Taxi
-[*] 警察局停車場：11 款警車外觀（Airport Security 以外）
-[*] 農場：Urban Camo、Recon Green
-[*] 拖車營地：Recon Green
+[*] 警察局停車場：12 款警車外觀（Airport Security 以外）
+[*] 消防局：Fire Department
+[*] 醫院的救護車停車位：Ambulance
+[*] 農場：Urban Camo、Recon Green、Desert Overland
+[*] 拖車營地：Recon Green、Desert Overland
 [*] 廢車場、破舊街區：Rust Wrap
-[*] 高級住宅區：Urban Camo、Graffiti Camo
+[*] 高級住宅區：Urban Camo、Graffiti Camo、Signature
+[*] 原版放跑車的停車位：Starman
 [*] 機場作業區：Airport Security、Crew Transport、Mobile Mechanics
 [/list]
 [*] [b]開起來和原廠車一樣[/b]：鑰匙、充電、哨兵、露營、手機 App 都照 Tesla Collection 的說明；手機 App 顯示的是外觀的名稱
@@ -32,11 +35,14 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]Cybertruck：Recon Green[/b]：橄欖綠霧面、黑色下半部，沙色 R-07 模板漆編號
 [*] [b]Cybertruck：Rust Wrap[/b]：不鏽鋼車身布滿鏽斑
 [*] [b]Cybertruck：Graffiti Camo[/b]：白底黑灰的塗鴉迷彩、霧面車漆
+[*] [b]Cybertruck：Tactical Patrol[/b]：霧面黑車身、門上 TACTICAL 與 RAPID RESPONSE 字樣和徽章，車頂有警示燈
+[*] [b]Cybertruck：Desert Overland[/b]：沙色車身、深灰引擎蓋，車頭有推桿、車頂前緣有一支 LED 燈條
 [*] [b]Model 3：Taxi[/b]：黃色計程車，前門大大的 TAXI、後門黑白大方格
 [*] [b]Model 3：State Trooper[/b]：灰車身、藏青 TROOPER 字樣與 KST 圓徽，沒有警示燈
 [*] [b]Model 3：West Point Police[/b]：白車身、藍色 POLICE 與藏青寬條，車頂有警示燈
 [*] [b]Model 3：State Police Hi-Vis[/b]：螢光黃車身、藍黃方塊，車頂有警示燈
 [*] [b]Model 3：Louisville County Police[/b]：銀灰車身、藏青 POLICE 與黃藍格帶，車頂有警示燈
+[*] [b]Model 3：Fire Department[/b]：白車身、金色腰線、紅色十字徽章與 FIRE 字樣，車頂有紅色警示燈
 [*] [b]Model Y：Robotaxi[/b]：紅色車身、前門金色 Robotaxi 字樣
 [*] [b]Model Y：Muldraugh Police[/b]：黑車身、白車門的 Muldraugh 警車，車頂有警示燈
 [*] [b]Model Y：Airport Security[/b]：白車身、橘色反光帶與 SECURITY 字樣，車頂有警示燈
@@ -44,22 +50,26 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]Model Y：Sky Blue Ride[/b]：天藍車身、白色雲朵標誌的叫車服務
 [*] [b]Model X：State Police Checker[/b]：白車身、藍白大方格與 POLICE 字樣，車頂有警示燈
 [*] [b]Model X：Crew Transport[/b]：白車身、CREW 字樣與任務徽章的接送車
+[*] [b]Model X：Ambulance[/b]：螢光黃車身、紅藍斜紋與 AMBULANCE 字樣，車頂有藍色警示燈
+[*] [b]Model X：Signature[/b]：石榴紅車身、車尾金色 Signature 字樣
 [*] [b]Model S：Mobile Mechanics[/b]：白車身、MM 字標、黃綠門檻條與車尾紅白斜紋的行動維修車
+[*] [b]Roadster：Starman[/b]：紅色初代 Roadster，軟頂放下，駕駛座坐著太空人；有人坐上駕駛座時太空人會先收起來
 [/list]
 === 🚨 警示燈與警笛
 [list]
 [*] [b]和原版警車一樣[/b]：坐在車上打開圓盤選單，選「車輛燈條」開燈與警笛
 [*] [b]要 12V 有電[/b]：特斯拉的 12V 由主電池補；主電池很低又沒插電時，燈不會亮
+[*] [b]燈罩顏色[/b]：警車是紅藍；Fire Department 兩邊都是紅色，Ambulance 兩邊都是藍色
 [/list]
 === ⚙️ 沙盒設定
 在沙盒設定的「特斯拉官方外觀包」頁。數字是生成權重的倍率：2 是兩倍權重，0 是不生成。
-權重是和同一區其他車比的比例，所以 2 不等於兩倍台數：例如警察局的警車預設約 35% 是特斯拉，警車倍率 2 時約 52%，10 時約 85%。
+權重是和同一區其他車比的比例，所以 2 不等於兩倍台數：例如警察局的警車預設約 37% 是特斯拉，警車倍率 2 時約 55%，10 時約 86%。
 [table]
 [tr][th]選項[/th][th]預設[/th][th]範圍[/th][th]管哪幾款[/th][th]設定檔鍵名[/th][/tr]
-[tr][td]警車外觀生成倍率[/td][td]1[/td][td]0～10[/td][td]12 款警車（含 Airport Security）[/td][td]PoliceSpawnMultiplier[/td][/tr]
-[tr][td]軍用風外觀生成倍率[/td][td]1[/td][td]0～10[/td][td]Urban Camo、Recon Green、Rust Wrap[/td][td]MilitarySpawnMultiplier[/td][/tr]
-[tr][td]公務與載客外觀生成倍率[/td][td]1[/td][td]0～10[/td][td]Taxi、Robotaxi、Sky Blue Ride、Mobile Mechanics[/td][td]ServiceSpawnMultiplier[/td][/tr]
-[tr][td]官方特別塗裝生成倍率[/td][td]1[/td][td]0～10[/td][td]Graffiti Camo、Crew Transport[/td][td]ShowcaseSpawnMultiplier[/td][/tr]
+[tr][td]警車外觀生成倍率[/td][td]1[/td][td]0～10[/td][td]13 款警車（含 Airport Security、Tactical Patrol）[/td][td]PoliceSpawnMultiplier[/td][/tr]
+[tr][td]軍用風外觀生成倍率[/td][td]1[/td][td]0～10[/td][td]Urban Camo、Recon Green、Rust Wrap、Desert Overland[/td][td]MilitarySpawnMultiplier[/td][/tr]
+[tr][td]公務與載客外觀生成倍率[/td][td]1[/td][td]0～10[/td][td]Taxi、Robotaxi、Sky Blue Ride、Mobile Mechanics、Fire Department、Ambulance[/td][td]ServiceSpawnMultiplier[/td][/tr]
+[tr][td]官方特別塗裝生成倍率[/td][td]1[/td][td]0～10[/td][td]Graffiti Camo、Crew Transport、Signature、Starman[/td][td]ShowcaseSpawnMultiplier[/td][/tr]
 [/table]
 [list]
 [*] [b]設定檔鍵名[/b]：專用伺服器直接改 <伺服器名>_SandboxVars.lua 時，鍵在 MinidoracatTeslaLiveriesFor42 = { … } 底下

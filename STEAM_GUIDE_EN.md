@@ -12,11 +12,14 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [list]
 [*] Ordinary parking lots: Taxi, Robotaxi, Sky Blue Ride
 [*] Airport shuttle stops: Taxi
-[*] Police station lots: 11 police liveries (all but Airport Security)
-[*] Farms: Urban Camo, Recon Green
-[*] Trailer parks: Recon Green
+[*] Police station lots: 12 police liveries (all but Airport Security)
+[*] Fire stations: Fire Department
+[*] Hospital ambulance bays: Ambulance
+[*] Farms: Urban Camo, Recon Green, Desert Overland
+[*] Trailer parks: Recon Green, Desert Overland
 [*] Junkyards and run-down blocks: Rust Wrap
-[*] Upscale neighborhoods: Urban Camo, Graffiti Camo
+[*] Upscale neighborhoods: Urban Camo, Graffiti Camo, Signature
+[*] Spots where vanilla parks sports cars: Starman
 [*] Airport service areas: Airport Security, Crew Transport, Mobile Mechanics
 [/list]
 [*] [b]Same as the factory car[/b]: keys, charging, Sentry, Camp and the phone app work as described in the Tesla Collection guide; the phone app shows the livery name
@@ -32,11 +35,14 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]Cybertruck: Recon Green[/b]: matte olive green with a black lower half and a sand-colored R-07 stencil number
 [*] [b]Cybertruck: Rust Wrap[/b]: stainless steel body covered in rust
 [*] [b]Cybertruck: Graffiti Camo[/b]: black and grey graffiti camo on white, matte paint
+[*] [b]Cybertruck: Tactical Patrol[/b]: matte black body, TACTICAL and RAPID RESPONSE lettering and a badge on the doors; lightbar on the roof
+[*] [b]Cybertruck: Desert Overland[/b]: sand body, dark grey hood, a push bar on the front and an LED light bar across the front of the roof
 [*] [b]Model 3: Taxi[/b]: yellow taxi with a big TAXI on the front doors and large black and white checks on the rear doors
 [*] [b]Model 3: State Trooper[/b]: grey body, navy TROOPER lettering and a KST seal; no lightbar
 [*] [b]Model 3: West Point Police[/b]: white body, blue POLICE and a navy stripe; lightbar on the roof
 [*] [b]Model 3: State Police Hi-Vis[/b]: fluorescent yellow body with blue and yellow blocks; lightbar on the roof
 [*] [b]Model 3: Louisville County Police[/b]: silver body, navy POLICE and a yellow and blue checker band; lightbar on the roof
+[*] [b]Model 3: Fire Department[/b]: white body, a gold waistline stripe, a red cross badge and FIRE lettering; red lightbar on the roof
 [*] [b]Model Y: Robotaxi[/b]: red body, gold Robotaxi script on the front doors
 [*] [b]Model Y: Muldraugh Police[/b]: black body, white doors, Muldraugh police; lightbar on the roof
 [*] [b]Model Y: Airport Security[/b]: white body, an orange reflective band and SECURITY lettering; lightbar on the roof
@@ -44,22 +50,26 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]Model Y: Sky Blue Ride[/b]: sky blue ride-hailing car with a white cloud logo
 [*] [b]Model X: State Police Checker[/b]: white body, large blue and white checks and POLICE lettering; lightbar on the roof
 [*] [b]Model X: Crew Transport[/b]: white crew shuttle with CREW lettering and a mission patch
+[*] [b]Model X: Ambulance[/b]: fluorescent yellow body, red and blue chevrons and AMBULANCE lettering; blue lightbar on the roof
+[*] [b]Model X: Signature[/b]: garnet red body with gold Signature script at the back
 [*] [b]Model S: Mobile Mechanics[/b]: white body, MM logo, a lime sill stripe and red and white chevrons at the back
+[*] [b]Roadster: Starman[/b]: red first-generation Roadster with the soft top down and a spacesuit dummy in the driver's seat; the dummy steps aside while someone sits there
 [/list]
 === 🚨 Lightbar and Siren
 [list]
 [*] [b]Same as the vanilla police car[/b]: sit in the car, open the radial menu and pick the lightbar to turn on the lights and the siren
 [*] [b]Needs 12V power[/b]: the Tesla's 12V battery is topped up from the main battery; when the main battery is very low and not plugged in, the lights stay off
+[*] [b]Lens colors[/b]: police cars are red and blue; Fire Department is red on both sides, Ambulance blue on both sides
 [/list]
 === ⚙️ Sandbox Settings
 On the "Tesla Collection Liveries" page in the sandbox settings. Each number scales the spawn weight: 2 doubles it, 0 turns the group off.
-The weight is a share against the other cars of the same zone, so 2 does not mean twice as many cars: at police stations about 35% of the police cars are Teslas by default, about 52% at 2 and about 85% at 10.
+The weight is a share against the other cars of the same zone, so 2 does not mean twice as many cars: at police stations about 37% of the police cars are Teslas by default, about 55% at 2 and about 86% at 10.
 [table]
 [tr][th]Option[/th][th]Default[/th][th]Range[/th][th]Liveries[/th][th]Settings file key[/th][/tr]
-[tr][td]Police liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]The 12 police liveries (Airport Security included)[/td][td]PoliceSpawnMultiplier[/td][/tr]
-[tr][td]Military-style liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]Urban Camo, Recon Green, Rust Wrap[/td][td]MilitarySpawnMultiplier[/td][/tr]
-[tr][td]Service liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]Taxi, Robotaxi, Sky Blue Ride, Mobile Mechanics[/td][td]ServiceSpawnMultiplier[/td][/tr]
-[tr][td]Showcase liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]Graffiti Camo, Crew Transport[/td][td]ShowcaseSpawnMultiplier[/td][/tr]
+[tr][td]Police liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]The 13 police liveries (Airport Security and Tactical Patrol included)[/td][td]PoliceSpawnMultiplier[/td][/tr]
+[tr][td]Military-style liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]Urban Camo, Recon Green, Rust Wrap, Desert Overland[/td][td]MilitarySpawnMultiplier[/td][/tr]
+[tr][td]Service liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]Taxi, Robotaxi, Sky Blue Ride, Mobile Mechanics, Fire Department, Ambulance[/td][td]ServiceSpawnMultiplier[/td][/tr]
+[tr][td]Showcase liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]Graffiti Camo, Crew Transport, Signature, Starman[/td][td]ShowcaseSpawnMultiplier[/td][/tr]
 [/table]
 [list]
 [*] [b]Settings file keys[/b]: when you edit <server name>_SandboxVars.lua on a dedicated server, the keys sit inside MinidoracatTeslaLiveriesFor42 = { … }
