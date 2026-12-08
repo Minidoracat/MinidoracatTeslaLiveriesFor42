@@ -337,7 +337,7 @@ def starman(kit):
         lo, hi = loc.min(0), loc.max(0)
         ctr = np.c_[f_, lat, u_] @ ((lo + hi) / 2)
         hx = (hi - lo) / 2 * np.array((0.97, 0.95, 0.92))   # 腳底貼地板：靴子不比腳大
-        # 往後挪 0.038：原版腳尖頂進前壁，靴尖會從前輪拱露出來（starman_check 的 footwell walls，挪完離前壁約 0.016）
+        # 往後挪 0.038：原版腳尖頂進腳踏空間前壁（starman_check 的 footwell walls，挪完離前壁約 0.016）
         ctr = ctr - f_ * 0.038 + u_ * 0.012
         ellipsoid(kit, ctr, [lat * hx[1], u_ * hx[2], f_ * hx[0]], "sole", n=10, m=8)
 
@@ -359,8 +359,9 @@ def starman_check(kit, car, res, bad):
     v, t = car.world(ob)
     shell = t[~np.isin(cell, allow)]
     # z -0.20 以下是腳踏空間與椅墊底下：主 MOD 的原版坐姿腳底、臀部本來就壓進這裡的地板，
-    # 地板只有從車底才看得到。這區的地板只記數量；前壁、側壁（朝向水平的面）後面是輪拱與門檻，
-    # 碰到就會從車外看到（實機 tliv-b3b-sm：左靴尖穿過前壁，從左前輪拱露出一角），和其他車殼一樣不能碰
+    # 地板只有從車底才看得到。這區的地板只記數量；前壁、側壁（朝向水平的面）和其他車殼一樣不能碰。
+    # 不碰也擋不住從輪拱看進來：主 MOD Roadster 的前輪拱沒有朝外的內襯，腳踏空間的壁只有朝車內一面，
+    # 從左前輪拱看得到腳（實機 tliv-b3c-look、tliv-b3c-sm；玩家自己坐著也一樣），等主 MOD 補內襯
     low = v[shell].mean(1)[:, 2] < LOW_Z
     against(kit, "body shell", [(v, shell[~low])], res, bad, min_gap=0.004)
     lowt = shell[low]
