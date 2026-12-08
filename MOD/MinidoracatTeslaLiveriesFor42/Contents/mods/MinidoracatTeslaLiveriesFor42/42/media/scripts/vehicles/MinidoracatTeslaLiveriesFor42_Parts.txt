@@ -71,4 +71,46 @@ module Base
             }
         }
     }
+
+    /* M6 Armor Plated: heavy front armor bullbar with grille, hoop, and two aux pods + hoop bar on the main MOD's car
+       shader (lit with the headlights when SHADER_API >= 1); hidden when the outer armor kit is fitted */
+    template vehicle MinidoracatTeslaLiveriesFor42_BullBar_Cybertruck
+    {
+        part TeslaLiveryBullBar
+        {
+            category = nodisplay,
+            setAllModelsVisible = false,
+            model Default
+            {
+                file = MinidoracatTeslaLiveriesFor42_Cybertruck_BullBar,
+            }
+            model Lamp
+            {
+                file = MinidoracatTeslaLiveriesFor42_Cybertruck_BullBar_Lamp,
+            }
+            lua
+            {
+                init = MinidoracatTeslaLiveriesFor42.Init.BullBar,
+            }
+        }
+    }
+
+    /* M6 Armor Plated: four bronze-olive angular wheel arch plates, rear bed chase rack, and twin whip antennas; clears
+       the main MOD's Armor, RoofRack, RoofRackDeck, and the charge port */
+    template vehicle MinidoracatTeslaLiveriesFor42_Plating_Cybertruck
+    {
+        part TeslaLiveryPlating
+        {
+            category = nodisplay,
+            setAllModelsVisible = false,
+            model Default
+            {
+                file = MinidoracatTeslaLiveriesFor42_Cybertruck_Plating,
+            }
+            lua
+            {
+                init = MinidoracatTeslaLiveriesFor42.Init.Part,
+            }
+        }
+    }
 }

@@ -15,13 +15,15 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] 警察局停車場：12 款警車外觀（Airport Security 以外）
 [*] 消防局：Fire Department
 [*] 醫院的救護車停車位：Ambulance
-[*] 農場：Urban Camo、Recon Green、Desert Overland
+[*] 農場：Urban Camo、Recon Green、Desert Overland、Armor Plated
 [*] 拖車營地：Recon Green、Desert Overland
-[*] 廢車場、破舊街區：Rust Wrap
+[*] 廢車場：Rust Wrap、Armor Plated
+[*] 破舊街區：Rust Wrap
 [*] 高級住宅區：Urban Camo、Graffiti Camo、Signature
 [*] 原版放跑車的停車位：Starman、Pikes Peak
 [*] 原版放燒毀賽車的停車位：Pikes Peak
 [*] 機場作業區：Airport Security、Crew Transport、Mobile Mechanics
+[*] 放得下 Semi 的大型停車場：Fleet Red、Spiffo's（車頭與拖車分開出現，和原廠 Semi 一樣）
 [/list]
 [*] [b]開起來和原廠車一樣[/b]：鑰匙、充電、哨兵、露營、手機 App 都照 Tesla Collection 的說明；手機 App 顯示的是外觀的名稱
 [/olist]
@@ -38,6 +40,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]Cybertruck：Graffiti Camo[/b]：深炭灰車身、螢光綠的噴漆塗鴉
 [*] [b]Cybertruck：Tactical Patrol[/b]：霧面黑車身、門上 TACTICAL 與 RAPID RESPONSE 字樣和徽章，車頂有警示燈
 [*] [b]Cybertruck：Desert Overland[/b]：沙色車身、深灰引擎蓋，車頭有推桿、車頂前緣有一支 LED 燈條，夜裡跟頭燈一起亮
+[*] [b]Cybertruck：Armor Plated[/b]：做舊的砂灰車身、銅橄欖色角狀輪拱板，車頭有厚重的保桿和方燈，車斗後段有架子和兩支天線；純外觀，沒有防護值，車高照原車；裝上外側防護件時保桿會收起來
 [*] [b]Model 3：Taxi[/b]：黃色計程車，車門上大大的 TAXI、後葉子板有車號
 [*] [b]Model 3：State Trooper[/b]：深炭灰車身、藍色大弧線與紅色細線、白字 TROOPER 與 KST 圓徽，沒有警示燈
 [*] [b]Model 3：West Point Police[/b]：白車身、藍色 POLICE 與藏青寬條，車頂有警示燈
@@ -57,6 +60,8 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]Model S：Signature[/b]：石榴紅車身、行李箱蓋上金色 Signature 字樣
 [*] [b]Model S：Pikes Peak[/b]：爬山賽車，黑車身、前門白色大車號 23、後門 FOSSOIL、引擎蓋白色縱紋、紅色門檻，車尾有大尾翼、車頭有前鏟
 [*] [b]Roadster：Starman[/b]：紅色初代 Roadster，軟頂放下，駕駛座坐著太空人；有人坐上駕駛座時太空人會先收起來
+[*] [b]Semi：Fleet Red[/b]：特斯拉自家車隊那種整台亮紅的 Semi
+[*] [b]Semi：Spiffo's[/b]：零食配送車，車頭上紅下黃漸層、導流罩和車廂側面有 Spiffo's 字樣；搭配的 53 呎拖車也有一款 Spiffo's，紅底黃字
 [/list]
 === 🚨 警示燈與警笛
 [list]
@@ -70,9 +75,9 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [table]
 [tr][th]選項[/th][th]預設[/th][th]範圍[/th][th]管哪幾款[/th][th]設定檔鍵名[/th][/tr]
 [tr][td]警車外觀生成倍率[/td][td]1[/td][td]0～10[/td][td]13 款警車（含 Airport Security、Tactical Patrol）[/td][td]PoliceSpawnMultiplier[/td][/tr]
-[tr][td]軍用風外觀生成倍率[/td][td]1[/td][td]0～10[/td][td]Urban Camo、Recon Green、Rust Wrap、Desert Overland[/td][td]MilitarySpawnMultiplier[/td][/tr]
-[tr][td]公務與載客外觀生成倍率[/td][td]1[/td][td]0～10[/td][td]Taxi、Robotaxi、Sky Blue Ride、Mobile Mechanics、Fire Department、Ambulance[/td][td]ServiceSpawnMultiplier[/td][/tr]
-[tr][td]官方特別塗裝生成倍率[/td][td]1[/td][td]0～10[/td][td]Graffiti Camo、Crew Transport、Signature（Model X、Model S）、Starman、Pikes Peak[/td][td]ShowcaseSpawnMultiplier[/td][/tr]
+[tr][td]軍用風外觀生成倍率[/td][td]1[/td][td]0～10[/td][td]Urban Camo、Recon Green、Rust Wrap、Desert Overland、Armor Plated[/td][td]MilitarySpawnMultiplier[/td][/tr]
+[tr][td]公務與載客外觀生成倍率[/td][td]1[/td][td]0～10[/td][td]Taxi、Robotaxi、Sky Blue Ride、Mobile Mechanics、Fire Department、Ambulance、Spiffo's（Semi 與拖車）[/td][td]ServiceSpawnMultiplier[/td][/tr]
+[tr][td]官方特別塗裝生成倍率[/td][td]1[/td][td]0～10[/td][td]Graffiti Camo、Crew Transport、Signature（Model X、Model S）、Starman、Pikes Peak、Fleet Red[/td][td]ShowcaseSpawnMultiplier[/td][/tr]
 [/table]
 [list]
 [*] [b]設定檔鍵名[/b]：專用伺服器直接改 <伺服器名>_SandboxVars.lua 時，鍵在 MinidoracatTeslaLiveriesFor42 = { … } 底下
@@ -80,6 +85,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]兩邊都設時[/b]：Vehicle Spawn Control 裡設定的權重優先，這裡設 0 也蓋不掉
 [*] [b]Vehicle Spawn Control 的倍率[/b]：它的車款倍率、來源倍率會再乘上這裡的倍率，不是取代
 [*] [b]Vehicle Spawn Control 的 newVehicles 設成 "disable" 時[/b]：比它晚裝的本外觀包會整包標成「新偵測」、先不生成，這裡的倍率也沒有作用；要在它的 vehicles 裡逐款寫 "enabled": true
+[*] [b]Semi 的外觀[/b]：Semi 和拖車是 Tesla Collection 自己放的，不經過 Vehicle Spawn Control；這裡的倍率照樣有效，總共放幾台由 Tesla Collection 的 Semi 生成機率決定
 [*] [b]什麼時候生效[/b]：改完要重開伺服器或重新讀檔，只影響之後才生成的車，已經在地圖上的車不會變
 [*] [b]開了 Vehicle Spawn Control 的停車場補車時[/b]：原版只在第一次載入的區域生車；補車會在去過的舊區補車，補出的車也照新的權重
 [/list]

@@ -33,6 +33,10 @@ Included Liveries:
 - Base.MinidoracatTeslaLiveriesFor42_Roadster_Starman — Starman (Tesla Roadster (2.5 Sport), uv=1, own part TeslaLiveryStarman)
 - Base.MinidoracatTeslaLiveriesFor42_ModelS_Signature — Signature (Tesla Model S (Plaid), uv=2)
 - Base.MinidoracatTeslaLiveriesFor42_ModelS_PikesPeak — Pikes Peak (Tesla Model S (Plaid), uv=2, own part TeslaLiveryAero)
+- Base.MinidoracatTeslaLiveriesFor42_Semi_FleetRed — Fleet Red (Tesla Semi (Long Range), uv=1)
+- Base.MinidoracatTeslaLiveriesFor42_Semi_FoodDelivery — Spiffo's (Tesla Semi (Long Range), uv=1)
+- Base.MinidoracatTeslaLiveriesFor42_SemiTrailer_FoodDelivery — Spiffo's (Tesla Semi 53ft Trailer, uv=1)
+- Base.MinidoracatTeslaLiveriesFor42_Cybertruck_ArmorPlated — Armor Plated (Tesla Cybertruck (Cyberbeast), uv=1, own part TeslaLiveryBullBar, own part TeslaLiveryPlating)
 
 Installation
 ------------

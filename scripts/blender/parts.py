@@ -1,17 +1,21 @@
 """外觀包自帶的零件模型（Blender 無頭，一次一個）。
 
     B="C:/Program Files/Blender Foundation/Blender 5.2/blender.exe"
-    "$B" -b --factory-startup --python scripts/blender/parts.py -- ledbar      # 或 aero、starman
+    "$B" -b --factory-startup --python scripts/blender/parts.py -- ledbar      # 或 aero、starman、bullbar、plating
 
 - ledbar：M5 Cybertruck 沙色越野的車頂 LED 燈條：外殼與支架 model MinidoracatTeslaLiveriesFor42_Cybertruck_LedBar，
   LED 燈面拆成 _Cybertruck_LedBar_Lamp（主 MOD 的車輛 shader，跟頭燈一起亮）；檢查照整支量
 - aero：S7 Model S Pikes Peak 的尾翼與前鏟（_ModelS_Aero）
 - starman：S3 Roadster 駕駛座的太空衣假人（_Roadster_Starman），照主 MOD 這台車的駕駛坐姿
+- bullbar：M6 Cybertruck 外掛裝甲的重型前保桿（網孔格柵、兩側裝甲翼、梯形上框、托架，_Cybertruck_BullBar），
+  兩顆方燈與上框燈條拆成 _Cybertruck_BullBar_Lamp（跟頭燈一起亮）；裝主 MOD 外側防護件時藏起，對 Armor 互穿只記數
+- plating：M6 Cybertruck 外掛裝甲的四片銅橄欖角狀輪拱板、車斗後段門型架與兩支鞭狀天線（_Cybertruck_Plating），
+  與主 MOD 的 Armor、RoofRack、RoofRackDeck 及 bullbar 皆不互穿
 
 網格在主 MOD 車身網格的座標（+Y 車頭、+Z 上、−X 駕駛側，1 單位 = 1 格），零件 model 不寫 offset、model 腳本
 scale 0.5495，同主 MOD 推桿（主 repo scripts/blender/skf/pushbar.py）。車身、車門動畫、輪胎與坐姿借主 repo（環境變數
 TESLA_REPO，預設同層的 MinidoracatTeslaFor42）的 pzveh、armor、seat_anim、xanim，只讀不寫；調色盤
-MinidoracatTeslaLiveriesFor42_Parts.png 是外觀包自己的，三個模型共用。
+MinidoracatTeslaLiveriesFor42_Parts.png 是外觀包自己的，所有模型共用（新色只能加在 RGB 最後）。
 檢查結果寫 temp/parts/<part>_check.json。通過才寫 MOD 的 FBX（幾何與色格沒變就不覆寫）；不過就只寫
 temp/parts/<名稱>.fbx 給人看，exit 1。
 """
@@ -19,7 +23,8 @@ import json, math, os, re, sys
 
 PACK = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 MAIN = os.path.abspath(os.environ.get("TESLA_REPO", os.path.join(PACK, "..", "MinidoracatTeslaFor42")))
-CARS = {"ledbar": "cybertruck", "aero": "model_s", "starman": "roadster"}
+CARS = {"ledbar": "cybertruck", "aero": "model_s", "starman": "roadster",
+        "bullbar": "cybertruck", "plating": "cybertruck"}
 PART = (sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [""])[0]
 if PART not in CARS:
     raise SystemExit(f"parts.py -- <{'|'.join(CARS)}>")
@@ -51,7 +56,9 @@ RGB = {"black": (20, 20, 22),     # 尾翼、前鏟、燈條外殼
        "suit": (226, 226, 222),   # 太空衣、頭盔
        "trim": (52, 54, 58),      # 太空衣深色片、手套
        "visor": (8, 8, 10),       # 面罩
-       "sole": (150, 152, 156)}   # 靴子、頸環
+       "sole": (150, 152, 156),   # 靴子、頸環、鞭狀天線
+       "olive": (118, 112, 86),   # M6 銅橄欖色角狀輪拱板（與貼圖覆板同 RGB）
+       "armor": (96, 92, 84)}     # M6 裝甲前保桿、門型架暖深槍灰鋼板
 
 
 # ---- 調色盤、網格、匯出 ----
@@ -160,8 +167,8 @@ def export(ob, name, out_dir):
 
 
 # ---- 檢查 ----
-def against(kit, label, meshes, res, bad, min_gap=0.008):
-    """kit 和別的網格（同一個車身座標）：互穿的三角形數、最近距離；meshes：[(頂點, 三角形)]"""
+def against(kit, label, meshes, res, bad, min_gap=0.008, fail=True):
+    """kit 和別的網格（同一個車身座標）：互穿的三角形數、最近距離；meshes：[(頂點, 三角形)]。fail=False 時只記數不計失敗"""
     V, T = np.concatenate(kit.V), np.concatenate(kit.T)
     abvh = BVHTree.FromPolygons(V.tolist(), T.tolist())
     samp = np.concatenate([V[T].mean(1), V])
@@ -173,18 +180,18 @@ def against(kit, label, meshes, res, bad, min_gap=0.008):
             hit = b.find_nearest(Vector(p), gap)
             if hit[0] is not None and hit[3] < gap:
                 gap, at = hit[3], p.round(3).tolist()
-    res[label] = {"overlaps": pairs, "gap": round(gap, 4), "at": at}
-    if pairs or gap < min_gap:
+    res[label] = {"overlaps": pairs, "gap": round(gap, 4), "at": at, **({} if fail else {"counted_only": True})}
+    if fail and (pairs or gap < min_gap):
         bad.append(label)
 
 
-def upgrades(kit, names, res, bad):
-    """主 MOD 的升級件（玩家可以裝在同一台車上的 FBX，車身座標）"""
+def upgrades(kit, names, res, bad, allow=()):
+    """主 MOD 的升級件（玩家可以裝在同一台車上的 FBX，車身座標）；allow 裡的只記數不算失敗"""
     for nm in names:
         path = os.path.join(pv.VEH_DIR, f"{pv.NAME}_{nm}.fbx")
         if not os.path.isfile(path):
             raise SystemExit(f"{path}: 主 MOD 沒有這個升級件")
-        against(kit, "upgrade " + nm, [(v, t) for v, t, _ in pv.read_fbx(path)], res, bad)
+        against(kit, "upgrade " + nm, [(v, t) for v, t, _ in pv.read_fbx(path)], res, bad, fail=nm not in allow)
 
 
 # ---- M5 車頂 LED 燈條 ----
@@ -399,12 +406,348 @@ def starman_check(kit, car, res, bad):
         against(kit, part + " (every frame)", [(fv, ft) for _, fv, ft in car.poses(part)], res, bad, min_gap=0.004)
 
 
+def loft(kit, rings, cell, tag="piece", cap0=True, cap1=True):
+    """把一串相同頂點數的平面截圈 rings（[ring0, ring1, ...]）依序連成封閉多面體，法線自動朝外。"""
+    R = np.asarray(rings, float)
+    m, n, _ = R.shape
+    V = list(R.reshape(-1, 3))
+    T = [t for i in range(m - 1) for j in range(n)
+         for j2 in [(j + 1) % n]
+         for t in ((i * n + j, (i + 1) * n + j, i * n + j2),
+                   (i * n + j2, (i + 1) * n + j, (i + 1) * n + j2))]
+    if cap0:
+        c0 = len(V)
+        V.append(R[0].mean(0))
+        T += [(c0, (j + 1) % n, j) for j in range(n)]
+    if cap1:
+        c1 = len(V)
+        V.append(R[-1].mean(0))
+        T += [(c1, (m - 1) * n + j, (m - 1) * n + (j + 1) % n) for j in range(n)]
+    solid(kit, V, T, cell, tag)
+
+
+def _frustum(kit, a, b, r0, r1, cell, tag="piece", n=10):
+    """a 到 b 的實心圓錐台（兩端封蓋）。"""
+    _, e1, e2 = frame(np.asarray(b) - np.asarray(a))
+    ang = [2 * math.pi * k / n for k in range(n)]
+    ring0 = [np.asarray(a) + r0 * (math.cos(t) * e1 + math.sin(t) * e2) for t in ang]
+    ring1 = [np.asarray(b) + r1 * (math.cos(t) * e1 + math.sin(t) * e2) for t in ang]
+    loft(kit, [ring0, ring1], cell, tag)
+
+
+# ---- M6 外掛裝甲前保桿（bullbar） ----
+def bullbar(kit, car, geo):
+    """M6 重型裝甲前保桿：下保桿折角橫樑＋中央網孔格柵＋兩側厚重裝甲翼＋兩顆方燈＋梯形上框＋上框燈條＋托架。
+    從前車牌（|x|<0.18、離地 0.39–0.52）下方與兩側繞過，翼頂壓在原廠下頭燈（0.546）之下，
+    梯形上框穿過車牌與下頭燈的 45° 視線走廊、頂緣壓在前行李廂蓋（0.779）與日行燈（0.787）之下。"""
+    Z = lambda zg: zg - geo["zmid"]         # noqa: E731
+
+    def nose_y(x):
+        """車頭折線前表面基準 y（貼合 Cybertruck 楔形車頭、往前突出約 13 cm，營造重型裝甲厚重感）"""
+        ax = abs(x)
+        return float(np.interp(ax, [0.0, 0.37, 0.58, 0.800], [2.482, 2.472, 2.418, 2.318]))
+
+    def clear_y(x0, x1, zg0, zg1, margin=0.015):
+        """在 x0..x1、離地 zg0..zg1 範圍內量原車最凸的 y，加 margin 當保桿背面安全線"""
+        ys = [f for x in np.linspace(x0, x1, 9)
+              for f in [car.front(x, Z(zg0) - 0.012, Z(zg1) + 0.012, 1)] if f is not None]
+        return (max(ys) if ys else 2.15) + margin
+
+    # 1. 下保桿主體橫樑（離地 0.215–0.382，整片在車牌下緣 0.39 之下，帶厚重底護板斜面與上沿突唇）
+    xs_lo = [-0.800, -0.58, -0.37, 0.37, 0.58, 0.800]
+    yb_bot_seg = [clear_y(min(a, b) - 0.01, max(a, b) + 0.01, 0.21, 0.34, 0.018) for a, b in zip(xs_lo[:-1], xs_lo[1:])]
+    yb_top_seg = [clear_y(min(a, b) - 0.01, max(a, b) + 0.01, 0.29, 0.39, 0.018) for a, b in zip(xs_lo[:-1], xs_lo[1:])]
+    rings_lo = []
+    for i, x in enumerate(xs_lo):
+        yf = nose_y(x)
+        yb_b = max(yb_bot_seg[max(0, i - 1)], yb_bot_seg[min(len(yb_bot_seg) - 1, i)])
+        yb_t = max(yb_top_seg[max(0, i - 1)], yb_top_seg[min(len(yb_top_seg) - 1, i)])
+        yb_b = max(yb_b, yb_bot_seg[max(0, len(xs_lo) - 2 - i)], yb_bot_seg[min(len(yb_bot_seg) - 1, len(xs_lo) - 1 - i)])
+        yb_t = max(yb_t, yb_top_seg[max(0, len(xs_lo) - 2 - i)], yb_top_seg[min(len(yb_top_seg) - 1, len(xs_lo) - 1 - i)])
+        z_bot = Z(0.212 if abs(x) <= 0.58 else 0.246)
+        z_ch = Z(0.260 if abs(x) <= 0.58 else 0.284)
+        z_top = Z(0.382)
+        rings_lo.append([
+            (x, yb_b, z_bot),
+            (x, yf - 0.032, z_bot),
+            (x, yf, z_ch),
+            (x, yf, z_top),
+            (x, yb_t, z_top),
+        ])
+    loft(kit, rings_lo, "armor")
+    # 下保桿底緣深灰防撞底護板＋中央上緣水平裝甲突唇（呼應參考圖厚重階梯層次）
+    rings_skid = []
+    for x in (-0.55, -0.37, 0.37, 0.55):
+        yf = nose_y(x)
+        rings_skid.append([
+            (x, yf - 0.088, Z(0.204)),
+            (x, yf - 0.026, Z(0.214)),
+            (x, yf + 0.008, Z(0.256)),
+            (x, yf - 0.062, Z(0.256)),
+        ])
+    loft(kit, rings_skid, "mount")
+    prism(kit, [(2.470, Z(0.368)), (2.504, Z(0.368)), (2.504, Z(0.382)), (2.470, Z(0.382))], 0, -0.385, 0.385, "mount")
+
+    # 2. 中央網孔格柵（|x| <= 0.355, 離地 0.254–0.372）：深黑暗底板＋厚外框＋橫豎細條拼出 4x10 方孔網格
+    gx, gz0, gz1 = 0.355, Z(0.254), Z(0.372)
+    gy0, gy1 = 2.478, 2.502
+    prism(kit, [(gy0, gz0), (gy0 + 0.008, gz0), (gy0 + 0.008, gz1), (gy0, gz1)], 0, -gx, gx, "black")
+    fw = 0.014
+    prism(kit, [(gy0, gz0), (gy1, gz0), (gy1, gz0 + fw), (gy0, gz0 + fw)], 0, -gx - fw, gx + fw, "armor")
+    prism(kit, [(gy0, gz1 - fw), (gy1, gz1 - fw), (gy1, gz1), (gy0, gz1)], 0, -gx - fw, gx + fw, "armor")
+    for s in (-1, 1):
+        prism(kit, [(gy0, gz0), (gy1, gz0), (gy1, gz1), (gy0, gz1)], 0, s * gx - (0 if s > 0 else fw),
+              s * gx + (fw if s > 0 else 0), "armor")
+    for zc in np.linspace(gz0 + fw + 0.018, gz1 - fw - 0.018, 3):
+        prism(kit, [(gy0 + 0.006, zc - 0.0038), (gy1 - 0.003, zc - 0.0038),
+                    (gy1 - 0.003, zc + 0.0038), (gy0 + 0.006, zc + 0.0038)], 0, -gx, gx, "armor")
+    for xc in np.linspace(-gx + 0.062, gx - 0.062, 9):
+        prism(kit, [(gy0 + 0.006, gz0 + fw), (gy1 - 0.002, gz0 + fw),
+                    (gy1 - 0.002, gz1 - fw), (gy0 + 0.006, gz1 - fw)], 0, xc - 0.0042, xc + 0.0042, "armor")
+
+    # 3. 兩側厚重裝甲翼（離地 0.376–0.526，避開前車牌 45° 視線 |x|>=0.445，頂緣壓在原廠下頭燈 0.546 之下）
+    wing_yb = [
+        clear_y(0.43, 0.59, 0.37, 0.53, 0.016),
+        clear_y(0.57, 0.81, 0.37, 0.53, 0.016),
+    ]
+    for s in (-1, 1):
+        xs_w = [s * v for v in (0.445, 0.58, 0.805)]
+        if s < 0:
+            xs_w = xs_w[::-1]
+        rings_w = []
+        for x in xs_w:
+            ax = abs(x)
+            yf = float(np.interp(ax, [0.445, 0.58, 0.805], [2.444, 2.408, 2.302]))
+            yb = float(np.interp(ax, [0.445, 0.58, 0.805], [max(2.335, wing_yb[0]), max(2.290, wing_yb[0]), max(2.222, wing_yb[1])]))
+            rings_w.append([
+                (x, yb, Z(0.376)),
+                (x, yf, Z(0.376)),
+                (x, yf + 0.018, Z(0.492)),
+                (x, yf + 0.018, Z(0.526)),
+                (x, yb, Z(0.526)),
+            ])
+        loft(kit, rings_w, "armor")
+        # 翼肩上沿厚防撞護沿（外凸如參考圖的橫向裝甲肩）
+        rings_cap = []
+        for x in xs_w:
+            ax = abs(x)
+            yf = float(np.interp(ax, [0.445, 0.58, 0.805], [2.444, 2.408, 2.302]))
+            rings_cap.append([
+                (x, yf - 0.012, Z(0.494)),
+                (x, yf + 0.032, Z(0.494)),
+                (x, yf + 0.032, Z(0.524)),
+                (x, yf - 0.012, Z(0.524)),
+            ])
+        loft(kit, rings_cap, "mount")
+
+        # 4. 兩顆矩形方燈（嵌在左右裝甲翼前方 |x| 0.48–0.665, 離地 0.398–0.474）
+        lx0, lx1 = sorted((s * 0.48, s * 0.665))
+        ly_f = lambda x: float(np.interp(abs(x), [0.445, 0.58, 0.805], [2.444, 2.408, 2.302])) + 0.012  # noqa: E731
+        lz0, lz1 = Z(0.398), Z(0.474)
+        rings_hs = [[(x, ly_f(x) - 0.020, lz0), (x, ly_f(x) + 0.014, lz0),
+                     (x, ly_f(x) + 0.014, lz1), (x, ly_f(x) - 0.020, lz1)] for x in (lx0, lx1)]
+        loft(kit, rings_hs, "black")
+        n_pod, gap_p = 4, 0.006
+        pw = (lx1 - lx0 - 0.018 - gap_p * (n_pod - 1)) / n_pod
+        for k in range(n_pod):
+            px0 = lx0 + 0.009 + k * (pw + gap_p)
+            px1 = px0 + pw
+            rings_ln = [[(x, ly_f(x) + 0.012, lz0 + 0.011), (x, ly_f(x) + 0.018, lz0 + 0.011),
+                         (x, ly_f(x) + 0.018, lz1 - 0.011), (x, ly_f(x) + 0.012, lz1 - 0.011)] for x in (px0, px1)]
+            loft(kit, rings_ln, "lens")
+
+    # 5. 梯形上框（Bull bar hoop）＋上框 LED 燈條：斜切折角寬鋼板梯形框（照參考圖厚實折角比例）
+    hy_b, hy_f = 2.358, 2.416
+    z_base, z_mid, z_top, z_in = Z(0.376), Z(0.555), Z(0.754), Z(0.678)
+    for s in (-1, 1):
+        col_r = [
+            [(s * 0.362, hy_b, z_base), (s * 0.418, hy_b, z_base), (s * 0.418, hy_f, z_base), (s * 0.362, hy_f, z_base)],
+            [(s * 0.354, hy_b, z_mid), (s * 0.408, hy_b, z_mid), (s * 0.408, hy_f, z_mid), (s * 0.354, hy_f, z_mid)],
+            [(s * 0.258, hy_b, z_top), (s * 0.324, hy_b, z_top), (s * 0.324, hy_f, z_top), (s * 0.258, hy_f, z_top)],
+        ]
+        loft(kit, col_r, "armor")
+        # 斜柱底部與裝甲翼之間的連接加強塊
+        prism(kit, [(hy_b + 0.005, Z(0.376)), (hy_f, Z(0.376)), (hy_f, Z(0.520)), (hy_b + 0.005, Z(0.520))],
+              0, min(s * 0.408, s * 0.452), max(s * 0.408, s * 0.452), "armor")
+    prism(kit, [(hy_b, z_in), (hy_f, z_in), (hy_f, z_top), (hy_b, z_top)], 0, -0.324, 0.324, "armor")
+    # 頂樑上緣薄深灰加強蓋片
+    prism(kit, [(hy_b + 0.004, z_top - 0.002), (hy_f - 0.004, z_top - 0.002),
+                (hy_f - 0.004, z_top + 0.006), (hy_b + 0.004, z_top + 0.006)], 0, -0.305, 0.305, "mount")
+    bhw = 0.215
+    bzc = (z_in + z_top) / 2
+    prism(kit, [(hy_f - 0.008, bzc - 0.018), (hy_f + 0.006, bzc - 0.018),
+                (hy_f + 0.006, bzc + 0.018), (hy_f - 0.008, bzc + 0.018)], 0, -bhw, bhw, "black")
+    n_top, gap_t = 8, 0.006
+    seg_t = (2 * bhw - 0.018 - gap_t * (n_top - 1)) / n_top
+    for k in range(n_top):
+        x0 = -bhw + 0.009 + k * (seg_t + gap_t)
+        prism(kit, [(hy_f + 0.004, bzc - 0.011), (hy_f + 0.010, bzc - 0.011),
+                    (hy_f + 0.010, bzc + 0.011), (hy_f + 0.004, bzc + 0.011)], 0, x0, x0 + seg_t, "lens")
+
+    # 6. 托架（mount）：底盤托架（兩支主樑往後接到車頭下方）＋ 翼背托架（兩支接到原車下保桿前緣）
+    for x in (-0.34, 0.34):
+        yb = 2.16
+        foot = [car.hit((x + dx, yb + dy, -4), (0, 0, 1)) for dx in (-0.015, 0, 0.015) for dy in (-0.015, 0, 0.015)]
+        if any(h is None for h in foot):
+            raise SystemExit(f"bullbar: 托架 x={x} y={yb} 量不到車頭底面")
+        top = min(h[2] for h in foot) - am.STANDOFF
+        zm = Z(0.250)
+        kit.sweep([(x, 2.38, zm), (x, yb, zm), (x, yb, top)],
+                  am.rect(-0.016, 0.016, -0.012, 0.012), cell="mount", tag="mount", smooth=False)
+    for x in (-0.62, 0.62):
+        zm = Z(0.45)
+        face = max(car.front(x + dx, zm - 0.016, zm + 0.016, 1) for dx in (-0.016, 0, 0.016))
+        kit.sweep([(x, 2.34, zm), (x, face + am.STANDOFF, zm)],
+                  am.rect(-0.014, 0.014, -0.014, 0.014), cell="mount", tag="mount", smooth=False)
+
+
+# ---- M6 外掛裝甲輪拱板、車斗門型架與天線（plating） ----
+def plating(kit, car, geo):
+    """M6 四片銅橄欖色角狀輪拱板、車斗後段門型架、兩支鞭狀天線（半徑 >= 0.012）。
+    輪拱板避開前後輪全轉向／全行程包絡、Armor 門檻管、車門開合動畫與左後充電口（離地 0.917，
+    左後輪拱於充電口處切出存取缺口至離地 0.858）；門型架與天線避開 RoofRack／RoofRackDeck、TrunkTonneau 與 TrunkDoor。"""
+    Z = lambda zg: zg - geo["zmid"]         # noqa: E731
+
+    def arch_plate(side_sign, inner_yz, outer_yz, x_out_lo, x_out_hi, x_in_floor=0.774,
+                   mount_segs=(0, 2, 4), seg_x_floor=None):
+        """在單側建立一片折角梯形裝甲輪拱板（沿 inner_yz -> outer_yz 兩圈角點建實心板）。
+        每段獨立對覆蓋的四邊形內面做 7x6 射線掃描，確保內面離原車 >= 0.012；斜切外表面呈現厚重裝甲折角感。"""
+        n_seg = len(inner_yz) - 1
+        s = side_sign
+        for i in range(n_seg):
+            (y0i, z0i), (y1i, z1i) = inner_yz[i], inner_yz[i + 1]
+            (y0o, z0o), (y1o, z1o) = outer_yz[i], outer_yz[i + 1]
+            ys_all = (y0i, y1i, y0o, y1o)
+            zs_all = (z0i, z1i, z0o, z1o)
+            floor_i = (seg_x_floor or {}).get(i, x_in_floor)
+            bx_in = floor_i
+            bx_out = floor_i
+            for u in np.linspace(-0.08, 1.08, 7):
+                yi, zi = y0i + u * (y1i - y0i), z0i + u * (z1i - z0i)
+                yo, zo = y0o + u * (y1o - y0o), z0o + u * (z1o - z0o)
+                for v in np.linspace(-0.08, 1.08, 7):
+                    yq, zq = yi + v * (yo - yi), zi + v * (zo - zi)
+                    h = car.hit((4 * s, yq, zq), (-s, 0, 0))
+                    if h is not None and abs(h[0]) > 0.60:
+                        if v <= 0.65:
+                            bx_in = max(bx_in, abs(h[0]))
+                        if v >= 0.25:
+                            bx_out = max(bx_out, abs(h[0]))
+            xi_in = max(floor_i, bx_in + 0.015)
+            xi_hi = max(floor_i, bx_out + 0.015)
+            xo0 = max(x_out_lo, xi_in + 0.042)
+            xo1 = max(x_out_hi, xi_hi + 0.022)
+            r0 = [(s * xi_in, y0i, z0i), (s * xo0, y0i, z0i), (s * xo1, y0o, z0o), (s * xi_hi, y0o, z0o)]
+            r1 = [(s * xi_in, y1i, z1i), (s * xo0, y1i, z1i), (s * xo1, y1o, z1o), (s * xi_hi, y1o, z1o)]
+            loft(kit, [r0, r1], "olive")
+            if i in mount_segs:
+                ym, zm = sum(ys_all) / 4, sum(zs_all) / 4
+                hits = [abs(h[0]) for dy in (-0.016, 0, 0.016) for dz in (-0.012, 0, 0.012)
+                        for h in [car.hit((4 * s, ym + dy, zm + dz), (-s, 0, 0))] if h is not None and abs(h[0]) > 0.70]
+                if hits:
+                    xa = max(hits) + am.STANDOFF
+                    xb = min(xi_in, xi_hi) + 0.010
+                    if xb > xa + 0.002:
+                        prism(kit, [(ym - 0.014, zm - 0.010), (ym + 0.014, zm - 0.010),
+                                    (ym + 0.014, zm + 0.010), (ym - 0.014, zm + 0.010)],
+                              0, min(s * xa, s * xb), max(s * xa, s * xb), "mount", "mount")
+
+    # 1. 前輪拱板（左右對稱）：避開前輪全轉向全行程包絡（y 1.244..2.000, zg_max 0.832）、前門門縫 y=1.10；
+    #    前腿收在離地 0.715 以上（照參考圖前短後長的角狀造型），讓原廠下頭燈最外側角在 135°／225° 的 30° 仰角視線從下方通過。
+    f_in = [(1.215, Z(0.40)), (1.238, Z(0.68)), (1.365, Z(0.860)),
+            (1.880, Z(0.860)), (1.965, Z(0.715))]
+    f_out = [(1.135, Z(0.38)), (1.165, Z(0.72)), (1.315, Z(0.945)),
+             (1.908, Z(0.932)), (2.020, Z(0.715))]
+    for s in (-1, 1):
+        arch_plate(s, f_in, f_out, x_out_lo=0.902, x_out_hi=0.845, mount_segs=(0, 2, 3))
+
+    # 2. 後輪拱板：前後斜腿緊貼原車身、外唇厚重，後腿底緣收在離地 0.43 貼齊原車後輪拱折線不露空隙，
+    #    頂段高度 >= 0.858 避開後輪上彈最高點（0.832 + 0.020 = 0.852），頂緣包覆到離地 0.932 蓋住原車黑輪拱（0.890）；
+    #    左後輪拱（s=-1）在充電口（y=-1.398, zg=0.917）處開出工整梯形斜切存取缺口（上緣壓在 0.858，完全不擋充電口八方向視線）。
+    r_in_full = [(-1.782, Z(0.39)), (-1.758, Z(0.68)), (-1.620, Z(0.858)),
+                 (-1.140, Z(0.858)), (-1.005, Z(0.68)), (-0.985, Z(0.38))]
+    r_out_full = [(-1.862, Z(0.38)), (-1.828, Z(0.72)), (-1.660, Z(0.932)),
+                  (-1.100, Z(0.932)), (-0.935, Z(0.72)), (-0.905, Z(0.36))]
+    arch_plate(1, r_in_full, r_out_full, x_out_lo=0.905, x_out_hi=0.845, mount_segs=(0, 1, 3, 4))
+    # 左後輪拱（斜切充電口存取槽 y -1.495..-1.300）：前後段包覆到 0.932，槽口 45° 斜切收邊、下方以低肩外唇連成一體
+    r_in_L1 = [(-1.782, Z(0.39)), (-1.758, Z(0.68)), (-1.620, Z(0.858)), (-1.495, Z(0.858))]
+    r_out_L1 = [(-1.862, Z(0.38)), (-1.828, Z(0.72)), (-1.660, Z(0.932)), (-1.535, Z(0.932))]
+    arch_plate(-1, r_in_L1, r_out_L1, x_out_lo=0.905, x_out_hi=0.845, mount_segs=(0, 1))
+    r_in_L2 = [(-1.300, Z(0.858)), (-1.140, Z(0.858)), (-1.005, Z(0.68)), (-0.985, Z(0.38))]
+    r_out_L2 = [(-1.260, Z(0.932)), (-1.100, Z(0.932)), (-0.935, Z(0.72)), (-0.905, Z(0.36))]
+    arch_plate(-1, r_in_L2, r_out_L2, x_out_lo=0.905, x_out_hi=0.845, mount_segs=(1, 2))
+    arch_plate(-1, [(-1.505, Z(0.818)), (-1.290, Z(0.818))], [(-1.505, Z(0.858)), (-1.290, Z(0.858))],
+               x_out_lo=0.905, x_out_hi=0.892, x_in_floor=0.874, mount_segs=())
+
+    # 3. 車斗後段門型架（y -2.08..-1.48，避開 RoofRackDeck y>=-0.61、TrunkTonneau |x|<=0.650 / z<=0.461、TrunkDoor y<=-2.174）
+    def rail_z(x, y):
+        h = car.hit((x, y, 4), (0, 0, -1))
+        if h is None:
+            raise SystemExit(f"plating: 車斗頂脊 ({x:.3f}, {y:.3f}) 量不到車身")
+        return h[2]
+
+    rx = 0.700
+    y_fr, y_bk = -1.48, -2.08
+    z_fr = max(rail_z(rx, y_fr), rail_z(-rx, y_fr))
+    z_bk = max(rail_z(rx, y_bk), rail_z(-rx, y_bk))
+    for s in (-1, 1):
+        x = s * rx
+        p_lo0, p_lo1 = (x, y_fr, z_fr + 0.042), (x, y_bk, z_bk + 0.042)
+        p_hi0, p_hi1 = (x, y_fr - 0.03, z_fr + 0.134), (x, y_bk + 0.02, z_bk + 0.124)
+        kit.sweep([p_lo0, p_lo1], am.rect(-0.020, 0.020, -0.017, 0.017), cell="armor", smooth=False)
+        kit.sweep([p_hi0, p_hi1], am.rect(-0.015, 0.015, -0.015, 0.015), cell="armor", smooth=False)
+        # 側架內嵌銅橄欖色戰術側護板條（呼應輪拱與參考圖車尾 MOLLE 架質感）
+        for t0, t1 in ((0.08, 0.45), (0.55, 0.90)):
+            ya0, ya1 = y_fr + t0 * (y_bk - y_fr), y_fr + t1 * (y_bk - y_fr)
+            zlo0 = (z_fr + 0.058) + t0 * (z_bk - z_fr)
+            zlo1 = (z_fr + 0.058) + t1 * (z_bk - z_fr)
+            zhi0 = (z_fr + 0.118) + t0 * (z_bk + 0.108 - (z_fr + 0.118))
+            zhi1 = (z_fr + 0.118) + t1 * (z_bk + 0.108 - (z_fr + 0.118))
+            prism(kit, [(ya0, zlo0), (ya1, zlo1), (ya1, zhi1), (ya0, zhi0)], 0, x - 0.008, x + 0.008, "olive")
+        for t in (0.04, 0.50, 0.96):
+            ya = y_fr + t * (y_bk - y_fr)
+            za0 = (z_fr + 0.042) + t * (z_bk - z_fr)
+            za1 = (z_fr + 0.134) + t * (z_bk + 0.124 - (z_fr + 0.134))
+            kit.sweep([(x, ya, za0), (x, ya, za1)], am.rect(-0.014, 0.014, -0.014, 0.014),
+                      cell="mount", up=(0, 1, 0), smooth=False)
+        for yf_p in (y_fr - 0.03, y_bk + 0.04):
+            z_surf = max(rail_z(x + dx, yf_p + dy) for dx in (-0.012, 0, 0.012) for dy in (-0.015, 0, 0.015))
+            t = (yf_p - y_fr) / (y_bk - y_fr)
+            z_bar = (z_fr + 0.042) + t * (z_bk - z_fr)
+            kit.sweep([(x, yf_p, z_surf + am.STANDOFF), (x, yf_p, z_bar)],
+                      am.rect(-0.016, 0.016, -0.020, 0.020), cell="mount", tag="mount", up=(0, 1, 0), smooth=False)
+
+    # 門型主拱架（在 y = -1.54 跨過貨斗上方，橫樑 z = +0.560 遠高於 TrunkTonneau 頂 0.461）
+    y_arch = -1.54
+    z_a0 = z_fr + 0.120
+    z_a1 = 0.560
+    arch_pts = [(-rx, y_arch, z_a0), (-0.57, y_arch, z_a1), (0.57, y_arch, z_a1), (rx, y_arch, z_a0)]
+    kit.sweep(arch_pts, am.rect(-0.022, 0.022, -0.020, 0.020), cell="armor", up=(0, 1, 0), smooth=False)
+    for s in (-1, 1):
+        kit.sweep([(s * 0.60, y_arch, z_a1 - 0.02), (s * rx, y_bk + 0.05, z_bk + 0.120)],
+                  am.rect(-0.016, 0.016, -0.016, 0.016), cell="armor", smooth=False)
+
+    # 4. 兩支鞭狀天線（半徑底 0.017 -> 頂 0.014 >= 0.012，高聳伸出車頂之上）
+    y_ant = -2.02
+    z_ant0 = z_bk + 0.120
+    for s in (-1, 1):
+        xa = s * rx
+        # 彈簧底座（mount）
+        _frustum(kit, (xa, y_ant, z_ant0 - 0.005), (xa, y_ant, z_ant0 + 0.068), 0.023, 0.020, "mount", n=10)
+        # 天線桿身（sole 淺灰金屬，半徑全程 >= 0.014，遊戲裡清晰可見）
+        _frustum(kit, (xa, y_ant, z_ant0 + 0.062), (xa, y_ant, 1.08), 0.017, 0.014, "sole", n=10)
+        # 頂端圓帽（black）
+        ellipsoid(kit, (xa, y_ant, 1.086), np.eye(3) * 0.018, "black", n=8, m=6)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     texture()
     car = am.Car()
     kit = am.Kit()
-    name = PREFIX + "_" + {"ledbar": "Cybertruck_LedBar", "aero": "ModelS_Aero", "starman": "Roadster_Starman"}[PART]
+    names = {"ledbar": "Cybertruck_LedBar", "aero": "ModelS_Aero", "starman": "Roadster_Starman",
+             "bullbar": "Cybertruck_BullBar", "plating": "Cybertruck_Plating"}
+    name = PREFIX + "_" + names[PART]
     res, bad = {}, []
     if PART == "starman":
         starman(kit)
@@ -412,9 +755,11 @@ def main():
         starman_check(kit, car, res, bad)
         upgrades(kit, ("Armor",), res, bad)
     else:
-        (ledbar if PART == "ledbar" else aero)(kit, car)
-        ob = mesh(kit, name)
         geo = json.load(open(os.path.join(pv.TMP, "geometry.json")))
+        builders = {"ledbar": lambda k, c: ledbar(k, c), "aero": lambda k, c: aero(k, c),
+                    "bullbar": lambda k, c: bullbar(k, c, geo), "plating": lambda k, c: plating(k, c, geo)}
+        builders[PART](kit, car)
+        ob = mesh(kit, name)
         r, b = am.check(car, ob, kit, geo["zmid"], geo["centre_y"], geo)   # 主 MOD 推桿的同一套
         res.update(r)
         # 尾翼是真車就有的：斜後方（135°／225°）看，翼片擋掉一點對角的尾燈、支柱擋掉一點對側的車牌。
@@ -425,14 +770,28 @@ def main():
                 res.setdefault("accepted", {})[k] = soft[k]
             else:
                 bad.append(k)
-        upgrades(kit, ("Armor", "PushBar", "RoofRack", "RoofRackDeck") if PART == "ledbar" else ("Armor",), res, bad)
+        if PART == "ledbar":
+            upgrades(kit, ("Armor", "PushBar", "RoofRack", "RoofRackDeck"), res, bad)
+        elif PART == "aero":
+            upgrades(kit, ("Armor",), res, bad)
+        elif PART == "bullbar":
+            # 裝外側防護件（Armor）時保桿會藏起：對 Armor 只記數不算失敗；對 RoofRack／Deck 與 plating 必須不互穿
+            upgrades(kit, ("Armor", "RoofRack", "RoofRackDeck"), res, bad, allow=("Armor",))
+            other = am.Kit()
+            plating(other, car, geo)
+            against(kit, "part plating", [(np.concatenate(other.V), np.concatenate(other.T))], res, bad)
+        elif PART == "plating":
+            upgrades(kit, ("Armor", "RoofRack", "RoofRackDeck"), res, bad)
+            other = am.Kit()
+            bullbar(other, car, geo)
+            against(kit, "part bullbar", [(np.concatenate(other.V), np.concatenate(other.T))], res, bad)
     V = np.concatenate(kit.V)
     res = {"part": PART, "pass": not bad, "fails": bad, "tris": len(ob.data.polygons),
            "bbox": [V.min(0).round(4).tolist(), V.max(0).round(4).tolist()], **res}
     json.dump(res, open(os.path.join(OUT, PART + "_check.json"), "w"), indent=1)
     print("PARTS", PART, json.dumps(res))
     dest = OUT if bad else os.path.join(MEDIA, "models_X", "vehicles")
-    if PART == "ledbar":                   # 燈面拆成第二個 model（外殼在燈面後面留著面，燈面凸出 4 mm）
+    if PART in ("ledbar", "bullbar"):      # 燈面拆成第二個 model（外殼在燈面後面留著面，燈面凸出 4 mm）
         bpy.data.objects.remove(ob)
         export(mesh(kit, name, cells=[c for c in RGB if c != "lens"]), name, dest)
         export(mesh(kit, name + "_Lamp", cells=["lens"], lamp=True), name + "_Lamp", dest)

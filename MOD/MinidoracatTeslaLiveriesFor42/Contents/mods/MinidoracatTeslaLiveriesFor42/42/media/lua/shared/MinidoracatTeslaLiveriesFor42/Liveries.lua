@@ -233,3 +233,35 @@ MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
     name = "Pikes Peak",
     colors = { { h = 0.611, s = 0.62, v = 0.128 } },
 }
+MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
+    api = 1,
+    id = "MinidoracatTeslaLiveriesFor42_Semi_FleetRed",
+    base = "MinidoracatTesla_Semi",
+    uv = 1,
+    name = "Fleet Red",
+    colors = { { h = 0.988, s = 1, v = 0.705 } },
+}
+MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
+    api = 1,
+    id = "MinidoracatTeslaLiveriesFor42_Semi_FoodDelivery",
+    base = "MinidoracatTesla_Semi",
+    uv = 1,
+    name = "Spiffo's",
+    colors = { { h = 0.026, s = 1, v = 0.862 } },
+}
+MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
+    api = 1,
+    id = "MinidoracatTeslaLiveriesFor42_SemiTrailer_FoodDelivery",
+    base = "MinidoracatTesla_SemiTrailer",
+    uv = 1,
+    name = "Spiffo's",
+    colors = { { h = 0.013, s = 1, v = 0.889 } },
+}
+MinidoracatTeslaLiveries[#MinidoracatTeslaLiveries + 1] = {
+    api = 1,
+    id = "MinidoracatTeslaLiveriesFor42_Cybertruck_ArmorPlated",
+    base = "MinidoracatTesla_Cybertruck",
+    uv = 1,
+    name = "Armor Plated",
+    colors = { { h = 0.119, s = 0.658, v = 0.489 } },
+}

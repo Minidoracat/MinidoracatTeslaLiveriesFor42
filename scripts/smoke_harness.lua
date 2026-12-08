@@ -86,27 +86,48 @@ local ZONES = { "parkingstall", "trailerpark", "bad", "medium", "good", "sport",
     "trafficjamn", "trafficjams", "police", "prison", "fire", "ranger", "mccoy", "carpenter", "postal", "spiffo", "ambulance",
     "radio", "fossoil", "scarlet", "massgenfac", "transit", "kyheralds", "lectromax", "knoxdisti", "advertising",
     "airportshuttle", "airportservice", "farm", "business", "network3", "normalburnt", "specialburnt", "racecar" }
+-- 主 MOD 的 semiSpawns（0.19.0 起）：Semi 與拖車不走地圖的區，它在卡車休息站與車場照這張表的權重抽車；
+-- 快照裡記成 "semiSpawns.<區>"，原廠那兩列（STOCK）不算進快照
+local SEMI_STOCK = { semi = "Base.MinidoracatTesla_Semi", trailer = "Base.MinidoracatTesla_SemiTrailer" }
+local STOCK = { [SEMI_STOCK.semi] = true, [SEMI_STOCK.trailer] = true }
 local function snapshot()
     local out = {}
-    for z, def in pairs(VehicleZoneDistribution) do
-        for k, v in pairs(def.vehicles) do
-            out[z] = out[z] or {}
-            out[z][k] = v.spawnChance
+    local function scan(prefix, dist)
+        for z, def in pairs(dist) do
+            for k, v in pairs(def.vehicles) do
+                if not STOCK[k] then
+                    out[prefix .. z] = out[prefix .. z] or {}
+                    out[prefix .. z][k] = v.spawnChance
+                end
+            end
         end
     end
+    scan("", VehicleZoneDistribution)
+    scan("semiSpawns.", MinidoracatTeslaAPI.semiSpawns or {})
     return out
 end
+local function zoneOf(z)
+    local s = z:match("^semiSpawns%.(.+)$")
+    if s then return MinidoracatTeslaAPI.semiSpawns[s] end
+    return VehicleZoneDistribution[z]
+end
 local resets = 0            -- Spawns.lua 清 VehicleType 快取的次數
-local function runSpawns(liveryApi, hasBase, preset)
+local function runSpawns(liveryApi, hasBase, preset, noSemi)
     local missing = {}
     VehicleZoneDistribution = setmetatable({}, { __index = function(_, k) missing[k] = true end })
     for _, z in ipairs(ZONES) do VehicleZoneDistribution[z] = { vehicles = {} } end
     for z, list in pairs(preset or {}) do
         for k, chance in pairs(list) do VehicleZoneDistribution[z].vehicles[k] = { index = -1, spawnChance = chance } end
     end
+    local semi
+    if not noSemi then
+        semi = {}
+        for z, k in pairs(SEMI_STOCK) do semi[z] = { vehicles = { [k] = { spawnChance = 100 } } } end
+    end
     MinidoracatTeslaAPI = {
         LIVERY_API = liveryApi,
         baseOf = function(name) return hasBase(name) and ("Base." .. name) or nil end,
+        semiSpawns = semi,
     }
     local handlers = {}
     Events = { OnInitGlobalModData = { Add = function(fn) handlers[#handlers + 1] = fn end } }
@@ -183,6 +204,32 @@ for gone in pairs(bases) do
     for b in pairs(bases) do if b ~= gone and not seenBase[b] then othersAll = false end end
     check(okGone and not left and othersAll, "主 MOD 沒有 " .. gone .. " 時只少生它的外觀"
         .. (okGone and "" or "：" .. tostring(errGone)))
+end
+
+local function liveryRows(t)  -- 外觀列數：Semi 系與其他
+    local semi, other = 0, 0
+    for _, list in pairs(t) do
+        for key in pairs(list) do
+            local def = ids[key:match("^Base%.(.+)$")]
+            if def and def.base:find("^MinidoracatTesla_Semi") then semi = semi + 1 elseif def then other = other + 1 end
+        end
+    end
+    return semi, other
+end
+local allSemi, allOther = liveryRows(spawned)
+local noSemi, okNoSemi, errNoSemi = runSpawns(1, function(name) return bases[name] end, nil, true)
+local leftSemi, leftOther = liveryRows(noSemi)
+check(okNoSemi and allSemi > 0 and leftSemi == 0 and leftOther == allOther,
+    "主 MOD 沒有 semiSpawns（0.19.0 以前）時 Semi 外觀不生成、其他 " .. allOther .. " 列照加、不丟錯"
+    .. (okNoSemi and "" or "：" .. tostring(errNoSemi)))
+for zone, list in pairs(spawned) do
+    local s = zone:match("^semiSpawns%.(.+)$")
+    for key in pairs(list) do
+        local def = ids[key:match("^Base%.(.+)$")]
+        local want = s and SEMI_STOCK[s]
+        check(not s or (def and want and "Base." .. def.base == want),
+            zone .. " 的 " .. key .. " 原車和那一區的原廠車相同（主 MOD 只收 baseOf 對得上的列）")
+    end
 end
 
 print("情境四：沙盒倍率在 OnInitGlobalModData 套，每類一個選項（sandbox-options.txt）")
@@ -283,18 +330,18 @@ end
 local k0 = next(base0)
 local z0, key0 = k0:match("^(%S+) (.+)$")
 local _, _, _, _, others = runSpawns(1, function(name) return bases[name] end, VANILLA)
-VehicleZoneDistribution[z0].vehicles[key0] = nil
+zoneOf(z0).vehicles[key0] = nil
 SandboxVars = vars({ [owner[k0]] = 2 })
 for _, h in ipairs(others) do h() end
-check(VehicleZoneDistribution[z0].vehicles[key0] == nil, "別的 MOD 在事件前刪掉的列（" .. k0 .. "）不會被放回去")
+check(zoneOf(z0).vehicles[key0] == nil, "別的 MOD 在事件前刪掉的列（" .. k0 .. "）不會被放回去")
 
 for _, m in ipairs({ 1, 2 }) do
     local _, _, _, _, rew = runSpawns(1, function(name) return bases[name] end, VANILLA)
-    local row0 = VehicleZoneDistribution[z0].vehicles[key0]
+    local row0 = zoneOf(z0).vehicles[key0]
     row0.spawnChance, row0.index = 0.25, 3
     SandboxVars = vars({ [owner[k0]] = m })
     for _, h in ipairs(rew) do h() end
-    check(VehicleZoneDistribution[z0].vehicles[key0] == row0 and row0.spawnChance == 0.25 * m and row0.index == 3,
+    check(zoneOf(z0).vehicles[key0] == row0 and row0.spawnChance == 0.25 * m and row0.index == 3,
         "別的 MOD 在事件前改過權重與 index 的列（" .. k0 .. "），倍率 " .. m .. " 時是它的權重 × " .. m .. "、index 照留")
 end
 
@@ -430,7 +477,24 @@ end
 M = loadParts("client", nil)
 local nl = fakePart(fakeCar(3), "TeslaLiveryLedBar")
 check(pcall(M.Init.LedBar, cars[3], nl) and nl.vis.Lamp == false and nl.vis.Default == true, "燈條 init，沒有 MinidoracatTeslaAPI：不丟錯、燈面藏起")
-cars[2], cars[3] = nil, nil
+for _, case in ipairs({ { shader = 1, kit = nil, def = true, lamp = true, label = "主 MOD 沒有 outerKit（0.18.0）" },
+                        { shader = 1, kit = false, def = true, lamp = true, label = "沒裝外側防護件" },
+                        { shader = 1, kit = true, def = false, lamp = false, label = "裝了外側防護件" },
+                        { shader = nil, kit = false, def = true, lamp = false, label = "主 MOD 沒有 SHADER_API" } }) do
+    local a, c = glassApi(), fakeCar(4)
+    a.SHADER_API = case.shader
+    if case.kit ~= nil then a.outerKit = function(v) return v == c and case.kit end end
+    M = loadParts("client", a)
+    local p = fakePart(c, "TeslaLiveryBullBar")
+    M.Init.BullBar(c, p)
+    check(p.vis.Default == case.def and p.vis.Lamp == case.lamp and c.glass == 1, "保桿 init，" .. case.label .. "：保桿"
+        .. (case.def and "顯示" or "藏起") .. "、燈面" .. (case.lamp and "顯示" or "藏起") .. "、玻璃排到最後")
+end
+M = loadParts("client", nil)
+local nb = fakePart(fakeCar(5), "TeslaLiveryBullBar")
+check(pcall(M.Init.BullBar, cars[5], nb) and nb.vis.Default == true and nb.vis.Lamp == false,
+    "保桿 init，沒有 MinidoracatTeslaAPI：不丟錯、保桿顯示、燈面藏起")
+cars[2], cars[3], cars[4], cars[5] = nil, nil, nil, nil
 M = loadParts("client", glassApi())
 
 local s1, s2 = fakeCar(11), fakeCar(12)

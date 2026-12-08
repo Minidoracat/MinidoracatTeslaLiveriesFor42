@@ -121,7 +121,7 @@ LIVERIES = {
 }
 
 # 第二批起每組一個檔（designs_<組>.py，只從 common 匯入），各自的 LIVERIES 併進來
-import designs_cybertruck, designs_police_model3, designs_police_yx, designs_service  # noqa: E402,E401
+import designs_cybertruck, designs_police_model3, designs_police_yx, designs_semi, designs_service  # noqa: E402,E401
 
-for _m in (designs_police_model3, designs_police_yx, designs_cybertruck, designs_service):
+for _m in (designs_police_model3, designs_police_yx, designs_cybertruck, designs_service, designs_semi):
     LIVERIES.update(_m.LIVERIES)

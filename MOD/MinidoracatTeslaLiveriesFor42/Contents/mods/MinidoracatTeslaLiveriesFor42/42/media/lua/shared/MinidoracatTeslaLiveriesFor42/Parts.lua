@@ -1,8 +1,9 @@
 -- The pack's own parts (scripts/vehicles/MinidoracatTeslaLiveriesFor42_Parts.txt): S7's wing and splitter, M5's roof
--- LED bar, S3's spacesuit dummy. No item, setAllModelsVisible false: the engine never shows or hides them
+-- LED bar, S3's spacesuit dummy, M6's bull bar and plating. No item, setAllModelsVisible false: the engine never shows or hides them
 -- (VehiclePart.java:148-162), so the init shows the model, then the main MOD puts the car's window glass back last
 -- (a translucent pane drawn before the part would hide it; MinidoracatTeslaAPI.glassLast, absent on an older main MOD:
--- the part still shows). Our own init names, so the main MOD's kit code (Upgrades.lua A.sync) never moves them.
+-- the part still shows). Our own init names, so the main MOD's kit code (Upgrades.lua A.sync) never moves them; a main
+-- MOD with outerKit runs them again when the outer protection kit goes on or off (M6's bull bar gives way to it).
 require "MinidoracatTesla/API"
 
 MinidoracatTeslaLiveriesFor42 = MinidoracatTeslaLiveriesFor42 or {}
@@ -28,6 +29,16 @@ function M.Init.LedBar(vehicle, part)
     local api = MinidoracatTeslaAPI
     part:setModelVisible("Lamp", api ~= nil and (api.SHADER_API or 0) >= 1)
     M.Init.Part(vehicle, part)
+end
+
+-- M6: the bull bar and its lamp face (a second model on the car shader, as M5's) give way to the main MOD's outer
+-- protection kit (api.outerKit); a main MOD without outerKit keeps the bar on, overlapping the kit.
+function M.Init.BullBar(vehicle, part)
+    local api = MinidoracatTeslaAPI
+    local show = not (api and api.outerKit and api.outerKit(vehicle)) -- older main MOD: stays on, overlaps the outer kit
+    part:setModelVisible("Default", show)
+    part:setModelVisible("Lamp", show and api ~= nil and (api.SHADER_API or 0) >= 1)
+    glassLast(vehicle)
 end
 
 -- S3: the dummy sits in the driver's seat, so it gives way to a real driver. Each client works it out from the

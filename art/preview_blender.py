@@ -4,6 +4,7 @@ blender -b --factory-startup --python art/preview_blender.py -- <car> <skin.png>
 工作目錄要是主 repo（借用它 temp/livery-packs/render_all_previews.py 的場景、材質、車輪函式）。
 extra.json：{"parts": [[fbx, 調色盤 png], ...], "stow": ["SoftTop"]}。parts 是車身座標的零件（model offset 0），
 stow 列的車門照它開門片段的第一格擺（軟頂收起）；有 stow 就改開分件的 skf_doors.blend。
+semi_trailer 沒有 skf 整車檔：車身與雙胎用主 repo scripts/blender/semi_trailer/build.py 的 body()、wheel() 建。
 """
 import json
 import math
@@ -19,6 +20,83 @@ argv = sys.argv[sys.argv.index("--") + 1:]
 car, skin, out_dir = argv[:3]
 extra = json.loads(open(argv[3], encoding="utf-8").read()) if len(argv) > 3 else {}
 ns = runpy.run_path(os.path.join("temp", "livery-packs", "render_all_previews.py"))
+
+
+def frame(cam, direction, padding=0.06):
+    d = Vector(direction).normalized()
+    cam.location = d * 25.0
+    cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
+    cam.data.type = "ORTHO"
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    inv = np.array(cam.matrix_world.inverted())
+    pts = []
+    for o in bpy.context.scene.objects:
+        if o.type != "MESH" or o.hide_render:
+            continue
+        m = o.evaluated_get(dg).data
+        co = np.empty(len(m.vertices) * 3, dtype=np.float32)
+        m.vertices.foreach_get("co", co)
+        t = inv @ np.array(o.matrix_world)
+        pts.append(co.reshape(-1, 3) @ t[:3, :3].T + t[:3, 3])
+    p = np.concatenate(pts)
+    lo, hi = p[:, :2].min(0), p[:, :2].max(0)
+    sc = bpy.context.scene
+    w, h = sc.render.resolution_x, sc.render.resolution_y
+    margin = int(min(w, h) * padding)
+    s = min((w - 2 * margin) / max(hi[0] - lo[0], 1e-4), (h - 2 * margin) / max(hi[1] - lo[1], 1e-4))
+    cam.data.ortho_scale = w / s
+    cam.location = cam.matrix_world @ Vector(((lo[0] + hi[0]) * 0.5, (lo[1] + hi[1]) * 0.5, 0.0))
+
+
+def shoot():
+    """場景裡的車身、零件、輪子都擺好之後：攝影棚燈光，四個 3/4 角度"""
+    ns["setup_studio_scene"](w=960, h=600)
+    bpy.context.scene.cycles.samples = 16
+    cam = bpy.data.objects.new("Cam", bpy.data.cameras.new("Cam"))
+    bpy.context.scene.collection.objects.link(cam)
+    bpy.context.scene.camera = cam
+    os.makedirs(out_dir, exist_ok=True)
+    for tag, d in [("a", (-0.78, 0.68, 0.44)), ("b", (0.78, 0.68, 0.44)), ("c", (0.78, -0.68, 0.44)), ("d", (-0.78, -0.68, 0.44))]:
+        frame(cam, d)
+        bpy.context.scene.render.filepath = os.path.join(os.path.abspath(out_dir), f"pv_{tag}.png")
+        bpy.ops.render.render(write_still=True)
+    print("PREVIEW DONE", car)
+
+
+def trailer():
+    """主 repo render_all_previews.py render_semi_trailer() 的做法：只執行 build.py 開始建檔之前的定義"""
+    import re
+    import types
+    path = os.path.join(ns["REPO"], "scripts", "blender", "semi_trailer", "build.py")
+    src = open(path, encoding="utf-8").read()
+    mod = types.ModuleType("st_defs")
+    mod.__file__ = path
+    exec(compile(src[:src.find("\nbpy.ops.wm.read_factory_settings(")], path, "exec"), mod.__dict__)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    ob = mod.body()
+    ob.data.materials.clear()
+    ob.data.materials.append(ns["make_cycles_mat"]("paint", img=bpy.data.images.load(os.path.abspath(skin)), roughness=0.4))
+    ob.data.uv_layers.active = ob.data.uv_layers["UV0"]
+    ob.data.uv_layers["UV0"].active_render = True
+    wheel = mod.wheel()
+    tex = os.path.join(ns["TEX_DIR"], mod.NAME + "_wheel.png")
+    wheel.data.materials.clear()
+    wheel.data.materials.append(ns["make_cycles_mat"](
+        "wheel", base_color=(0.12, 0.12, 0.13), img=bpy.data.images.load(tex) if os.path.isfile(tex) else None, roughness=0.55))
+    txt = open(os.path.join(ns["MEDIA"], "scripts", "vehicles", mod.NAME + ".txt"), encoding="utf-8", errors="replace").read()
+    wheel.hide_render = True
+    for ox, oy, oz in re.findall(r"wheel\s+\w+\s*\{[^}]*?offset\s*=\s*(\S+)\s+(\S+)\s+(\S+),", txt, re.S):
+        c = wheel.copy()
+        bpy.context.scene.collection.objects.link(c)
+        c.matrix_world = Matrix.Translation((-float(ox) * ns["S"], float(oz) * ns["S"], float(oy) * ns["S"]))
+        c.hide_render = False
+
+
+if car == "semi_trailer":
+    trailer()
+    shoot()
+    sys.exit(0)
 cfg = runpy.run_path(os.path.join(ns["CARS_DIR"], f"{car}.py"))["CAR"]
 tmp_dir = os.path.join(ns["REPO"], "temp", cfg["TMP"])
 name = cfg["NAME"]
@@ -117,44 +195,4 @@ block_p = os.path.join(tmp_dir, "geometry_block.txt")
 if not os.path.isfile(block_p):
     block_p = os.path.join(ns["MEDIA"], "scripts", "vehicles", f"{name}.txt")
 ns["add_wheels_from_block"](block_p, name, float(cfg["WHEEL_LIFT"]))
-ns["setup_studio_scene"](w=960, h=600)
-bpy.context.scene.cycles.samples = 16
-
-cam = bpy.data.objects.new("Cam", bpy.data.cameras.new("Cam"))
-bpy.context.scene.collection.objects.link(cam)
-bpy.context.scene.camera = cam
-
-
-def frame(direction, padding=0.06):
-    d = Vector(direction).normalized()
-    cam.location = d * 25.0
-    cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
-    cam.data.type = "ORTHO"
-    bpy.context.view_layer.update()
-    dg = bpy.context.evaluated_depsgraph_get()
-    inv = np.array(cam.matrix_world.inverted())
-    pts = []
-    for o in bpy.context.scene.objects:
-        if o.type != "MESH" or o.hide_render:
-            continue
-        m = o.evaluated_get(dg).data
-        co = np.empty(len(m.vertices) * 3, dtype=np.float32)
-        m.vertices.foreach_get("co", co)
-        t = inv @ np.array(o.matrix_world)
-        pts.append(co.reshape(-1, 3) @ t[:3, :3].T + t[:3, 3])
-    p = np.concatenate(pts)
-    lo, hi = p[:, :2].min(0), p[:, :2].max(0)
-    sc = bpy.context.scene
-    w, h = sc.render.resolution_x, sc.render.resolution_y
-    margin = int(min(w, h) * padding)
-    s = min((w - 2 * margin) / max(hi[0] - lo[0], 1e-4), (h - 2 * margin) / max(hi[1] - lo[1], 1e-4))
-    cam.data.ortho_scale = w / s
-    cam.location = cam.matrix_world @ Vector(((lo[0] + hi[0]) * 0.5, (lo[1] + hi[1]) * 0.5, 0.0))
-
-
-os.makedirs(out_dir, exist_ok=True)
-for tag, d in [("a", (-0.78, 0.68, 0.44)), ("b", (0.78, 0.68, 0.44)), ("c", (0.78, -0.68, 0.44)), ("d", (-0.78, -0.68, 0.44))]:
-    frame(d)
-    bpy.context.scene.render.filepath = os.path.join(os.path.abspath(out_dir), f"pv_{tag}.png")
-    bpy.ops.render.render(write_still=True)
-print("PREVIEW DONE", car)
+shoot()

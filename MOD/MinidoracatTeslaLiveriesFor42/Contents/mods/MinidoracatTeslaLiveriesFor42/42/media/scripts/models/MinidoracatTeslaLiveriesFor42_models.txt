@@ -43,4 +43,35 @@ module Base
         invertX = false,
         scale = 0.5495,
     }
+
+    model MinidoracatTeslaLiveriesFor42_Cybertruck_BullBar
+    {
+        mesh = vehicles/MinidoracatTeslaLiveriesFor42_Cybertruck_BullBar,
+        texture = Vehicles/MinidoracatTeslaLiveriesFor42_Parts,
+        shader = vehiclewheel,
+        static = true,
+        invertX = false,
+        scale = 0.5495,
+    }
+
+    /* M6's bullbar aux pods and hoop light bar: same car-shader lamp face as M5's LedBar_Lamp (uv cell 17, lit with
+       the headlights). No texture: the shader reads the car's body texture. */
+    model MinidoracatTeslaLiveriesFor42_Cybertruck_BullBar_Lamp
+    {
+        mesh = vehicles/MinidoracatTeslaLiveriesFor42_Cybertruck_BullBar_Lamp,
+        shader = MinidoracatTesla_vehicle,
+        static = true,
+        invertX = false,
+        scale = 0.5495,
+    }
+
+    model MinidoracatTeslaLiveriesFor42_Cybertruck_Plating
+    {
+        mesh = vehicles/MinidoracatTeslaLiveriesFor42_Cybertruck_Plating,
+        texture = Vehicles/MinidoracatTeslaLiveriesFor42_Parts,
+        shader = vehiclewheel,
+        static = true,
+        invertX = false,
+        scale = 0.5495,
+    }
 }

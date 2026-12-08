@@ -15,13 +15,15 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] Police station lots: 12 police liveries (all but Airport Security)
 [*] Fire stations: Fire Department
 [*] Hospital ambulance bays: Ambulance
-[*] Farms: Urban Camo, Recon Green, Desert Overland
+[*] Farms: Urban Camo, Recon Green, Desert Overland, Armor Plated
 [*] Trailer parks: Recon Green, Desert Overland
-[*] Junkyards and run-down blocks: Rust Wrap
+[*] Junkyards: Rust Wrap, Armor Plated
+[*] Run-down blocks: Rust Wrap
 [*] Upscale neighborhoods: Urban Camo, Graffiti Camo, Signature
 [*] Spots where vanilla parks sports cars: Starman, Pikes Peak
 [*] Spots where vanilla parks burnt race cars: Pikes Peak
 [*] Airport service areas: Airport Security, Crew Transport, Mobile Mechanics
+[*] Large parking lots with room for a Semi: Fleet Red, Spiffo's (the tractor and the trailer appear on their own, like the factory Semi)
 [/list]
 [*] [b]Same as the factory car[/b]: keys, charging, Sentry, Camp and the phone app work as described in the Tesla Collection guide; the phone app shows the livery name
 [/olist]
@@ -38,6 +40,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]Cybertruck: Graffiti Camo[/b]: dark charcoal body with neon green spray-paint graffiti
 [*] [b]Cybertruck: Tactical Patrol[/b]: matte black body, TACTICAL and RAPID RESPONSE lettering and a badge on the doors; lightbar on the roof
 [*] [b]Cybertruck: Desert Overland[/b]: sand body, dark grey hood, a push bar on the front and an LED light bar across the front of the roof that lights up with the headlights
+[*] [b]Cybertruck: Armor Plated[/b]: weathered sand-grey body, bronze-olive angular fender plates, a heavy front bumper with square lamps, a rack and two antennas on the back of the bed; looks only, no protection value, factory ride height; the bumper folds away while the outer protection kit is fitted
 [*] [b]Model 3: Taxi[/b]: yellow taxi with a big TAXI across the doors and a cab number on the rear fenders
 [*] [b]Model 3: State Trooper[/b]: dark charcoal body, a big blue swoosh with a thin red line, white TROOPER lettering and a KST seal; no lightbar
 [*] [b]Model 3: West Point Police[/b]: white body, blue POLICE and a navy stripe; lightbar on the roof
@@ -57,6 +60,8 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]Model S: Signature[/b]: garnet red body with gold Signature script on the trunk lid
 [*] [b]Model S: Pikes Peak[/b]: hill climb racer with a black body, a big white number 23 on the front doors, FOSSOIL on the rear doors, white stripes on the hood and red sills; a big rear wing and a front splitter
 [*] [b]Roadster: Starman[/b]: red first-generation Roadster with the soft top down and a spacesuit dummy in the driver's seat; the dummy steps aside while someone sits there
+[*] [b]Semi: Fleet Red[/b]: an all-red Semi like the ones in Tesla's own fleet
+[*] [b]Semi: Spiffo's[/b]: snack delivery truck, red on top fading to yellow at the nose, Spiffo's lettering on the roof fairing and the cab sides; the 53 ft trailer has a matching Spiffo's livery, yellow lettering on red
 [/list]
 === 🚨 Lightbar and Siren
 [list]
@@ -70,9 +75,9 @@ The weight is a share against the other cars of the same zone, so 2 does not mea
 [table]
 [tr][th]Option[/th][th]Default[/th][th]Range[/th][th]Liveries[/th][th]Settings file key[/th][/tr]
 [tr][td]Police liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]The 13 police liveries (Airport Security and Tactical Patrol included)[/td][td]PoliceSpawnMultiplier[/td][/tr]
-[tr][td]Military-style liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]Urban Camo, Recon Green, Rust Wrap, Desert Overland[/td][td]MilitarySpawnMultiplier[/td][/tr]
-[tr][td]Service liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]Taxi, Robotaxi, Sky Blue Ride, Mobile Mechanics, Fire Department, Ambulance[/td][td]ServiceSpawnMultiplier[/td][/tr]
-[tr][td]Showcase liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]Graffiti Camo, Crew Transport, Signature (Model X and Model S), Starman, Pikes Peak[/td][td]ShowcaseSpawnMultiplier[/td][/tr]
+[tr][td]Military-style liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]Urban Camo, Recon Green, Rust Wrap, Desert Overland, Armor Plated[/td][td]MilitarySpawnMultiplier[/td][/tr]
+[tr][td]Service liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]Taxi, Robotaxi, Sky Blue Ride, Mobile Mechanics, Fire Department, Ambulance, Spiffo's (Semi and trailer)[/td][td]ServiceSpawnMultiplier[/td][/tr]
+[tr][td]Showcase liveries spawn multiplier[/td][td]1[/td][td]0–10[/td][td]Graffiti Camo, Crew Transport, Signature (Model X and Model S), Starman, Pikes Peak, Fleet Red[/td][td]ShowcaseSpawnMultiplier[/td][/tr]
 [/table]
 [list]
 [*] [b]Settings file keys[/b]: when you edit <server name>_SandboxVars.lua on a dedicated server, the keys sit inside MinidoracatTeslaLiveriesFor42 = { … }
@@ -80,6 +85,7 @@ The weight is a share against the other cars of the same zone, so 2 does not mea
 [*] [b]If you set both[/b]: weights set in Vehicle Spawn Control take priority, and 0 here does not override them
 [*] [b]Vehicle Spawn Control's multipliers[/b]: its per-vehicle and per-source multipliers multiply with these; they do not replace them
 [*] [b]With Vehicle Spawn Control's newVehicles set to "disable"[/b]: if you add this pack after Vehicle Spawn Control, every livery is marked "New" and does not spawn, and these multipliers do nothing; set "enabled": true for each livery under vehicles
+[*] [b]Semi liveries[/b]: the Semi and its trailer are placed by Tesla Collection itself, not through Vehicle Spawn Control; these multipliers still apply, and Tesla Collection's Semi spawn chance sets how many there are in all
 [*] [b]When it takes effect[/b]: after a server restart or reloading the save, and only for cars that spawn after that; cars already on the map stay as they are
 [*] [b]With Vehicle Spawn Control's parking lot refill on[/b]: vanilla only spawns cars in areas loaded for the first time; the refill adds cars to visited areas, and those cars use the new weights too
 [/list]

@@ -24,13 +24,16 @@ if not (Z and API and (API.LIVERY_API or 0) >= 1) then return end
 
 local rows = {}
 
--- class picks the sandbox option that scales the row: MinidoracatTeslaLiveriesFor42.<class>SpawnMultiplier
-local function add(class, zone, base, id, chance)
-    local z = Z[zone]
+-- class picks the sandbox option that scales the row: MinidoracatTeslaLiveriesFor42.<class>SpawnMultiplier.
+-- An optional dist (...) is another zone table of the same shape (the main MOD's semiSpawns); none is the world's
+-- zones. Kept in ... because Kahlua leaves a fixed parameter the caller left out holding stale stack values.
+local function add(class, zone, base, id, chance, ...)
+    local dist = ...
+    local z = (dist or Z)[zone]
     if z and z.vehicles and API.baseOf(base) then
         local key = "Base.MinidoracatTeslaLiveriesFor42_" .. id
         z.vehicles[key] = { index = -1, spawnChance = chance }
-        rows[#rows + 1] = { class = class, zone = zone, key = key }
+        rows[#rows + 1] = { class = class, zone = zone, key = key, dist = dist }
     end
 end
 
@@ -75,6 +78,17 @@ add("Showcase", "sport", "MinidoracatTesla_Roadster", "Roadster_Starman", 1)
 add("Showcase", "good", "MinidoracatTesla_ModelS", "ModelS_Signature", 1)
 add("Showcase", "racecar", "MinidoracatTesla_ModelS", "ModelS_PikesPeak", 10)
 add("Showcase", "sport", "MinidoracatTesla_ModelS", "ModelS_PikesPeak", 1)
+-- fourth batch
+add("Military", "junkyard", "MinidoracatTesla_Cybertruck", "Cybertruck_ArmorPlated", 1)
+add("Military", "farm", "MinidoracatTesla_Cybertruck", "Cybertruck_ArmorPlated", 1)
+-- The Semi and its trailer never spawn from the map's zones: the main MOD places them at truck stops and depots
+-- itself, rolling its semiSpawns table by weight (stock 100 each). A main MOD without that table spawns no Semi
+-- livery; the rows above still go in.
+if API.semiSpawns then
+    add("Service", "semi", "MinidoracatTesla_Semi", "Semi_FoodDelivery", 10, API.semiSpawns)
+    add("Showcase", "semi", "MinidoracatTesla_Semi", "Semi_FleetRed", 10, API.semiSpawns)
+    add("Service", "trailer", "MinidoracatTesla_SemiTrailer", "SemiTrailer_FoodDelivery", 10, API.semiSpawns)
+end
 
 -- Scales the rows as every mod's file-level code left them: a pack row another mod re-weighted keeps its weight at
 -- 1 and gets that weight scaled otherwise, its index stays, and a row it deleted stays deleted. The engine fires this
@@ -86,7 +100,8 @@ Events.OnInitGlobalModData.Add(function()
     local s = SandboxVars and SandboxVars.MinidoracatTeslaLiveriesFor42
     for _, r in ipairs(rows) do
         local m = tonumber(s and s[r.class .. "SpawnMultiplier"]) or 1
-        local v = VehicleZoneDistribution[r.zone] and VehicleZoneDistribution[r.zone].vehicles
+        local d = (r.dist or VehicleZoneDistribution)[r.zone]
+        local v = d and d.vehicles
         local row = v and v[r.key]
         if row and m ~= 1 then
             if m > 0 then row.spawnChance = row.spawnChance * m else v[r.key] = nil end
