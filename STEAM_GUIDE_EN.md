@@ -91,8 +91,8 @@ The weight is a share against the other cars of the same zone, so 2 does not mea
 [/list]
 === ⚠️ Before Removing This Mod
 [list]
-[*] [b]Livery cars turn into other cars[/b]: the game cannot find the livery car's type and replaces it with a random vanilla car, sometimes a wrecked one you cannot get into; items in the front trunk are lost, and adding the pack back does not restore it
-[*] [b]Spiffo's trailer[/b]: it also becomes a random vanilla car, and everything in its cargo is lost
+[*] [b]Livery cars turn into other cars[/b]: the game cannot find the livery car's type and replaces it with a random car (usually vanilla, sometimes one from another mod), sometimes a wrecked one you cannot get into; items in the front trunk are lost, and adding the pack back does not restore it
+[*] [b]Spiffo's trailer[/b]: it also becomes a random car, and everything in its cargo is lost
 [*] [b]Phone app[/b]: the server drops the car from the phone app's records once it is no longer a Tesla
 [*] [b]If you want to remove it[/b]: move your items out of the livery cars first, then remove the pack
 [*] [b]Multiplayer servers[/b]: the server and every player need the same version of the pack
