@@ -13,7 +13,7 @@ Project Zomboid Build 42 MOD，需要 [Minidoracat Tesla Collection](https://ste
 
 ## 安裝
 
-- Steam Workshop：（首次上傳後補上連結）
+- Steam Workshop：[Minidoracat Tesla Liveries](https://steamcommunity.com/sharedfiles/filedetails/?id=3853850244)（Workshop ID `3853850244`）
 - 手動安裝：把 `MOD/MinidoracatTeslaLiveriesFor42/Contents/mods/MinidoracatTeslaLiveriesFor42` 複製到 `%USERPROFILE%\Zomboid\mods\`
 
 **不要從進行中的存檔移除本 MOD**：外觀包的車會被遊戲換成隨機的原版車，前車廂的東西會不見，之後裝回也變不回來。

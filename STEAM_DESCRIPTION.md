@@ -47,5 +47,5 @@ MOD 永遠免費。喜歡的話可以請我喝杯咖啡，贊助會用在伺服�
 
 [b]#Minidoracat[/b]
 
-Workshop ID: XXXX
+Workshop ID: 3853850244
 Mod ID: MinidoracatTeslaLiveriesFor42

@@ -47,5 +47,5 @@ MOD はずっと無料です。気に入ったらコーヒーをおごってく�
 
 [b]#Minidoracat[/b]
 
-Workshop ID: XXXX
+Workshop ID: 3853850244
 Mod ID: MinidoracatTeslaLiveriesFor42
