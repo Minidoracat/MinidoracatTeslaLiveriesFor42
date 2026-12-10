@@ -32,7 +32,7 @@ description=[*] [b]Official and special editions[/b]: farewell editions, astrona
 description=[*] [b]Same as the factory car[/b]: performance, charging, keys and the phone app
 description=[*] [b]Sandbox settings[/b]: a spawn multiplier for each livery group; to tune each livery and zone, we recommend [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812410742]Vehicle Spawn Control[/url]
 description=[/list]
-description=📖 [b]Full guide and FAQ:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX]Minidoracat Tesla Liveries Mod Guide[/url]
+description=📖 [b]Full guide and FAQ:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3853851032]Minidoracat Tesla Liveries Mod Guide[/url]
 description=
 description=[h2]🔗 Minidoracat Collection[/h2]
 description=All my other mods are in the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3809297109]Minidoracat collection[/url]; subscribe to the ones you need.
@@ -50,7 +50,7 @@ description=[url=https://ko-fi.com/minidoracat][img]https://raw.githubuserconten
 description=
 description=[b]#Minidoracat[/b]
 description=
-description=Workshop ID: XXXX
+description=Workshop ID: 3853850244
 description=Mod ID: MinidoracatTeslaLiveriesFor42
 tags=Build 42;Multiplayer;Vehicles
 visibility=public
