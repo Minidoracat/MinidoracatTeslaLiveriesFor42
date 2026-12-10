@@ -1,5 +1,5 @@
 [h1]Minidoracat Tesla Liveries for B42 42.22.2-0.1.0[/h1]
-[i]2026-12-07[/i]
+[i]2026-12-10[/i]
 
 [b]English summary[/b]
 [list]
