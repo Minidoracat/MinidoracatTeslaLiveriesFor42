@@ -7,7 +7,7 @@
 The mod (Steam Workshop):
 https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [olist]
-[*] [b]Enable both mods[/b]: Minidoracat Tesla Collection and this livery pack
+[*] [b]Enable both mods[/b]: Minidoracat Tesla Collection (0.19.0 or later) and this livery pack
 [*] [b]Find a livery car[/b]: livery cars spawn among the vanilla cars in the same places. At police stations about a third of the police cars are Teslas; the other liveries are rare:
 [list]
 [*] Ordinary parking lots: Taxi, Robotaxi, Sky Blue Ride
@@ -28,7 +28,10 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]Same as the factory car[/b]: keys, charging, Sentry, Camp and the phone app work as described in the Tesla Collection guide; the phone app shows the livery name
 [/olist]
 === 🎨 Livery List
-{{img:01-XXXX-en.jpg}}
+{{img:01-police-en.jpg}}
+{{img:02-military-en.jpg}}
+{{img:03-service-en.jpg}}
+{{img:04-showcase-en.jpg}}
 [list]
 [*] [b]Cybertruck: Urban Camo[/b]: grey, green, black and white urban camo shards, matte paint
 [*] [b]Cybertruck: Louisville Police[/b]: black body, white doors, Louisville police; lightbar on the roof
@@ -64,6 +67,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]Semi: Spiffo's[/b]: snack delivery truck, red on top fading to yellow at the nose, Spiffo's lettering on the front of the roof fairing and behind the doors; the 53 ft trailer has a matching Spiffo's livery, yellow lettering on red
 [/list]
 === 🚨 Lightbar and Siren
+{{img:05-night-en.jpg}}
 [list]
 [*] [b]Same as the vanilla police car[/b]: sit in the car, open the radial menu and pick the lightbar to turn on the lights and the siren
 [*] [b]Needs 12V power[/b]: the Tesla's 12V battery is topped up from the main battery; when the main battery is very low and not plugged in, the lights stay off
@@ -101,6 +105,11 @@ The weight is a share against the other cars of the same zone, so 2 does not mea
 [h3]Do livery cars perform like the factory cars?[/h3]
 [list]
 [*] Yes. Each livery is the same top-trim car with a different paint job: performance, battery and parts are those of the original car.
+[/list]
+[h3]Can I turn my factory Tesla into a livery?[/h3]
+[list]
+[*] No. In the game each livery is a separate car (it keeps the original car's name; the phone app shows the livery name), so a factory car cannot become a livery, and a livery car cannot go back to a factory color or switch to another livery.
+[*] To drive a livery, find that car on the map; see Quick Start for where each one spawns, e.g. police cars at police stations and taxis in ordinary parking lots.
 [/list]
 [h3]Can I make my own livery?[/h3]
 [list]

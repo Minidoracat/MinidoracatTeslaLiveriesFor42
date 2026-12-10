@@ -7,9 +7,10 @@ Police, taxi, military camo and special-edition liveries for the Teslas of Tesla
 
 [h2]📦 Requirements[/h2]
 [list]
-[*] [b]Required:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3829501237]Minidoracat Tesla Collection[/url]
+[*] [b]Required:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3829501237]Minidoracat Tesla Collection[/url] (0.19.0 or later)
 [*] Works in single player and multiplayer; in multiplayer the server must enable this mod
 [*] [b]Add/remove mid-save:[/b] can be added; read the full guide before removing it, the livery cars turn into random vanilla cars and stay that way even if you add the mod back
+[*] [b]Languages:[/b] 繁體中文, 简体中文, English, 日本語, 한국어, Русский, Español, Português, Türkçe, Français, Polski, Deutsch (please report translation issues)
 [/list]
 
 [h2]🚀 Quick Start[/h2]

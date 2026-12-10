@@ -7,9 +7,10 @@
 
 [h2]📦 需要安裝[/h2]
 [list]
-[*] [b]必要：[/b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3829501237]Minidoracat Tesla Collection[/url]
+[*] [b]必要：[/b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3829501237]Minidoracat Tesla Collection[/url]（需要 0.19.0 以上）
 [*] 單人與多人皆可用；多人遊戲需要伺服器啟用本 MOD
 [*] [b]中途加入／移除：[/b]可加入；移除前請先看完整說明，外觀包的車會變成隨機的原版車，裝回也變不回來
+[*] [b]介面語言：[/b]繁體中文、简体中文、English、日本語、한국어、Русский、Español、Português、Türkçe、Français、Polski、Deutsch（翻譯有問題請回報）
 [/list]
 
 [h2]🚀 快速上手[/h2]

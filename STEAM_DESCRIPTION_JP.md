@@ -7,9 +7,10 @@ Tesla Collection のテスラに、パトカー、タクシー、軍用迷彩、
 
 [h2]📦 必要なもの[/h2]
 [list]
-[*] [b]必須：[/b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3829501237]Minidoracat Tesla Collection[/url]
+[*] [b]必須：[/b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3829501237]Minidoracat Tesla Collection[/url]（0.19.0 以降）
 [*] シングルプレイ・マルチプレイ両対応。マルチではサーバー側で本 MOD を有効にしてください
 [*] [b]途中追加・削除：[/b]追加は可能。削除する前に完全ガイドを読んでください。塗装車はランダムなバニラ車に変わり、入れ直しても戻りません
+[*] [b]対応言語：[/b]繁體中文、简体中文、English、日本語、한국어、Русский、Español、Português、Türkçe、Français、Polski、Deutsch（翻訳の問題はお知らせください）
 [/list]
 
 [h2]🚀 クイックスタート[/h2]

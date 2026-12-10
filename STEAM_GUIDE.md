@@ -7,7 +7,7 @@
 MOD 本體（Steam Workshop）：
 https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [olist]
-[*] [b]同時啟用兩個 MOD[/b]：Minidoracat Tesla Collection 與本外觀包
+[*] [b]同時啟用兩個 MOD[/b]：Minidoracat Tesla Collection（需要 0.19.0 以上）與本外觀包
 [*] [b]找到外觀車[/b]：外觀車和原版的車混在同一些地點出現。警察局停車場的警車約三分之一是特斯拉，其他外觀都很少見：
 [list]
 [*] 一般停車場：Taxi、Robotaxi、Sky Blue Ride
@@ -28,7 +28,10 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]開起來和原廠車一樣[/b]：鑰匙、充電、哨兵、露營、手機 App 都照 Tesla Collection 的說明；手機 App 顯示的是外觀的名稱
 [/olist]
 === 🎨 外觀清單
-{{img:01-XXXX-zh.jpg}}
+{{img:01-police-zh.jpg}}
+{{img:02-military-zh.jpg}}
+{{img:03-service-zh.jpg}}
+{{img:04-showcase-zh.jpg}}
 [list]
 [*] [b]Cybertruck：Urban Camo[/b]：灰綠黑白的都市迷彩碎塊、霧面車漆
 [*] [b]Cybertruck：Louisville Police[/b]：黑車身、白車門的 Louisville 警車，車頂有警示燈
@@ -64,6 +67,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [*] [b]Semi：Spiffo's[/b]：零食配送車，車頭上紅下黃漸層、導流罩正面和車門後方有 Spiffo's 字樣；搭配的 53 呎拖車也有一款 Spiffo's，紅底黃字
 [/list]
 === 🚨 警示燈與警笛
+{{img:05-night-zh.jpg}}
 [list]
 [*] [b]和原版警車一樣[/b]：坐在車上打開圓盤選單，選「車輛燈條」開燈與警笛
 [*] [b]要 12V 有電[/b]：特斯拉的 12V 由主電池補；主電池很低又沒插電時，燈不會亮
@@ -101,6 +105,11 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [h3]外觀車和原廠車的性能一樣嗎？[/h3]
 [list]
 [*] 一樣。每款外觀是同一台頂規車換上不同的車漆，性能、電池與零件都照原車。
+[/list]
+[h3]能不能把原廠車換成外觀？[/h3]
+[list]
+[*] 不能。每款外觀在遊戲裡都是另一台車（車名照原車，手機 App 顯示外觀名稱），原廠車換不成外觀，外觀車也換不回原廠色或別款外觀。
+[*] 想開哪一款，要在地圖上找到那台車，地點見「快速上手」，例如警車在警察局停車場、計程車在一般停車場。
 [/list]
 [h3]可以自己做外觀嗎？[/h3]
 [list]
