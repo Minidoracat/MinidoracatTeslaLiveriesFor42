@@ -33,6 +33,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3853850244
 {{img:02-military-zh.jpg}}
 {{img:03-service-zh.jpg}}
 {{img:04-showcase-zh.jpg}}
+共 32 款，依車型排列：
 [list]
 [*] [b]Cybertruck：Urban Camo[/b]：灰綠黑白的都市迷彩碎塊、霧面車漆
 [*] [b]Cybertruck：Louisville Police[/b]：黑車身、白車門的 Louisville 警車，車頂有警示燈

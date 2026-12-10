@@ -3,7 +3,7 @@
 
 [hr][/hr]
 
-Police, taxi, military camo and special-edition liveries for the Teslas of Tesla Collection. They drive exactly like the factory cars.
+32 police, taxi, military camo and special-edition liveries for the Teslas of Tesla Collection. They drive exactly like the factory cars.
 
 [h2]📦 Requirements[/h2]
 [list]

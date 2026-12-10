@@ -33,6 +33,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3853850244
 {{img:02-military-en.jpg}}
 {{img:03-service-en.jpg}}
 {{img:04-showcase-en.jpg}}
+32 liveries, sorted by model:
 [list]
 [*] [b]Cybertruck: Urban Camo[/b]: grey, green, black and white urban camo shards, matte paint
 [*] [b]Cybertruck: Louisville Police[/b]: black body, white doors, Louisville police; lightbar on the roof
