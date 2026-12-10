@@ -29,7 +29,7 @@ Police, taxi, military camo and special-edition liveries for the Teslas of Tesla
 [*] [b]Same as the factory car[/b]: performance, charging, keys and the phone app
 [*] [b]Sandbox settings[/b]: a spawn multiplier for each livery group; to tune each livery and zone, we recommend [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812410742]Vehicle Spawn Control[/url]
 [/list]
-📖 [b]Full guide and FAQ:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX]Minidoracat Tesla Liveries Mod Guide[/url]
+📖 [b]Full guide and FAQ:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3853851032]Minidoracat Tesla Liveries Mod Guide[/url]
 
 [h2]🔗 Minidoracat Collection[/h2]
 All my other mods are in the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3809297109]Minidoracat collection[/url]; subscribe to the ones you need.

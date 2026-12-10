@@ -1,11 +1,12 @@
+<!-- 指南網址：https://steamcommunity.com/sharedfiles/filedetails/?id=3853851032 -->
 <!-- Steam 指南稿源（英文）：MOD 的完整說明以本指南為準，簡介只放摘要。格式、版面與同步方式見 pz-family-docs/release.md「完整說明：Steam 指南」 -->
 <!-- 標題：📖 Minidoracat Tesla Liveries Mod Guide: livery list, where to find them, before removing -->
 <!-- 摘要：The official livery pack for Tesla Collection: what each livery looks like, where it spawns, and what to know before removing the pack. -->
 === 🚀 Quick Start
-[b]繁體中文版：[/b][url=XXXX]Minidoracat Tesla Liveries MOD 完整說明[/url]
+[b]繁體中文版：[/b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3853851014]Minidoracat Tesla Liveries MOD 完整說明[/url]
 
 The mod (Steam Workshop):
-https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
+https://steamcommunity.com/sharedfiles/filedetails/?id=3853850244
 [olist]
 [*] [b]Enable both mods[/b]: Minidoracat Tesla Collection (0.19.0 or later) and this livery pack
 [*] [b]Find a livery car[/b]: livery cars spawn among the vanilla cars in the same places. At police stations about a third of the police cars are Teslas; the other liveries are rare:

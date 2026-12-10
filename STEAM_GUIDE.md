@@ -1,11 +1,12 @@
+<!-- 指南網址：https://steamcommunity.com/sharedfiles/filedetails/?id=3853851014 -->
 <!-- Steam 指南稿源（繁中）：MOD 的完整說明以本指南為準，簡介只放摘要。格式、版面與同步方式見 pz-family-docs/release.md「完整說明：Steam 指南」 -->
 <!-- 標題：📖 Minidoracat Tesla Liveries MOD 完整說明：外觀清單、在哪裡找到、移除前須知 -->
 <!-- 摘要：Tesla Collection 的官方外觀包：每款外觀長什麼樣、會出現在哪裡，以及移除外觀包前要知道的事。 -->
 === 🚀 快速上手
-[b]English version:[/b] [url=XXXX]Minidoracat Tesla Liveries Mod Guide[/url]
+[b]English version:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3853851032]Minidoracat Tesla Liveries Mod Guide[/url]
 
 MOD 本體（Steam Workshop）：
-https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
+https://steamcommunity.com/sharedfiles/filedetails/?id=3853850244
 [olist]
 [*] [b]同時啟用兩個 MOD[/b]：Minidoracat Tesla Collection（需要 0.19.0 以上）與本外觀包
 [*] [b]找到外觀車[/b]：外觀車和原版的車混在同一些地點出現。警察局停車場的警車約三分之一是特斯拉，其他外觀都很少見：

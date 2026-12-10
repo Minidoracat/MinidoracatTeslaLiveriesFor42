@@ -29,7 +29,7 @@
 [*] [b]和原廠車一樣[/b]：性能、充電、鑰匙與手機 App 都照原車
 [*] [b]沙盒可調[/b]：四類外觀各有生成倍率；要逐款、逐區調整，推薦搭配 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812410742]Vehicle Spawn Control[/url]
 [/list]
-📖 [b]完整說明與常見問題：[/b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX]Minidoracat Tesla Liveries 完整說明[/url]
+📖 [b]完整說明與常見問題：[/b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3853851014]Minidoracat Tesla Liveries 完整說明[/url]
 
 [h2]🔗 Minidoracat 全系列[/h2]
 其他作品都在[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3809297109]Minidoracat 全系列收藏[/url]，依需求自選訂閱。
