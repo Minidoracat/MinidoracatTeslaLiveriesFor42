@@ -114,6 +114,7 @@ The weight is a share against the other cars of the same zone, so 2 does not mea
 [h3]Can I make my own livery?[/h3]
 [list]
 [*] Yes. Tesla Collection has a livery tool and an author guide for players; packs made with it use the same format as this mod.
+[*] Step-by-step tutorial (from drawing to a finished mod): [url=https://github.com/Minidoracat/MinidoracatTeslaFor42/blob/main/docs/livery/TUTORIAL.md]Livery tutorial[/url]
 [/list]
 === 💬 Feedback
 [list]

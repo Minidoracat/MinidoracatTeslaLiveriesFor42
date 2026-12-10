@@ -114,6 +114,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=XXXX
 [h3]可以自己做外觀嗎？[/h3]
 [list]
 [*] 可以。Tesla Collection 有給玩家用的外觀工具與作者指南，做出來的外觀包和本 MOD 用同一套格式。
+[*] 圖文教學（從畫圖到做成 MOD）：[url=https://github.com/Minidoracat/MinidoracatTeslaFor42/blob/main/docs/livery/TUTORIAL_ZH.md]外觀製作教學[/url]
 [/list]
 === 💬 回報方式
 [list]
