@@ -9,8 +9,9 @@
 - starman：S3 Roadster 駕駛座的太空衣假人（_Roadster_Starman），照主 MOD 這台車的駕駛坐姿
 - bullbar：M6 Cybertruck 外掛裝甲的重型前保桿（網孔格柵、兩側裝甲翼、梯形上框、托架，_Cybertruck_BullBar），
   兩顆方燈與上框燈條拆成 _Cybertruck_BullBar_Lamp（跟頭燈一起亮）；裝主 MOD 外側防護件時藏起，對 Armor 互穿只記數
-- plating：M6 Cybertruck 外掛裝甲的四片銅橄欖角狀輪拱板、車斗後段門型架與兩支鞭狀天線（_Cybertruck_Plating），
-  與主 MOD 的 Armor、RoofRack、RoofRackDeck 及 bullbar 皆不互穿
+- plating：M6 Cybertruck 外掛裝甲的四片銅橄欖角狀輪拱板（_Cybertruck_Plating），車斗後段門型架與兩支鞭狀天線拆成
+  _Cybertruck_Plating_Rack（裝主 MOD 車斗架 RoofRackBed 時藏起，對它互穿只記數）；與主 MOD 的 Armor、RoofRack、
+  RoofRackDeck 及 bullbar 皆不互穿，輪拱板對 RoofRackBed 也不互穿
 
 網格在主 MOD 車身網格的座標（+Y 車頭、+Z 上、−X 駕駛側，1 單位 = 1 格），零件 model 不寫 offset、model 腳本
 scale 0.5495，同主 MOD 推桿（主 repo scripts/blender/skf/pushbar.py）。車身、車門動畫、輪胎與坐姿借主 repo（環境變數
@@ -131,12 +132,11 @@ def frame(d):
     return d, a, np.cross(d, a)
 
 
-def mesh(kit, name, cells=None, lamp=False):
-    """cells：只留這幾格的三角形（None 全留）。lamp：主 MOD 車輛 shader 的燈面，UV0 不讀但要在、UV1 一律 cell 17，
+def mesh(kit, name, keep=None, lamp=False):
+    """keep：只留這些三角形（布林遮罩，None 全留）。lamp：主 MOD 車輛 shader 的燈面，UV0 不讀但要在、UV1 一律 cell 17，
     網格只能有這兩層 UV（遊戲照順序讀前兩層）"""
     V, T, C = np.concatenate(kit.V), np.concatenate(kit.T), np.array(kit.cell)
-    if cells is not None:
-        keep = np.isin(C, cells)
+    if keep is not None:
         used, inv = np.unique(T[keep], return_inverse=True)
         V, T, C = V[used], inv.reshape(-1, 3), C[keep]
     me = bpy.data.meshes.new(name)
@@ -185,13 +185,22 @@ def against(kit, label, meshes, res, bad, min_gap=0.008, fail=True):
         bad.append(label)
 
 
-def upgrades(kit, names, res, bad, allow=()):
+def sub(kit, keep):
+    """kit 裡 keep（布林遮罩）那些三角形，當成另一個 kit（給 against 量）"""
+    T = np.concatenate(kit.T)[keep]
+    used, inv = np.unique(T, return_inverse=True)
+    part = am.Kit()
+    part.V, part.T = [np.concatenate(kit.V)[used]], [inv.reshape(-1, 3)]
+    return part
+
+
+def upgrades(kit, names, res, bad, allow=(), label="upgrade "):
     """主 MOD 的升級件（玩家可以裝在同一台車上的 FBX，車身座標）；allow 裡的只記數不算失敗"""
     for nm in names:
         path = os.path.join(pv.VEH_DIR, f"{pv.NAME}_{nm}.fbx")
         if not os.path.isfile(path):
             raise SystemExit(f"{path}: 主 MOD 沒有這個升級件")
-        against(kit, "upgrade " + nm, [(v, t) for v, t, _ in pv.read_fbx(path)], res, bad, fail=nm not in allow)
+        against(kit, label + nm, [(v, t) for v, t, _ in pv.read_fbx(path)], res, bad, fail=nm not in allow)
 
 
 # ---- M5 車頂 LED 燈條 ----
@@ -605,7 +614,8 @@ def bullbar(kit, car, geo):
 def plating(kit, car, geo):
     """M6 四片銅橄欖色角狀輪拱板、車斗後段門型架、兩支鞭狀天線（半徑 >= 0.012）。
     輪拱板避開前後輪全轉向／全行程包絡、Armor 門檻管、車門開合動畫與左後充電口（離地 0.917，
-    左後輪拱於充電口處切出存取缺口至離地 0.858）；門型架與天線避開 RoofRack／RoofRackDeck、TrunkTonneau 與 TrunkDoor。"""
+    左後輪拱於充電口處切出存取缺口至離地 0.858）；門型架與天線避開 RoofRack／RoofRackDeck、TrunkTonneau 與 TrunkDoor，
+    從 kit.rack 那個三角形起是門型架與天線（model Rack，裝車斗架 RoofRackBed 時藏起：兩者佔同一塊空間）。"""
     Z = lambda zg: zg - geo["zmid"]         # noqa: E731
 
     def arch_plate(side_sign, inner_yz, outer_yz, x_out_lo, x_out_hi, x_in_floor=0.774,
@@ -679,6 +689,7 @@ def plating(kit, car, geo):
     arch_plate(-1, [(-1.505, Z(0.818)), (-1.290, Z(0.818))], [(-1.505, Z(0.858)), (-1.290, Z(0.858))],
                x_out_lo=0.905, x_out_hi=0.892, x_in_floor=0.874, mount_segs=())
 
+    kit.rack = len(kit.cell)               # 之後的三角形（門型架、天線）進 model Rack
     # 3. 車斗後段門型架（y -2.08..-1.48，避開 RoofRackDeck y>=-0.61、TrunkTonneau |x|<=0.650 / z<=0.461、TrunkDoor y<=-2.174）
     def rail_z(x, y):
         h = car.hit((x, y, 4), (0, 0, -1))
@@ -771,17 +782,21 @@ def main():
             else:
                 bad.append(k)
         if PART == "ledbar":
-            upgrades(kit, ("Armor", "PushBar", "RoofRack", "RoofRackDeck"), res, bad)
+            upgrades(kit, ("Armor", "PushBar", "RoofRack", "RoofRackDeck", "RoofRackBed"), res, bad)
         elif PART == "aero":
             upgrades(kit, ("Armor",), res, bad)
         elif PART == "bullbar":
-            # 裝外側防護件（Armor）時保桿會藏起：對 Armor 只記數不算失敗；對 RoofRack／Deck 與 plating 必須不互穿
-            upgrades(kit, ("Armor", "RoofRack", "RoofRackDeck"), res, bad, allow=("Armor",))
+            # 裝外側防護件（Armor）時保桿會藏起：對 Armor 只記數不算失敗；對三款車頂架與 plating 必須不互穿
+            upgrades(kit, ("Armor", "RoofRack", "RoofRackDeck", "RoofRackBed"), res, bad, allow=("Armor",))
             other = am.Kit()
             plating(other, car, geo)
             against(kit, "part plating", [(np.concatenate(other.V), np.concatenate(other.T))], res, bad)
         elif PART == "plating":
             upgrades(kit, ("Armor", "RoofRack", "RoofRackDeck"), res, bad)
+            rack = np.arange(len(kit.cell)) >= kit.rack
+            # 車斗架和門型架佔同一塊空間，裝上時 model Rack 藏起（Parts.lua Init.Plating）：輪拱板要過、Rack 只記數
+            upgrades(sub(kit, ~rack), ("RoofRackBed",), res, bad, label="plates vs upgrade ")
+            upgrades(sub(kit, rack), ("RoofRackBed",), res, bad, allow=("RoofRackBed",), label="rack vs upgrade ")
             other = am.Kit()
             bullbar(other, car, geo)
             against(kit, "part bullbar", [(np.concatenate(other.V), np.concatenate(other.T))], res, bad)
@@ -793,8 +808,14 @@ def main():
     dest = OUT if bad else os.path.join(MEDIA, "models_X", "vehicles")
     if PART in ("ledbar", "bullbar"):      # 燈面拆成第二個 model（外殼在燈面後面留著面，燈面凸出 4 mm）
         bpy.data.objects.remove(ob)
-        export(mesh(kit, name, cells=[c for c in RGB if c != "lens"]), name, dest)
-        export(mesh(kit, name + "_Lamp", cells=["lens"], lamp=True), name + "_Lamp", dest)
+        lens = np.array(kit.cell) == "lens"
+        export(mesh(kit, name, keep=~lens), name, dest)
+        export(mesh(kit, name + "_Lamp", keep=lens, lamp=True), name + "_Lamp", dest)
+    elif PART == "plating":                # 門型架與天線拆成 model Rack（讓位車斗架）
+        bpy.data.objects.remove(ob)
+        rack = np.arange(len(kit.cell)) >= kit.rack
+        export(mesh(kit, name, keep=~rack), name, dest)
+        export(mesh(kit, name + "_Rack", keep=rack), name + "_Rack", dest)
     else:
         export(ob, name, dest)
     if bad:

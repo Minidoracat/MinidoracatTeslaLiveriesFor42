@@ -74,4 +74,14 @@ module Base
         invertX = false,
         scale = 0.5495,
     }
+
+    model MinidoracatTeslaLiveriesFor42_Cybertruck_Plating_Rack
+    {
+        mesh = vehicles/MinidoracatTeslaLiveriesFor42_Cybertruck_Plating_Rack,
+        texture = Vehicles/MinidoracatTeslaLiveriesFor42_Parts,
+        shader = vehiclewheel,
+        static = true,
+        invertX = false,
+        scale = 0.5495,
+    }
 }

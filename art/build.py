@@ -53,8 +53,11 @@ def preview(spec, out_dir):
     vehicle = json.loads((PACKS / spec["car"] / "meta.json").read_text(encoding="utf-8"))["vehicle"]
     parts = [[str(main_media / f"models_X/vehicles/{vehicle}_PushBar.fbx"),
               str(main_media / "textures/Vehicles/MinidoracatTesla_Armor.png")]] if spec.get("pushbar") else []
-    parts += [[str(MOD_DIR / f"42/media/models_X/vehicles/{MOD_ID}_{p}.fbx"),
-               str(MOD_DIR / f"42/media/textures/Vehicles/{MOD_ID}_Parts.png")] for p in spec.get("parts", [])]
+    for p in spec.get("parts", []):        # 零件的第二個 model（M6 門型架 _Rack）也拍：預覽照沒裝車斗架的樣子
+        for s in ("", "_Rack"):
+            f = MOD_DIR / f"42/media/models_X/vehicles/{MOD_ID}_{p}{s}.fbx"
+            if s == "" or f.is_file():
+                parts.append([str(f), str(MOD_DIR / f"42/media/textures/Vehicles/{MOD_ID}_Parts.png")])
     (out_dir / "extra.json").write_text(json.dumps({"parts": parts, "stow": spec.get("stow", [])}), encoding="utf-8")
     r = subprocess.run([BLENDER, "-b", "--factory-startup", "--python", str(REPO / "art/preview_blender.py"), "--",
                         spec["car"], str(out_dir / "skin512.png"), str(out_dir), str(out_dir / "extra.json")],

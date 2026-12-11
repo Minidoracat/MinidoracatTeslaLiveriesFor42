@@ -3,7 +3,8 @@
 -- (VehiclePart.java:148-162), so the init shows the model, then the main MOD puts the car's window glass back last
 -- (a translucent pane drawn before the part would hide it; MinidoracatTeslaAPI.glassLast, absent on an older main MOD:
 -- the part still shows). Our own init names, so the main MOD's kit code (Upgrades.lua A.sync) never moves them; a main
--- MOD with outerKit runs them again when the outer protection kit goes on or off (M6's bull bar gives way to it).
+-- MOD with outerKit runs them again when the outer protection kit goes on or off (M6's bull bar gives way to it), one
+-- with roofRack when the Cybertruck's roof rack goes on or off (M6's bed rack gives way to the bed-style rack).
 require "MinidoracatTesla/API"
 
 MinidoracatTeslaLiveriesFor42 = MinidoracatTeslaLiveriesFor42 or {}
@@ -39,6 +40,16 @@ function M.Init.BullBar(vehicle, part)
     part:setModelVisible("Default", show)
     part:setModelVisible("Lamp", show and api ~= nil and (api.SHADER_API or 0) >= 1)
     glassLast(vehicle)
+end
+
+-- M6: the bed's chase rack and whip antennas (model Rack) give way to the main MOD's bed-style roof rack, which fills
+-- the same space; the wheel arch plates (Default) stay. A main MOD without roofRack (0.23.0 and older) keeps the rack
+-- on, overlapping it: reading the rack's item here instead would follow it only at load, as that main MOD reruns no
+-- init when a rack goes on or off.
+function M.Init.Plating(vehicle, part)
+    local api = MinidoracatTeslaAPI
+    part:setModelVisible("Rack", not (api and api.roofRack and api.roofRack(vehicle) == "RoofRackBed"))
+    M.Init.Part(vehicle, part)
 end
 
 -- S3: the dummy sits in the driver's seat, so it gives way to a real driver. Each client works it out from the

@@ -368,6 +368,7 @@ local function partTemplates(txt)
         local lua = pbody:match("%f[%w]lua%s*(%b{})") or ""
         local file = (pbody:match("model%s+Default%s*(%b{})") or ""):match("file%s*=%s*([%w_]+)")
         local lamp = (pbody:match("model%s+Lamp%s*(%b{})") or ""):match("file%s*=%s*([%w_]+)")
+        local rack = (pbody:match("model%s+Rack%s*(%b{})") or ""):match("file%s*=%s*([%w_]+)")
         local p = {}
         if not tname:match("^" .. MOD_ID .. "_") then p[#p + 1] = "範本名不是 " .. MOD_ID .. "_ 開頭" end
         if not (pid and pid:match("^TeslaLivery")) then p[#p + 1] = "零件 id 不是 TeslaLivery 開頭" end
@@ -375,7 +376,7 @@ local function partTemplates(txt)
         if not pbody:match("setAllModelsVisible%s*=%s*false%s*,") then p[#p + 1] = "沒有 setAllModelsVisible = false" end
         if pbody:match("itemType") or pbody:match("area%s*=") then p[#p + 1] = "有 itemType 或 area" end
         if not file then p[#p + 1] = "model Default 沒有 file" end
-        out[tname] = { part = pid, file = file, lamp = lamp, init = lua:match("init%s*=%s*([%w_%.]+)"),
+        out[tname] = { part = pid, file = file, lamp = lamp, rack = rack, init = lua:match("init%s*=%s*([%w_%.]+)"),
                        create = lua:match("create%s*=%s*([%w_%.]+)"), problems = p }
     end
     return out
@@ -445,6 +446,11 @@ for tname, t in pairs(templates) do
         check(l ~= nil and l.carShader and l.texture == nil and exists("models_X/" .. (l.mesh or "?") .. ".fbx"),
             tname .. " 的燈面 " .. t.lamp .. "：shader MinidoracatTesla_vehicle、沒寫 texture、網格檔在")
     end
+    if t.rack then      -- M6 門型架：和 Default 同一張調色盤
+        local r = models[t.rack]
+        check(r ~= nil and r.uvShader and exists("models_X/" .. (r.mesh or "?") .. ".fbx") and exists("textures/" .. (r.texture or "?") .. ".png"),
+            tname .. " 的 Rack " .. t.rack .. "：shader vehiclewheel、網格與貼圖檔都在")
+    end
     check(type(resolve(t.init)) == "function", tname .. " 的 init " .. tostring(t.init) .. " 在 Parts.lua 裡")
     check(t.create == nil or type(resolve(t.create)) == "function", tname .. " 的 create 在 Parts.lua 裡")
 end
@@ -494,7 +500,35 @@ M = loadParts("client", nil)
 local nb = fakePart(fakeCar(5), "TeslaLiveryBullBar")
 check(pcall(M.Init.BullBar, cars[5], nb) and nb.vis.Default == true and nb.vis.Lamp == false,
     "保桿 init，沒有 MinidoracatTeslaAPI：不丟錯、保桿顯示、燈面藏起")
-cars[2], cars[3], cars[4], cars[5] = nil, nil, nil, nil
+-- M6 門型架：主 MOD 的 roofRack 回車斗架才藏 Rack，輪拱板一直在；同一個零件 init 重跑（裝拆車頂架）跟著變
+for _, case in ipairs({ { look = nil, rack = true, label = "主 MOD 沒有 roofRack（0.23.0）" },
+                        { look = false, rack = true, label = "沒裝車頂架" },
+                        { look = "RoofRack", rack = true, label = "鋼管籃" },
+                        { look = "RoofRackDeck", rack = true, label = "平台" },
+                        { look = "RoofRackBed", rack = false, label = "車斗架" } }) do
+    local a, c = glassApi(), fakeCar(6)
+    if case.look ~= nil then a.roofRack = function(v) return v == c and case.look or nil end end
+    M = loadParts("server", a)
+    local p = fakePart(c, "TeslaLiveryPlating")
+    M.Init.Plating(c, p)
+    check(p.vis.Default == true and p.vis.Rack == case.rack and c.glass == 1, "裝甲 init，" .. case.label .. "：輪拱板顯示、門型架"
+        .. (case.rack and "顯示" or "藏起") .. "、玻璃排到最後")
+end
+do
+    local look, a, c = "RoofRackBed", glassApi(), fakeCar(7)
+    a.roofRack = function() return look end
+    M = loadParts("server", a)
+    local p = fakePart(c, "TeslaLiveryPlating")
+    M.Init.Plating(c, p)
+    look = nil      -- 車斗架拆下：主 MOD 重跑 init
+    M.Init.Plating(c, p)
+    check(p.vis.Rack == true and p.vis.Default == true and c.glass == 2, "裝甲 init，車斗架拆下後重跑：門型架回來、玻璃再排一次")
+end
+M = loadParts("client", nil)
+local np = fakePart(fakeCar(8), "TeslaLiveryPlating")
+check(pcall(M.Init.Plating, cars[8], np) and np.vis.Default == true and np.vis.Rack == true,
+    "裝甲 init，沒有 MinidoracatTeslaAPI：不丟錯、輪拱板與門型架都顯示")
+cars[2], cars[3], cars[4], cars[5], cars[6], cars[7], cars[8] = nil, nil, nil, nil, nil, nil, nil
 M = loadParts("client", glassApi())
 
 local s1, s2 = fakeCar(11), fakeCar(12)

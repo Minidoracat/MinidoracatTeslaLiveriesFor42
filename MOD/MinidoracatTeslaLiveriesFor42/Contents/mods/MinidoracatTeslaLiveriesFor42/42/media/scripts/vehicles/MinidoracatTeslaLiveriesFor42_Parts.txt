@@ -95,8 +95,9 @@ module Base
         }
     }
 
-    /* M6 Armor Plated: four bronze-olive angular wheel arch plates, rear bed chase rack, and twin whip antennas; clears
-       the main MOD's Armor, RoofRack, RoofRackDeck, and the charge port */
+    /* M6 Armor Plated: four bronze-olive angular wheel arch plates (Default); the rear bed chase rack and twin whip
+       antennas (Rack) give way to the main MOD's bed rack (RoofRackBed); clears the main MOD's Armor, RoofRack,
+       RoofRackDeck, and the charge port */
     template vehicle MinidoracatTeslaLiveriesFor42_Plating_Cybertruck
     {
         part TeslaLiveryPlating
@@ -107,9 +108,13 @@ module Base
             {
                 file = MinidoracatTeslaLiveriesFor42_Cybertruck_Plating,
             }
+            model Rack
+            {
+                file = MinidoracatTeslaLiveriesFor42_Cybertruck_Plating_Rack,
+            }
             lua
             {
-                init = MinidoracatTeslaLiveriesFor42.Init.Part,
+                init = MinidoracatTeslaLiveriesFor42.Init.Plating,
             }
         }
     }
