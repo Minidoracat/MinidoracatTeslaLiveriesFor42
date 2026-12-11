@@ -451,6 +451,8 @@ for tname, t in pairs(templates) do
         check(r ~= nil and r.uvShader and exists("models_X/" .. (r.mesh or "?") .. ".fbx") and exists("textures/" .. (r.texture or "?") .. ".png"),
             tname .. " 的 Rack " .. t.rack .. "：shader vehiclewheel、網格與貼圖檔都在")
     end
+    check(not tostring(t.init):match("%.Init%.Plating$") or t.rack ~= nil,
+        tname .. " 的 init 是 Init.Plating 就要有 model Rack（沒有的話 setModelVisible 靜默不做，門型架整組消失）")
     check(type(resolve(t.init)) == "function", tname .. " 的 init " .. tostring(t.init) .. " 在 Parts.lua 裡")
     check(t.create == nil or type(resolve(t.create)) == "function", tname .. " 的 create 在 Parts.lua 裡")
 end
@@ -501,7 +503,7 @@ local nb = fakePart(fakeCar(5), "TeslaLiveryBullBar")
 check(pcall(M.Init.BullBar, cars[5], nb) and nb.vis.Default == true and nb.vis.Lamp == false,
     "保桿 init，沒有 MinidoracatTeslaAPI：不丟錯、保桿顯示、燈面藏起")
 -- M6 門型架：主 MOD 的 roofRack 回車斗架才藏 Rack，輪拱板一直在；同一個零件 init 重跑（裝拆車頂架）跟著變
-for _, case in ipairs({ { look = nil, rack = true, label = "主 MOD 沒有 roofRack（0.23.0）" },
+for _, case in ipairs({ { look = nil, rack = true, label = "主 MOD 沒有 roofRack（0.22.0 以下）" },
                         { look = false, rack = true, label = "沒裝車頂架" },
                         { look = "RoofRack", rack = true, label = "鋼管籃" },
                         { look = "RoofRackDeck", rack = true, label = "平台" },

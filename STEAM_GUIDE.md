@@ -45,7 +45,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3853850244
 [*] [b]Cybertruck：Graffiti Camo[/b]：深炭灰車身、螢光綠的噴漆塗鴉
 [*] [b]Cybertruck：Tactical Patrol[/b]：霧面黑車身、門上 TACTICAL 與 RAPID RESPONSE 字樣和徽章，車頂有警示燈
 [*] [b]Cybertruck：Desert Overland[/b]：沙色車身、深灰引擎蓋，車頭有推桿、車頂前緣有一支 LED 燈條，夜裡跟頭燈一起亮
-[*] [b]Cybertruck：Armor Plated[/b]：做舊的砂灰車身、銅橄欖色角狀輪拱板，車頭有厚重的保桿和方燈，車斗後段有架子和兩支天線；純外觀，沒有防護值，車高照原車；裝上外側防護件時保桿換成防護件的保桿（需要 Tesla Collection 0.19.0 以上，較舊的版本兩者會疊在一起）；裝上車頂架的「車斗架」時，車斗後段的架子和天線收起來（需要 Tesla Collection 0.23.0 以上，較舊的版本兩者會疊在一起）
+[*] [b]Cybertruck：Armor Plated[/b]：做舊的砂灰車身、銅橄欖色角狀輪拱板，車頭有厚重的保桿和方燈，車斗後段有架子和兩支天線；純外觀，沒有防護值，車高照原車；裝上外側防護件時保桿換成防護件的保桿（需要 Tesla Collection 0.19.0 以上，較舊的版本兩者會疊在一起）；裝上車頂架的「車斗架」時，車斗後段的架子和天線藏起來（需要 Tesla Collection 0.23.0 以上）
 [*] [b]Model 3：Taxi[/b]：黃色計程車，車門上大大的 TAXI、後葉子板有車號
 [*] [b]Model 3：State Trooper[/b]：深炭灰車身、藍色大弧線與紅色細線、白字 TROOPER 與 KST 圓徽，沒有警示燈
 [*] [b]Model 3：West Point Police[/b]：白車身、藍色 POLICE 與藏青寬條，車頂有警示燈

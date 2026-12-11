@@ -43,9 +43,8 @@ function M.Init.BullBar(vehicle, part)
 end
 
 -- M6: the bed's chase rack and whip antennas (model Rack) give way to the main MOD's bed-style roof rack, which fills
--- the same space; the wheel arch plates (Default) stay. A main MOD without roofRack (0.23.0 and older) keeps the rack
--- on, overlapping it: reading the rack's item here instead would follow it only at load, as that main MOD reruns no
--- init when a rack goes on or off.
+-- the same space; the wheel arch plates (Default) stay. The bed rack and roofRack both came in main MOD 0.23.0; with
+-- an older main MOD (no roofRack, no bed rack) the rack stays on.
 function M.Init.Plating(vehicle, part)
     local api = MinidoracatTeslaAPI
     part:setModelVisible("Rack", not (api and api.roofRack and api.roofRack(vehicle) == "RoofRackBed"))

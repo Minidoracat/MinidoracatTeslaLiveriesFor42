@@ -18,7 +18,7 @@
 
 ### 修正
 
-- **Armor Plated 和 Cybertruck 車斗架**：Tesla Collection 0.23.0 起，Armor Plated 裝上車頂架的「車斗架」時，車斗後段的架子和兩支天線會收起來，拆下就回來；不會再和車斗架疊在一起。鋼管籃、平台兩款車頂架照舊同時顯示
+- **Armor Plated 和 Cybertruck 車斗架**：Tesla Collection 0.23.0 起，Armor Plated 裝上車頂架的「車斗架」時，車斗後段的架子和兩支天線會藏起來，拆下就回來；不會再和車斗架疊在一起。鋼管籃、平台兩款車頂架照舊同時顯示
 
 ## [42.22.2-0.1.0] - 2026-12-10
 
