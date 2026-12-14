@@ -3,8 +3,9 @@
 
 [b]English summary[/b]
 [list]
-[*] Now supports Project Zomboid 42.23.0: this version needs game 42.23.0 or later, together with Tesla Collection 0.24.1 or later.
-[*] Liveries, spawn locations and sandbox settings are unchanged; livery cars in your saves stay as they are.
+[*] This update requires Project Zomboid 42.23.0 or later and Tesla Collection 0.24.1 or later.
+[*] Liveries, spawn locations and sandbox settings are unchanged.
+[*] Cars in existing saves keep their liveries.
 [/list]
 
 [h3]🔄 變更[/h3]
