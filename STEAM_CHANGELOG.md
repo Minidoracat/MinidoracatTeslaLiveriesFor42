@@ -1,13 +1,13 @@
-[h1]Minidoracat Tesla Liveries for B42 42.22.2-0.2.0[/h1]
-[i]2026-12-11[/i]
+[h1]Minidoracat Tesla Liveries for B42 42.23.0-0.2.1[/h1]
+[i]2026-12-15[/i]
 
 [b]English summary[/b]
 [list]
-[*] Armor Plated Cybertruck: with Tesla Collection 0.23.0 or later, fitting the "Cybertruck Roof Rack (Bed Rack)" hides the livery's rear bed rack and both antennas, so they no longer clip into it.
-[*] Removing the bed rack brings them back; the Basket and Platform roof racks still show alongside them.
+[*] Now supports Project Zomboid 42.23.0: this version needs game 42.23.0 or later, together with Tesla Collection 0.24.1 or later.
+[*] Liveries, spawn locations and sandbox settings are unchanged; livery cars in your saves stay as they are.
 [/list]
 
-[h3]🔧 修正[/h3]
+[h3]🔄 變更[/h3]
 [list]
-[*] [b]Armor Plated 和 Cybertruck 車斗架[/b]：Tesla Collection 0.23.0 起，Armor Plated 裝上車頂架的「車斗架」時，車斗後段的架子和兩支天線會藏起來，拆下就回來；不會再和車斗架疊在一起。鋼管籃、平台兩款車頂架照舊同時顯示
+[*] [b]改為支援 Project Zomboid 42.23.0[/b]：這一版起需要遊戲 42.23.0 以上，並一起更新 Tesla Collection 到 0.24.1 以上。外觀、生成地點和沙盒設定都沒變，存檔裡的外觀車照舊
 [/list]

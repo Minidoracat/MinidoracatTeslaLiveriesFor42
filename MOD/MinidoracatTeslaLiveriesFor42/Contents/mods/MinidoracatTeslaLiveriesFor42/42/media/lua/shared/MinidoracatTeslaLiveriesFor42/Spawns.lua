@@ -1,7 +1,7 @@
 -- World spawns for the official liveries. The base rows go in at file top level like the main MOD's
 -- shared/MinidoracatTesla/Spawns.lua; the sandbox multipliers (sandbox-options.txt, one per class) go on in
 -- OnInitGlobalModData: SandboxVars only holds the save's or server's values after SandboxOptions.load()
--- (IsoWorld.java:1909), the event fires later from GlobalModData.init() (IsoWorld.java:2022), and this shared file
+-- (IsoWorld.java:1921), the event fires later from GlobalModData.init() (IsoWorld.java:2035), and this shared file
 -- registers before VehicleSpawnControl's server file (MVSC_Server.lua:375), so its snapshot sees the scaled weights.
 -- Guard from the livery author guide (section 4): an older Tesla Collection without the livery framework, or one
 -- without that car, spawns none of them (it would spawn an empty shell or a car that is not a Tesla).
@@ -94,7 +94,7 @@ end
 -- 1 and gets that weight scaled otherwise, its index stays, and a row it deleted stays deleted. The engine fires this
 -- once per Lua state (only from IsoWorld.init(); Lua is rebuilt on quitting to the menu and on joining a server), so
 -- the scaling never compounds. 0 takes the row out: a zero-weight row is still picked when the roll falls past every
--- other weight (IsoChunk.java:1316-1330). VehicleType caches the zones on first use (VehicleType.java:135), so the
+-- other weight (IsoChunk.java:1314-1328). VehicleType caches the zones on first use (VehicleType.java:129), so the
 -- cache is dropped in case anything read it before this ran.
 Events.OnInitGlobalModData.Add(function()
     local s = SandboxVars and SandboxVars.MinidoracatTeslaLiveriesFor42
